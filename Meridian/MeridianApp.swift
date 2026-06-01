@@ -1,0 +1,58 @@
+import MeridianDesignSystem
+import MeridianFeatures
+import MeridianServices
+import SwiftUI
+
+/// The composition root for Meridian.
+///
+/// The store is created lazily (on the first `.task`) rather than in `init()` so that SwiftData's
+/// `ModelContainer` setup doesn't block the main thread before the view tree renders. During that brief
+/// window, the user sees the cream launch screen — not a blank white window.
+@main
+@MainActor
+struct MeridianApp: App {
+  @State private var store: RecommendationStore?
+
+  var body: some Scene {
+    WindowGroup {
+      Group {
+        if let store {
+          RootView()
+            .environment(store)
+        } else {
+          loadingView
+        }
+      }
+      .task {
+        guard store == nil else { return }
+        let s = (try? RecommendationStore.live()) ?? .preview()
+        BackgroundRefresh.register {
+          await s.refresh(session: nil, now: .now)
+          await MainActor.run { BackgroundRefresh.schedule() }
+        }
+
+        let now = Date.now
+        await s.bootstrap(now: now)
+        await s.refresh(session: nil, now: now)
+        BackgroundRefresh.schedule()
+
+        // Set store LAST so the view tree only switches to RootView after data is ready.
+        // Setting it earlier would cancel this .task via a view-identity change.
+        store = s
+
+        let notifications = NotificationScheduler()
+        if await notifications.requestAuthorization() {
+          notifications.scheduleDailyRuns()
+        }
+      }
+    }
+  }
+
+  private var loadingView: some View {
+    ZStack {
+      Color.appBackground.ignoresSafeArea()
+      ProgressView()
+        .tint(Color.appAccent)
+    }
+  }
+}

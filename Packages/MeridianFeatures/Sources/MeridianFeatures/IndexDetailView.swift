@@ -1,0 +1,226 @@
+import MeridianDesignSystem
+import MeridianModels
+import MeridianServices
+import SwiftUI
+
+/// A single index in detail: its recent attractiveness path, the full factor breakdown (each factor's bar
+/// carries the raw CAPE / PE / yield / ERP figures in its self-documenting detail line), and the data
+/// provenance behind the read. Works purely from the scored `IndexResult` in the store — no extra fetch.
+public struct IndexDetailView: View {
+  @Environment(RecommendationStore.self) private var store
+  let indexID: String
+
+  public init(indexID: String) {
+    self.indexID = indexID
+  }
+
+  private var index: MarketIndex? {
+    MarketIndex.named(indexID)
+  }
+
+  /// The latest scored result for this index from the current run.
+  private var result: IndexResult? {
+    store.today?.ranked.first { $0.indexID == indexID }
+  }
+
+  /// The raw snapshot behind the current run, when available, for price history and the fundamental inputs.
+  private var snapshot: IndexSnapshot? {
+    store.latestSnapshots[indexID]
+  }
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        header
+
+        if let result {
+          summaryCard(result)
+          trendCard
+          if let snapshot { inputsCard(snapshot) }
+          factorCard(result)
+        } else {
+          Text("No scored data for this index yet.", bundle: .module)
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 60)
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle(index?.shortName ?? indexID.uppercased())
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  // MARK: - Sections
+
+  private var header: some View {
+    let info = FeatureSupport.display(for: indexID)
+    return VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 10) {
+        Text(info.flag).font(.system(size: 30))
+        Text(info.name)
+          .font(.appLargeTitle)
+          .foregroundStyle(Color.appInk)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+      if let index {
+        Text("\(index.symbol) · \(index.region.displayName) · \(index.currency)")
+          .font(.callout)
+          .foregroundStyle(.secondary)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(.top, 4)
+  }
+
+  private func summaryCard(_ result: IndexResult) -> some View {
+    HStack(alignment: .center, spacing: 16) {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Rank #\(result.rank)", bundle: .module)
+          .font(.appHeadline)
+          .foregroundStyle(Color.appInk)
+        ProvenanceChip(provenance: result.provenance)
+      }
+      Spacer(minLength: 8)
+      AttractivenessGauge(score: result.attractiveness, diameter: 84)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  /// Prefer the real recent price path; fall back to attractiveness across recent runs when no snapshot
+  /// history is available.
+  @ViewBuilder
+  private var trendCard: some View {
+    let priceSeries = snapshot?.closeHistory ?? []
+    let attractivenessSeries = store.history.reversed().compactMap { run in
+      run.ranked.first { $0.indexID == indexID }?.attractiveness
+    }
+    if priceSeries.count > 1 {
+      sparklineCard(title: Text("Price · recent sessions", bundle: .module), values: priceSeries)
+    } else if attractivenessSeries.count > 1 {
+      sparklineCard(
+        title: Text("Attractiveness over recent runs", bundle: .module),
+        values: attractivenessSeries
+      )
+    }
+  }
+
+  private func sparklineCard(title: Text, values: [Double]) -> some View {
+    VStack(alignment: .leading, spacing: 10) {
+      title
+        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appInk.opacity(0.7))
+      Sparkline(values: values)
+        .frame(height: 56)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  /// The raw fundamental inputs behind the score, straight from the snapshot.
+  private func inputsCard(_ snapshot: IndexSnapshot) -> some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Inputs", bundle: .module)
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+      inputRow(Text("Price", bundle: .module), FeatureSupport.price(snapshot.price))
+      if let cape = snapshot.cape { inputRow(Text(verbatim: "CAPE"), String(format: "%.1f", cape)) }
+      if let pe = snapshot.trailingPE {
+        inputRow(Text("Trailing P/E", bundle: .module), String(format: "%.1f", pe))
+      }
+      if let div = snapshot.dividendYield {
+        inputRow(Text("Dividend yield", bundle: .module), FeatureSupport.percent(div))
+      }
+      if let ten = snapshot.tenYearYield {
+        inputRow(Text("Local 10-year", bundle: .module), FeatureSupport.percent(ten))
+      }
+      if let erp = snapshot.earningsYield, let ten = snapshot.tenYearYield {
+        inputRow(Text("Risk premium", bundle: .module), FeatureSupport.percent(erp - ten))
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private func inputRow(_ label: Text, _ value: String) -> some View {
+    HStack {
+      label
+        .font(.subheadline)
+        .foregroundStyle(Color.appInk.opacity(0.75))
+      Spacer(minLength: 8)
+      Text(value)
+        .font(.appNumber(15, weight: .semibold))
+        .foregroundStyle(Color.appInk)
+    }
+  }
+
+  private func factorCard(_ result: IndexResult) -> some View {
+    VStack(alignment: .leading, spacing: 16) {
+      Text("Factor breakdown", bundle: .module)
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+      ForEach(result.factors) { factor in
+        FactorBar(factor)
+      }
+      Text(
+        "Each factor's figures — CAPE, PE, yields and the equity risk premium — are shown in its detail line above.",
+        bundle: .module
+      )
+      .font(.footnote)
+      .foregroundStyle(.secondary)
+      .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+}
+
+/// A small capsule describing where a read's numbers came from.
+private struct ProvenanceChip: View {
+  let provenance: DataProvenance
+
+  private var label: String {
+    switch provenance {
+    case .live: String(localized: "Live data", bundle: .module)
+    case .cached: String(localized: "Cached data", bundle: .module)
+    case .seed: String(localized: "Bundled data", bundle: .module)
+    }
+  }
+
+  private var systemImage: String {
+    switch provenance {
+    case .live: "dot.radiowaves.left.and.right"
+    case .cached: "externaldrive"
+    case .seed: "shippingbox"
+    }
+  }
+
+  var body: some View {
+    HStack(spacing: 6) {
+      Image(systemName: systemImage)
+      Text(label)
+    }
+    .font(.system(.footnote, design: .rounded).weight(.medium))
+    .foregroundStyle(provenance.isFresh ? Color.appPositive : Color.appInk.opacity(0.6))
+    .padding(.horizontal, 12)
+    .padding(.vertical, 7)
+    .background(
+      Capsule(style: .continuous)
+        .fill((provenance.isFresh ? Color.appPositive : Color.appInk).opacity(0.12))
+    )
+  }
+}
+
+#if DEBUG
+  #Preview {
+    PreviewHost {
+      NavigationStack {
+        IndexDetailView(indexID: "spx")
+      }
+    }
+  }
+#endif

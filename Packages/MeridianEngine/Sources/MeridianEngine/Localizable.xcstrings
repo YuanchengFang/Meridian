@@ -1,0 +1,211 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " Watch: %@." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : " 注意：%1$@。" } }
+      }
+    },
+    "%@ %@ is %@σ %@ its long-run average — %@." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ %2$@，%4$@长期均值 %3$@σ — %5$@。" } }
+      }
+    },
+    "a cheaper valuation, with its CAPE easing back toward its long-run average" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "估值更便宜，其 CAPE 回落至长期均值附近" } }
+      }
+    },
+    "a firmer price trend back toward its 200-day average" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更稳健的价格趋势，回归其 200 日均线" } }
+      }
+    },
+    "a friendlier rate backdrop as local yields eased" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更友好的利率环境，本地收益率回落" } }
+      }
+    },
+    "a more generous dividend yield" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更慷慨的股息率" } }
+      }
+    },
+    "a richer valuation" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "估值变贵" } }
+      }
+    },
+    "a shift across several factors" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "多个因子的共同变化" } }
+      }
+    },
+    "a slimmer dividend yield" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更微薄的股息率" } }
+      }
+    },
+    "a softer price trend away from its 200-day average" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更疲软的价格趋势，偏离其 200 日均线" } }
+      }
+    },
+    "a stronger risk premium as its earnings yield widened over bonds" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更高的风险溢价，其盈利收益率相对债券走阔" } }
+      }
+    },
+    "a thinner risk premium as its earnings yield narrowed versus bonds" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更薄的风险溢价，其盈利收益率相对债券收窄" } }
+      }
+    },
+    "a tougher rate backdrop as local yields rose" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "更严峻的利率环境，本地收益率上升" } }
+      }
+    },
+    "above" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "高于" } }
+      }
+    },
+    "below" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "低于" } }
+      }
+    },
+    "cheap" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "便宜" } }
+      }
+    },
+    "Conviction is %@ (%@ pts ahead of the runner-up)." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "信心为%1$@（领先亚军 %2$@ 个百分点）。" } }
+      }
+    },
+    "Earnings yield %@ vs %@ bonds → a %@ risk premium." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "盈利收益率 %1$@，本地国债 %2$@ → 风险溢价 %3$@。" } }
+      }
+    },
+    "fair" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "合理" } }
+      }
+    },
+    "fell" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下行" } }
+      }
+    },
+    "headwind" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "逆风" } }
+      }
+    },
+    "healthy" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "健康" } }
+      }
+    },
+    "high" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "高" } }
+      }
+    },
+    "it leads on the blend of factors" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "它在各因子的综合表现上领先" } }
+      }
+    },
+    "its dividend yield is the most generous of the field" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "它的股息率是全场最慷慨的" } }
+      }
+    },
+    "its price trend is the healthiest of the field" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "它的价格趋势是全场最健康的" } }
+      }
+    },
+    "its risk premium over bonds stays the widest of the field" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "它相对债券的风险溢价仍是全场最高" } }
+      }
+    },
+    "its valuation remains among the cheapest of the field" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "它的估值仍是全场最便宜之一" } }
+      }
+    },
+    "Local 10-year yields %@ %@bp — a %@." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本地 10 年期国债收益率%1$@ %2$@个基点 — %3$@。" } }
+      }
+    },
+    "low" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "低" } }
+      }
+    },
+    "Meridian still favours **%@** this afternoon — %@. %@" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "今天下午，Meridian 仍然青睐 **%1$@** —— %2$@。%3$@" } }
+      }
+    },
+    "moderate" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中等" } }
+      }
+    },
+    "Pays a %@ dividend yield." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "股息率 %1$@。" } }
+      }
+    },
+    "rich" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "偏贵" } }
+      }
+    },
+    "rose" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上行" } }
+      }
+    },
+    "stretched" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "过度拉伸" } }
+      }
+    },
+    "tailwind" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "顺风" } }
+      }
+    },
+    "the local rate backdrop favours it most" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本地利率环境对它最有利" } }
+      }
+    },
+    "This afternoon Meridian switches from **%@** to **%@**, driven mainly by %@. %@%@" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "今天下午，Meridian 从 **%1$@** 切换到 **%2$@**，主要由于%3$@。%4$@%5$@" } }
+      }
+    },
+    "Trading %@ %@ its 200-day average — %@." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "价格%2$@其 200 日均线 %1$@ — %3$@。" } }
+      }
+    },
+    "weak" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "疲弱" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

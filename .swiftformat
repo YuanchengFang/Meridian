@@ -1,0 +1,22 @@
+# Meridian — SwiftFormat configuration
+# Matches the IceCubes-style 2-space indentation house style.
+
+--indent 2
+--swiftversion 6.0
+--maxwidth 110
+--wraparguments before-first
+--wrapparameters before-first
+--wrapcollections before-first
+--funcattributes prev-line
+--typeattributes prev-line
+--self remove
+--importgrouping testable-bottom
+--commas inline
+--trimwhitespace always
+--stripunusedargs closure-only
+
+# Disabled rules that fight SwiftUI / our conventions
+--disable wrapMultilineStatementBraces
+--disable redundantInternal
+
+--exclude .build,Packages/**/.build,**/.swiftpm,DerivedData

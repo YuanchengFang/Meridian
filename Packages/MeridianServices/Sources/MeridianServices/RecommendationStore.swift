@@ -1,0 +1,189 @@
+import Foundation
+import MeridianEngine
+import MeridianMarketData
+import MeridianModels
+import MeridianStore
+
+/// The single `@Observable` orchestration layer the UI watches. It owns the twice-daily refresh pipeline:
+/// gather snapshots (live → cached → seed), score them with the pure `RecommendationEngine`, persist the
+/// result, compute the afternoon change explanation when both runs exist, and publish a tiny
+/// `WidgetSnapshot` into the App Group. All UI-facing state is read-only from the outside.
+@MainActor
+@Observable
+public final class RecommendationStore {
+  /// The latest run for today (afternoon if present, otherwise morning).
+  public private(set) var today: Recommendation?
+  /// Today's morning run, if one has been computed.
+  public private(set) var morning: Recommendation?
+  /// Recent recommendations, newest first.
+  public private(set) var history: [Recommendation]
+  /// The snapshots behind the latest run, keyed by `indexID`, so detail screens can show raw inputs
+  /// (price history, CAPE, PE, yields) without re-fetching.
+  public private(set) var latestSnapshots: [String: IndexSnapshot] = [:]
+  /// True while a refresh is in flight, for loading affordances.
+  public private(set) var isRefreshing: Bool
+  /// A human-readable description of the last failure, or `nil` when the last run succeeded.
+  public private(set) var lastError: String?
+
+  private let store: MeridianStore
+  private let provider: MarketDataProviding
+
+  public init(store: MeridianStore, provider: MarketDataProviding) {
+    self.store = store
+    self.provider = provider
+    today = nil
+    morning = nil
+    history = []
+    isRefreshing = true
+    lastError = nil
+  }
+
+  /// Composition root for the app: the bundled seed provider over the shared App Group store.
+  public static func live() throws -> RecommendationStore {
+    let store = try MeridianStore()
+    return RecommendationStore(store: store, provider: SeedMarketDataProvider())
+  }
+
+  /// In-memory store seeded from the bundled data, for previews and tests.
+  public static func preview() -> RecommendationStore {
+    RecommendationStore(store: .preview(), provider: SeedMarketDataProvider())
+  }
+
+  // MARK: - Lifecycle
+
+  /// Load persisted state instantly so the UI can render the last known read on launch. The caller
+  /// (`launch()`) follows this with a `refresh` to bring the current session up to date — keeping exactly
+  /// one refresh per launch.
+  public func bootstrap(now: Date) async {
+    reloadState(now: now)
+  }
+
+  /// Run a refresh for `session` (inferred from `now` when nil: before 14:30 local → morning, else
+  /// afternoon). Fetches via the provider — falling back to the cache, then the seed, on error — scores the
+  /// field, persists it, attaches the change explanation once both of today's runs exist, and writes the
+  /// widget payload.
+  public func refresh(session: RunSession?, now: Date) async {
+    let session = session ?? Self.inferSession(now: now)
+    isRefreshing = true
+    lastError = nil
+    defer { isRefreshing = false }
+
+    let snapshots = await snapshots(for: session, on: now)
+    try? store.cacheSnapshots(snapshots, for: session, on: now)
+
+    // Score on a background thread so the main thread stays free to render the loading state.
+    let day = Calendar.current.startOfDay(for: now)
+    let capturedSnapshots = snapshots
+    let recommendation = await Task.detached {
+      RecommendationEngine.recommend(
+        date: day,
+        session: session,
+        generatedAt: now,
+        indices: MarketIndex.catalog,
+        snapshots: capturedSnapshots
+      )
+    }.value
+
+    var persisted = true
+    do {
+      try store.save(recommendation)
+    } catch {
+      persisted = false
+      lastError = "Couldn't save this read locally — showing it for now."
+    }
+
+    attachChangeExplanationIfPossible(on: now)
+    reloadState(now: now)
+
+    // Guarantee the UI is never empty: if persistence failed (so the store read came back without this
+    // run), publish the freshly computed recommendation straight from memory.
+    if !persisted, today == nil {
+      today = recommendation
+      if session == .morning { morning = recommendation }
+      if history.isEmpty { history = [recommendation] }
+      latestSnapshots = Self.keyed(snapshots)
+    }
+
+    publishWidgetSnapshot()
+  }
+
+  // MARK: - Pipeline steps
+
+  /// Snapshots for the run: live provider first, falling back to the day's cache, then the bundled seed.
+  /// Sets `lastError` when the provider fails so the UI can surface a calm, honest message.
+  private func snapshots(for session: RunSession, on date: Date) async -> [IndexSnapshot] {
+    do {
+      return try await provider.snapshots(for: session, on: date)
+    } catch {
+      lastError = "Live data unavailable — showing cached or bundled figures."
+      let cached = store.cachedSnapshots(for: session, on: date)
+      if !cached.isEmpty { return cached }
+      return await (try? SeedMarketDataProvider().snapshots(for: session, on: date)) ?? []
+    }
+  }
+
+  /// When both of today's runs are persisted, compute the change explanation and attach it to the
+  /// afternoon recommendation (re-saving it with the same identity).
+  private func attachChangeExplanationIfPossible(on date: Date) {
+    guard let morningRun = store.recommendation(on: date, session: .morning),
+          let afternoonRun = store.recommendation(on: date, session: .afternoon)
+    else { return }
+
+    let morningSnapshots = Self.keyed(store.cachedSnapshots(for: .morning, on: date))
+    let afternoonSnapshots = Self.keyed(store.cachedSnapshots(for: .afternoon, on: date))
+
+    let explanation = RecommendationEngine.explainChange(
+      morning: morningRun,
+      afternoon: afternoonRun,
+      indices: MarketIndex.catalog,
+      morningSnapshots: morningSnapshots,
+      afternoonSnapshots: afternoonSnapshots
+    )
+
+    let updated = Recommendation(
+      id: afternoonRun.id,
+      date: afternoonRun.date,
+      session: afternoonRun.session,
+      generatedAt: afternoonRun.generatedAt,
+      ranked: afternoonRun.ranked,
+      winnerID: afternoonRun.winnerID,
+      changeExplanation: explanation
+    )
+    try? store.save(updated)
+  }
+
+  /// Refresh the published state from the persisted store for the given day.
+  private func reloadState(now: Date) {
+    let morningRun = store.recommendation(on: now, session: .morning)
+    let afternoonRun = store.recommendation(on: now, session: .afternoon)
+    morning = morningRun
+    today = afternoonRun ?? morningRun
+    history = store.recentRecommendations(limit: 30)
+
+    // Surface the snapshots behind whichever run is current, for the detail screens.
+    let currentSession: RunSession = afternoonRun != nil ? .afternoon : .morning
+    let snapshots = store.cachedSnapshots(for: currentSession, on: now)
+    if !snapshots.isEmpty { latestSnapshots = Self.keyed(snapshots) }
+  }
+
+  /// Build and write the App Group widget payload from the latest run, if any.
+  private func publishWidgetSnapshot() {
+    guard let latest = today else { return }
+    WidgetBridge.write(WidgetBridge.makeSnapshot(from: latest, indices: MarketIndex.catalog))
+  }
+
+  // MARK: - Helpers
+
+  /// Before 14:30 local → morning; at or after → afternoon.
+  private static func inferSession(now: Date) -> RunSession {
+    let components = Calendar.current.dateComponents([.hour, .minute], from: now)
+    let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
+    let cutoff = RunSession.afternoon.scheduledHour * 60 + RunSession.afternoon.scheduledMinute
+    return minutes < cutoff ? .morning : .afternoon
+  }
+
+  /// Index snapshots keyed by `indexID`, as the change engine expects.
+  private static func keyed(_ snapshots: [IndexSnapshot]) -> [String: IndexSnapshot] {
+    Dictionary(snapshots.map { ($0.indexID, $0) }, uniquingKeysWith: { first, _ in first })
+  }
+}

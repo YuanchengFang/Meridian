@@ -1,0 +1,112 @@
+name: Meridian
+
+options:
+  bundleIdPrefix: com.fyc
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: "9Q9CJ6F6NL"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1"
+
+packages:
+  MeridianModels:
+    path: Packages/MeridianModels
+  MeridianDesignSystem:
+    path: Packages/MeridianDesignSystem
+  MeridianMarketData:
+    path: Packages/MeridianMarketData
+  MeridianEngine:
+    path: Packages/MeridianEngine
+  MeridianStore:
+    path: Packages/MeridianStore
+  MeridianServices:
+    path: Packages/MeridianServices
+  MeridianFeatures:
+    path: Packages/MeridianFeatures
+
+targets:
+  Meridian:
+    type: application
+    platform: iOS
+    sources:
+      - path: Meridian
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fyc.meridian
+        PRODUCT_NAME: Meridian
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Meridian/Meridian.entitlements
+    dependencies:
+      - package: MeridianModels
+      - package: MeridianDesignSystem
+      - package: MeridianMarketData
+      - package: MeridianEngine
+      - package: MeridianStore
+      - package: MeridianServices
+      - package: MeridianFeatures
+      - target: MeridianWidgets
+        embed: true
+    info:
+      path: Meridian/Info.plist
+      properties:
+        CFBundleDisplayName: Meridian
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: en
+        # Declaring zh-Hans makes iOS offer Chinese and follow the system language at runtime.
+        CFBundleLocalizations:
+          - en
+          - zh-Hans
+        # UILaunchScreen with a background color that matches the app's cream palette, so the
+        # transition from launch screen to live content is seamless instead of white→cream.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - fetch
+          - processing
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.fyc.meridian.refresh
+        ITSAppUsesNonExemptEncryption: false
+        NSUserNotificationsUsageDescription: Meridian sends you a gentle nudge twice a day when a fresh read on the markets is ready.
+
+  MeridianWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: MeridianWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fyc.meridian.widgets
+        PRODUCT_NAME: MeridianWidgets
+        CODE_SIGN_ENTITLEMENTS: MeridianWidgets/MeridianWidgets.entitlements
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: MeridianModels
+      - package: MeridianDesignSystem
+    info:
+      path: MeridianWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Meridian
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - zh-Hans
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

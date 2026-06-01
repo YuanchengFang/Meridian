@@ -1,0 +1,45 @@
+import SwiftUI
+
+/// A circular gauge for a `0...1` Buy Attractiveness Score. Amber ring on a faint track, with the score
+/// rendered as a percentage in rounded numerals at the center.
+public struct AttractivenessGauge: View {
+  let score: Double
+  let diameter: CGFloat
+  let lineWidth: CGFloat
+
+  public init(score: Double, diameter: CGFloat = 96, lineWidth: CGFloat = 10) {
+    self.score = max(0, min(1, score))
+    self.diameter = diameter
+    self.lineWidth = lineWidth
+  }
+
+  private var scoreText: String {
+    "\(Int((score * 100).rounded()))"
+  }
+
+  public var body: some View {
+    ZStack {
+      Circle()
+        .stroke(Color.appInk.opacity(0.08), lineWidth: lineWidth)
+      Circle()
+        .trim(from: 0, to: score)
+        .stroke(
+          Color.appAccent,
+          style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
+        )
+        .rotationEffect(.degrees(-90))
+      VStack(spacing: 0) {
+        Text("\(Int((score * 100).rounded()))")
+          .font(.appNumber(diameter * 0.30, weight: .bold))
+          .foregroundStyle(Color.appInk)
+        Text("/ 100", bundle: .module)
+          .font(.system(size: diameter * 0.12, weight: .medium, design: .rounded))
+          .foregroundStyle(.secondary)
+      }
+    }
+    .frame(width: diameter, height: diameter)
+    .accessibilityElement()
+    .accessibilityLabel(Text("Buy attractiveness", bundle: .module))
+    .accessibilityValue(Text("\(scoreText) out of 100", bundle: .module))
+  }
+}

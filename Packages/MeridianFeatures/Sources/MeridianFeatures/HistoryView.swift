@@ -1,0 +1,133 @@
+import MeridianDesignSystem
+import MeridianModels
+import MeridianServices
+import SwiftUI
+
+/// A log of recent reads, grouped by trading day. Each day shows the morning and afternoon picks and a mark
+/// when the afternoon switched away from the morning pick.
+public struct HistoryView: View {
+  @Environment(RecommendationStore.self) private var store
+
+  public init() {}
+
+  /// Recent runs collapsed into per-day groups, newest day first.
+  private var days: [DayGroup] {
+    let calendar = Calendar.current
+    let grouped = Dictionary(grouping: store.history) { calendar.startOfDay(for: $0.date) }
+    return grouped.keys.sorted(by: >).map { day in
+      let runs = grouped[day] ?? []
+      return DayGroup(
+        day: day,
+        morning: runs.first { $0.session == .morning },
+        afternoon: runs.first { $0.session == .afternoon }
+      )
+    }
+  }
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        SerifPageHeader(
+          LocalizedStringKey(String(localized: "History", bundle: .module)),
+          subtitle: LocalizedStringKey(
+            String(localized: "How the pick has moved, day by day", bundle: .module)
+          )
+        )
+
+        if days.isEmpty {
+          Text("No history yet — your past reads will collect here.", bundle: .module)
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 60)
+        } else {
+          ForEach(days) { group in
+            dayCard(group)
+          }
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle(Text("History", bundle: .module))
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  private func dayCard(_ group: DayGroup) -> some View {
+    VStack(alignment: .leading, spacing: 14) {
+      HStack {
+        Text(group.day.editorialDay)
+          .font(.appHeadline)
+          .foregroundStyle(Color.appInk)
+        Spacer()
+        if group.changed {
+          Label {
+            Text("Changed", bundle: .module)
+          } icon: {
+            Image(systemName: "arrow.triangle.swap")
+          }
+          .font(.system(.caption, design: .rounded).weight(.semibold))
+          .foregroundStyle(Color.appAccent)
+        }
+      }
+
+      if let morning = group.morning {
+        runRow(morning)
+      }
+      if let afternoon = group.afternoon {
+        if group.morning != nil {
+          Divider().overlay(Color.appInk.opacity(0.06))
+        }
+        runRow(afternoon)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private func runRow(_ run: Recommendation) -> some View {
+    let info = FeatureSupport.display(for: run.winnerID)
+    return HStack(spacing: 12) {
+      Text(run.session.timeLabel)
+        .font(.appNumber(14, weight: .semibold))
+        .foregroundStyle(Color.appInk.opacity(0.55))
+        .frame(width: 48, alignment: .leading)
+      Text(info.flag).font(.system(size: 18))
+      Text(info.name)
+        .font(.system(.body, design: .serif))
+        .foregroundStyle(Color.appInk)
+      Spacer(minLength: 8)
+      if let winner = run.winner {
+        Text("\(Int((winner.attractiveness * 100).rounded()))")
+          .font(.appNumber(15, weight: .semibold))
+          .foregroundStyle(Color.appInk.opacity(0.7))
+      }
+    }
+  }
+}
+
+/// One day's pair of runs.
+private struct DayGroup: Identifiable {
+  let day: Date
+  let morning: Recommendation?
+  let afternoon: Recommendation?
+
+  var id: Date {
+    day
+  }
+
+  var changed: Bool {
+    afternoon?.changeExplanation?.changed ?? false
+  }
+}
+
+#if DEBUG
+  #Preview {
+    PreviewHost {
+      NavigationStack {
+        HistoryView()
+      }
+    }
+  }
+#endif

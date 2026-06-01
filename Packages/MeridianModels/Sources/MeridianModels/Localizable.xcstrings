@@ -1,0 +1,171 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Afternoon" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "午盘" } }
+      }
+    },
+    "China" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中国" } }
+      }
+    },
+    "Data not live" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "非实时数据" } }
+      }
+    },
+    "Europe" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "欧洲" } }
+      }
+    },
+    "Fundamentals unchanged" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "基本面未变" } }
+      }
+    },
+    "Germany" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "德国" } }
+      }
+    },
+    "High conviction" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "高信心" } }
+      }
+    },
+    "Hong Kong" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中国香港" } }
+      }
+    },
+    "How cheap the index is versus its own long-run average." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "该指数相对自身长期均值的便宜程度。" } }
+      }
+    },
+    "Income" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "股息" } }
+      }
+    },
+    "India" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "印度" } }
+      }
+    },
+    "Japan" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "日本" } }
+      }
+    },
+    "Low conviction" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "低信心" } }
+      }
+    },
+    "Macro" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "宏观" } }
+      }
+    },
+    "Moderate conviction" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中等信心" } }
+      }
+    },
+    "Morning" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "早盘" } }
+      }
+    },
+    "Most of the change came from a short-term price move, which can reverse by the close." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本次变化主要来自短期价格波动,收盘前可能反转。" } }
+      }
+    },
+    "Narrow margin" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "优势微弱" } }
+      }
+    },
+    "Possible intraday noise" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可能是日内噪音" } }
+      }
+    },
+    "Risk Premium" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "风险溢价" } }
+      }
+    },
+    "The dividend cushion you're paid to wait." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "持有等待期间获得的股息缓冲。" } }
+      }
+    },
+    "The new pick has dipped below its 200-day average — buying a falling trend carries extra risk." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "新选中的指数已跌破其 200 日均线——买入下行趋势有额外风险。" } }
+      }
+    },
+    "The top two indices are nearly tied, so a small data update could swing the pick again." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "前两名几乎持平,数据的小幅更新就可能再次改变结论。" } }
+      }
+    },
+    "This read used cached or bundled data, not a fresh quote, so treat it as indicative." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本次读数使用了缓存或内置数据,而非实时报价,仅供参考。" } }
+      }
+    },
+    "Trend" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "趋势" } }
+      }
+    },
+    "Trend turning down" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "趋势转弱" } }
+      }
+    },
+    "United Kingdom" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "英国" } }
+      }
+    },
+    "United States" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "美国" } }
+      }
+    },
+    "Valuation" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "估值" } }
+      }
+    },
+    "Valuations barely moved since this morning; today's switch rests on shorter-term signals." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "自今早以来估值几乎未变,今天的切换依赖于更短期的信号。" } }
+      }
+    },
+    "What equities yield over local government bonds." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "股票相对本地政府债券的超额收益。" } }
+      }
+    },
+    "Whether local interest rates are a tailwind or a headwind." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本地利率是顺风还是逆风。" } }
+      }
+    },
+    "Whether price is in a healthy uptrend, not stretched or falling." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "价格是否处于健康上升趋势,而非过度拉伸或下跌。" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

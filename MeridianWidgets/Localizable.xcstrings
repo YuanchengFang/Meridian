@@ -1,0 +1,39 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@" : {
+
+    },
+    "Meridian's most attractive index to buy now, with its score and headline." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meridian 当前买入吸引力最高的指数,附其评分与要点。"
+          }
+        }
+      }
+    },
+    "Pick changed this afternoon" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "精选在午盘发生变化"
+          }
+        }
+      }
+    },
+    "Today's Pick" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日精选"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

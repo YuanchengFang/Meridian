@@ -1,0 +1,68 @@
+import Foundation
+import MeridianEngine
+import MeridianModels
+
+/// Small, view-agnostic helpers shared across the feature screens. Kept free of SwiftUI so they read like
+/// plain presentation logic. Nothing here duplicates engine math — conviction thresholds are sourced from
+/// `EngineConstants` so the UI and the engine never disagree.
+enum FeatureSupport {
+  /// Display name + region flag for an index id, falling back gracefully when the id is unknown.
+  static func display(for indexID: String) -> (name: String, shortName: String, flag: String) {
+    guard let index = MarketIndex.named(indexID) else {
+      return (indexID.uppercased(), indexID.uppercased(), "🏳️")
+    }
+    return (index.name, index.shortName, index.region.flag)
+  }
+
+  /// The conviction to show in the hero. Afternoon runs carry one in their change explanation; for any run
+  /// without one we derive it from the winner margin using the same thresholds the engine uses.
+  static func conviction(for recommendation: Recommendation) -> Conviction {
+    if let conviction = recommendation.changeExplanation?.conviction {
+      return conviction
+    }
+    let margin = recommendation.winnerMargin
+    if margin >= EngineConstants.convictionHighMargin { return .high }
+    if margin >= EngineConstants.convictionModerateMargin { return .moderate }
+    return .low
+  }
+
+  /// A calm one-line rationale for the pick, taken from the strongest factor's self-documenting detail.
+  static func rationale(for result: IndexResult?) -> String {
+    result?.leadingFactor?.detail
+      ?? String(localized: "A balanced read across the five factors.", bundle: .module)
+  }
+
+  /// "Morning · 10:00" style label for a run.
+  static func runLabel(for recommendation: Recommendation) -> String {
+    "\(recommendation.session.label) · \(recommendation.session.timeLabel)"
+  }
+
+  /// A human direction word for a factor delta.
+  static func directionWord(for delta: FactorDelta) -> String {
+    if delta.delta > 0.0001 { return String(localized: "strengthened", bundle: .module) }
+    if delta.delta < -0.0001 { return String(localized: "weakened", bundle: .module) }
+    return String(localized: "held steady", bundle: .module)
+  }
+
+  /// Margin rendered as percentage points, one decimal — e.g. `0.041` → `"4.1"`.
+  static func marginPoints(_ margin: Double) -> String {
+    String(format: "%.1f", margin * 100)
+  }
+
+  /// A fraction rendered as a percentage, one decimal — e.g. `0.066` → `"6.6%"`.
+  static func percent(_ fraction: Double) -> String {
+    String(format: "%.1f%%", fraction * 100)
+  }
+
+  /// An index price level with thousands grouping and no decimals — e.g. `3672.0` → `"3,672"`.
+  static func price(_ value: Double) -> String {
+    value.formatted(.number.precision(.fractionLength(0)).grouping(.automatic))
+  }
+}
+
+extension Date {
+  /// A medium editorial date, e.g. "30 May 2026".
+  var editorialDay: String {
+    formatted(.dateTime.day().month(.wide).year())
+  }
+}

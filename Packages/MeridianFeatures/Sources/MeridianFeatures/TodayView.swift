@@ -1,0 +1,312 @@
+import MeridianDesignSystem
+import MeridianModels
+import MeridianServices
+import SwiftUI
+
+/// The home screen: today's pick rendered as a hero (name, flag, gauge, conviction, one-line rationale),
+/// the factor breakdown, an optional "why it changed this afternoon" card, and the ranked field. Reads the
+/// shared `RecommendationStore` from the environment — no view model. Pull-to-refresh re-runs the engine.
+public struct TodayView: View {
+  @Environment(RecommendationStore.self) private var store
+  @Environment(Router.self) private var router
+  @State private var showFullRanking = false
+
+  public init() {}
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        SerifPageHeader(
+          LocalizedStringKey(String(localized: "Today", bundle: .module)),
+          subtitle: LocalizedStringKey(subtitle)
+        )
+
+        if let error = store.lastError {
+          errorBanner(error)
+        }
+
+        if let today = store.today, let winner = today.winner {
+          heroCard(today: today, winner: winner)
+          factorCard(winner: winner)
+          if let change = today.changeExplanation, change.changed {
+            changeCard(change)
+          }
+          rankingCard(today: today)
+        } else if store.isRefreshing {
+          loadingState
+        } else {
+          emptyState
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle("")
+    .navigationBarTitleDisplayMode(.inline)
+    .toolbar { toolbarButtons }
+    .refreshable {
+      await store.refresh(session: nil, now: .now)
+    }
+  }
+
+  // MARK: - Header
+
+  private var subtitle: String {
+    if let today = store.today {
+      return "\(FeatureSupport.runLabel(for: today)) · \(today.date.editorialDay)"
+    }
+    return String(localized: "Your twice-daily read on where value sits", bundle: .module)
+  }
+
+  @ToolbarContentBuilder
+  private var toolbarButtons: some ToolbarContent {
+    ToolbarItemGroup(placement: .topBarTrailing) {
+      NavigationLink(value: RouterDestination.history) {
+        Image(systemName: "clock.arrow.circlepath")
+      }
+      .buttonStyle(.circleIcon)
+      .accessibilityLabel(Text("History", bundle: .module))
+      NavigationLink(value: RouterDestination.methodology) {
+        Image(systemName: "book")
+      }
+      .buttonStyle(.circleIcon)
+      .accessibilityLabel(Text("Methodology", bundle: .module))
+      NavigationLink(value: RouterDestination.settings) {
+        Image(systemName: "gearshape")
+      }
+      .buttonStyle(.circleIcon)
+      .accessibilityLabel(Text("Settings", bundle: .module))
+    }
+  }
+
+  // MARK: - Hero
+
+  private func heroCard(today: Recommendation, winner: IndexResult) -> some View {
+    let info = FeatureSupport.display(for: winner.indexID)
+    return VStack(alignment: .leading, spacing: 16) {
+      Text("Today's pick", bundle: .module)
+        .font(.system(.footnote, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appTeal)
+        .textCase(.uppercase)
+
+      HStack(alignment: .center, spacing: 16) {
+        VStack(alignment: .leading, spacing: 8) {
+          HStack(spacing: 8) {
+            Text(info.flag).font(.system(size: 26))
+            Text(info.name)
+              .font(.appTitle)
+              .foregroundStyle(Color.appInk)
+              .fixedSize(horizontal: false, vertical: true)
+          }
+          ConvictionBadge(FeatureSupport.conviction(for: today))
+        }
+        Spacer(minLength: 8)
+        AttractivenessGauge(score: winner.attractiveness)
+      }
+
+      Text(FeatureSupport.rationale(for: winner))
+        .font(.system(.body, design: .serif))
+        .foregroundStyle(Color.appInk.opacity(0.85))
+        .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  // MARK: - Factor breakdown
+
+  private func factorCard(winner: IndexResult) -> some View {
+    VStack(alignment: .leading, spacing: 16) {
+      sectionTitle(Text("Why", bundle: .module), systemImage: "list.bullet.rectangle")
+      ForEach(winner.factors) { factor in
+        FactorBar(factor)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  // MARK: - Change explanation
+
+  private func changeCard(_ change: ChangeExplanation) -> some View {
+    VStack(alignment: .leading, spacing: 16) {
+      sectionTitle(
+        Text("Why it changed this afternoon", bundle: .module),
+        systemImage: "arrow.triangle.swap"
+      )
+
+      Text(change.summary)
+        .font(.system(.body, design: .serif))
+        .foregroundStyle(Color.appInk.opacity(0.85))
+        .fixedSize(horizontal: false, vertical: true)
+
+      if !change.drivers.isEmpty {
+        VStack(alignment: .leading, spacing: 10) {
+          Text("Leading drivers", bundle: .module)
+            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+            .foregroundStyle(Color.appInk.opacity(0.7))
+          ForEach(change.drivers.prefix(3)) { driver in
+            DriverRow(delta: driver)
+          }
+        }
+      }
+
+      if !change.risks.isEmpty {
+        Divider().overlay(Color.appInk.opacity(0.08))
+        VStack(alignment: .leading, spacing: 14) {
+          Text("Risks to weigh", bundle: .module)
+            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+            .foregroundStyle(Color.appInk.opacity(0.7))
+          ForEach(change.risks) { risk in
+            RiskCallout(risk)
+          }
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  // MARK: - Ranking
+
+  private func rankingCard(today: Recommendation) -> some View {
+    let visible = showFullRanking ? today.ranked : Array(today.ranked.prefix(3))
+    return VStack(alignment: .leading, spacing: 8) {
+      HStack {
+        sectionTitle(Text("Full ranking", bundle: .module), systemImage: "trophy")
+        Spacer()
+        if today.ranked.count > 3 {
+          Button {
+            withAnimation(.easeInOut(duration: 0.2)) { showFullRanking.toggle() }
+          } label: {
+            Text(showFullRanking ? "Show less" : "View full ranking", bundle: .module)
+          }
+          .font(.system(.footnote, design: .rounded).weight(.semibold))
+          .foregroundStyle(Color.appTeal)
+        }
+      }
+      .padding(.bottom, 4)
+
+      ForEach(Array(visible.enumerated()), id: \.element.id) { _, result in
+        NavigationLink(value: RouterDestination.indexDetail(indexID: result.indexID)) {
+          let info = FeatureSupport.display(for: result.indexID)
+          IndexRow(
+            rank: result.rank,
+            name: info.name,
+            regionFlag: info.flag,
+            attractiveness: result.attractiveness,
+            isWinner: result.indexID == today.winnerID
+          )
+        }
+        .buttonStyle(.plain)
+        if result.id != visible.last?.id {
+          Divider().overlay(Color.appInk.opacity(0.06))
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  // MARK: - States
+
+  private var loadingState: some View {
+    VStack(spacing: 14) {
+      ProgressView()
+      Text("Computing today's read…", bundle: .module)
+        .font(.callout)
+        .foregroundStyle(.secondary)
+    }
+    .frame(maxWidth: .infinity)
+    .padding(.vertical, 60)
+  }
+
+  private var emptyState: some View {
+    VStack(spacing: 14) {
+      Image(systemName: "chart.bar.doc.horizontal")
+        .font(.system(size: 32, weight: .light))
+        .foregroundStyle(Color.appTeal)
+      Text("No read yet", bundle: .module)
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+      Text("Pull to refresh to compute today's recommendation.", bundle: .module)
+        .font(.callout)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+      Button {
+        Task { await store.refresh(session: nil, now: .now) }
+      } label: {
+        Text("Refresh now", bundle: .module)
+      }
+      .buttonStyle(.softPill)
+      .fixedSize()
+    }
+    .frame(maxWidth: .infinity)
+    .padding(.vertical, 50)
+  }
+
+  private func errorBanner(_ message: String) -> some View {
+    HStack(alignment: .top, spacing: 10) {
+      Image(systemName: "wifi.slash")
+        .foregroundStyle(Color.appCaution)
+      Text(message)
+        .font(.footnote)
+        .foregroundStyle(Color.appInk.opacity(0.8))
+        .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(12)
+    .background(
+      RoundedRectangle(cornerRadius: 16, style: .continuous)
+        .fill(Color.appWarmTag.opacity(0.35))
+    )
+  }
+
+  private func sectionTitle(_ text: Text, systemImage: String) -> some View {
+    HStack(spacing: 8) {
+      Image(systemName: systemImage)
+        .font(.system(size: 14, weight: .semibold))
+        .foregroundStyle(Color.appTeal)
+      text
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+    }
+  }
+}
+
+/// A single change driver: factor name, direction, and the before → after factor scores.
+private struct DriverRow: View {
+  let delta: FactorDelta
+
+  var body: some View {
+    HStack(spacing: 10) {
+      Image(systemName: delta.kind.systemImage)
+        .font(.system(size: 13, weight: .semibold))
+        .foregroundStyle(Color.appTeal)
+        .frame(width: 18)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(delta.kind.title)
+          .font(.system(.subheadline, design: .serif).weight(.semibold))
+          .foregroundStyle(Color.appInk)
+        Text(FeatureSupport.directionWord(for: delta))
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      }
+      Spacer(minLength: 8)
+      Text("\(Int((delta.before * 100).rounded())) → \(Int((delta.after * 100).rounded()))")
+        .font(.appNumber(14, weight: .semibold))
+        .foregroundStyle(delta.delta >= 0 ? Color.appPositive : Color.appCaution)
+    }
+  }
+}
+
+#if DEBUG
+  #Preview {
+    PreviewHost {
+      NavigationStack {
+        TodayView()
+      }
+    }
+  }
+#endif

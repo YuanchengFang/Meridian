@@ -1,0 +1,74 @@
+import Foundation
+import Testing
+@testable import MeridianModels
+
+@Suite("MeridianModels contract")
+struct MeridianModelsTests {
+  @Test("Catalog holds the expected core indices and unique ids")
+  func catalogIntegrity() {
+    let catalog = MarketIndex.catalog
+    #expect(catalog.count == 10)
+    let ids = Set(catalog.map(\.id))
+    #expect(ids.count == catalog.count, "ids must be unique")
+    #expect(MarketIndex.named("spx")?.name == "S&P 500")
+    for index in catalog {
+      #expect(index.valuationReference.capeStandardDeviation > 0)
+      #expect(index.valuationReference.peStandardDeviation > 0)
+    }
+  }
+
+  @Test("Factor default weights sum to 1.0")
+  func factorWeightsSumToOne() {
+    let total = FactorKind.allCases.reduce(0) { $0 + $1.defaultWeight }
+    #expect(abs(total - 1.0) < 1e-9)
+  }
+
+  @Test("FactorScore clamps value into 0...1 and computes contribution")
+  func factorScoreClamps() {
+    let high = FactorScore(kind: .valuation, value: 1.5, weight: 0.35, detail: "x")
+    #expect(high.value == 1.0)
+    let low = FactorScore(kind: .income, value: -0.2, weight: 0.1, detail: "x")
+    #expect(low.value == 0.0)
+    let mid = FactorScore(kind: .trend, value: 0.5, weight: 0.2, detail: "x")
+    #expect(abs(mid.contribution - 0.1) < 1e-9)
+  }
+
+  @Test("Run session schedule matches 10:00 / 14:30")
+  func sessionSchedule() {
+    #expect(RunSession.morning.timeLabel == "10:00")
+    #expect(RunSession.afternoon.timeLabel == "14:30")
+  }
+
+  @Test("Moving average uses trailing 200 closes")
+  func movingAverage() {
+    let closes = Array(stride(from: 1.0, through: 220.0, by: 1.0))
+    let snap = IndexSnapshot(
+      indexID: "spx", asOf: Date(timeIntervalSince1970: 0), price: 220,
+      closeHistory: closes, provenance: .seed
+    )
+    // Trailing 200 closes are 21...220, mean = (21+220)/2 = 120.5
+    #expect(abs((snap.movingAverage200 ?? 0) - 120.5) < 1e-9)
+  }
+
+  @Test("Earnings yield prefers CAPE then falls back to trailing PE")
+  func earningsYield() {
+    let withCape = IndexSnapshot(
+      indexID: "a", asOf: .init(timeIntervalSince1970: 0), price: 1, closeHistory: [1],
+      cape: 25, trailingPE: 10, provenance: .seed
+    )
+    #expect(abs((withCape.earningsYield ?? 0) - 0.04) < 1e-9)
+    let peOnly = IndexSnapshot(
+      indexID: "b", asOf: .init(timeIntervalSince1970: 0), price: 1, closeHistory: [1],
+      trailingPE: 20, provenance: .seed
+    )
+    #expect(abs((peOnly.earningsYield ?? 0) - 0.05) < 1e-9)
+  }
+
+  @Test("WidgetSnapshot round-trips through Codable")
+  func widgetSnapshotCodable() throws {
+    let original = WidgetSnapshot.placeholder
+    let data = try JSONEncoder().encode(original)
+    let decoded = try JSONDecoder().decode(WidgetSnapshot.self, from: data)
+    #expect(decoded == original)
+  }
+}

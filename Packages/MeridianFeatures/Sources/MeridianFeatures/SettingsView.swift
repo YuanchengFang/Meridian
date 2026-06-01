@@ -1,0 +1,138 @@
+import Foundation
+import MeridianDesignSystem
+import MeridianServices
+import SwiftUI
+
+/// App preferences and the standing disclaimer. Owns only view-local state; notification scheduling is
+/// delegated to `NotificationScheduler` from the services layer.
+public struct SettingsView: View {
+  @State private var scheduler = NotificationScheduler()
+  @State private var notificationsEnabled = false
+
+  public init() {}
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        SerifPageHeader(
+          LocalizedStringKey(String(localized: "Settings", bundle: .module)),
+          subtitle: LocalizedStringKey(
+            String(localized: "Notifications, data and the fine print", bundle: .module)
+          )
+        )
+
+        notificationsCard
+        dataSourceCard
+        disclaimerCard
+        versionFooter
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle(Text("Settings", bundle: .module))
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  // MARK: - Cards
+
+  private var notificationsCard: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      Toggle(isOn: notificationsBinding) {
+        VStack(alignment: .leading, spacing: 3) {
+          Text("Daily reminders", bundle: .module)
+            .font(.system(.body, design: .serif).weight(.semibold))
+            .foregroundStyle(Color.appInk)
+          Text("A nudge at 10:00 and 14:30 when each read is ready.", bundle: .module)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+      }
+      .tint(Color.appAccent)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private var notificationsBinding: Binding<Bool> {
+    Binding(
+      get: { notificationsEnabled },
+      set: { newValue in
+        if newValue {
+          Task {
+            let granted = await scheduler.requestAuthorization()
+            notificationsEnabled = granted
+            if granted { scheduler.scheduleDailyRuns() }
+          }
+        } else {
+          notificationsEnabled = false
+        }
+      }
+    )
+  }
+
+  private var dataSourceCard: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Label {
+        Text("Data source", bundle: .module)
+      } icon: {
+        Image(systemName: "shippingbox")
+      }
+      .font(.system(.subheadline, design: .rounded).weight(.semibold))
+      .foregroundStyle(Color.appTeal)
+      Text(
+        "Meridian ships with a bundled dataset so it always works offline. When a live quote is available it is used and cached; otherwise the most recent cached or bundled figures are shown, and reads are marked accordingly.",
+        bundle: .module
+      )
+      .font(.system(.body, design: .serif))
+      .foregroundStyle(Color.appInk.opacity(0.85))
+      .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private var disclaimerCard: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Label {
+        Text("Not financial advice", bundle: .module)
+      } icon: {
+        Image(systemName: "exclamationmark.bubble")
+      }
+      .font(.system(.subheadline, design: .rounded).weight(.semibold))
+      .foregroundStyle(Color.appCaution)
+      Text(
+        "Meridian is an educational tool. Its scores are reproducible signals derived from public fundamentals, not recommendations to buy or sell. Do your own research and consider professional advice before investing.",
+        bundle: .module
+      )
+      .font(.system(.body, design: .serif))
+      .foregroundStyle(Color.appInk.opacity(0.85))
+      .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private var versionFooter: some View {
+    Text("Meridian \(appVersion)")
+      .font(.footnote)
+      .foregroundStyle(.secondary)
+      .frame(maxWidth: .infinity, alignment: .center)
+      .padding(.top, 4)
+  }
+
+  private var appVersion: String {
+    let info = Bundle.main.infoDictionary
+    let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+    let build = info?["CFBundleVersion"] as? String ?? "1"
+    return "\(short) (\(build))"
+  }
+}
+
+#if DEBUG
+  #Preview {
+    NavigationStack {
+      SettingsView()
+    }
+  }
+#endif

@@ -1,0 +1,357 @@
+import Foundation
+import MeridianModels
+import Testing
+@testable import MeridianEngine
+
+// MARK: - Fixtures
+
+/// A 200-day flat close history so the 200-day moving average is exactly 100.
+private let flatHistory = Array(repeating: 100.0, count: 200)
+
+/// A reference shared by the synthetic `alpha`/`beta` indices used in the change-engine tests.
+private let sharedReference = ValuationReference(
+  capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4
+)
+
+private func index(_ id: String, reference: ValuationReference = sharedReference) -> MarketIndex {
+  MarketIndex(
+    id: id, symbol: id.uppercased(), name: id.capitalized, shortName: id.capitalized,
+    region: .unitedStates, currency: "USD", valuationReference: reference
+  )
+}
+
+private func snapshot(
+  _ id: String,
+  price: Double = 100,
+  history: [Double] = flatHistory,
+  cape: Double? = nil,
+  trailingPE: Double? = nil,
+  dividendYield: Double? = nil,
+  tenYearYield: Double? = nil,
+  tenYearYieldPrior: Double? = nil,
+  provenance: DataProvenance = .seed
+) -> IndexSnapshot {
+  IndexSnapshot(
+    indexID: id, asOf: Date(timeIntervalSince1970: 0), price: price, closeHistory: history,
+    cape: cape, trailingPE: trailingPE, dividendYield: dividendYield,
+    tenYearYield: tenYearYield, tenYearYieldPrior: tenYearYieldPrior, provenance: provenance
+  )
+}
+
+private func approx(_ a: Double, _ b: Double, tol: Double = 1e-6) -> Bool {
+  abs(a - b) < tol
+}
+
+// MARK: - 2.1 Valuation
+
+@Test
+func valuationAtMeanIsHalf() throws {
+  let ix = index(
+    "spx",
+    reference: .init(capeMean: 27, capeStandardDeviation: 6, peMean: 19, peStandardDeviation: 4)
+  )
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("spx", cape: 27))
+  #expect(try approx(#require(result.factor(.valuation)?.value), 0.5))
+}
+
+@Test
+func valuationOneSigmaCheap() throws {
+  // cape one σ below the mean → z = −1 → sigmoid(1) ≈ 0.7310586.
+  let ix = index(
+    "spx",
+    reference: .init(capeMean: 27, capeStandardDeviation: 6, peMean: 19, peStandardDeviation: 4)
+  )
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("spx", cape: 21))
+  #expect(try approx(#require(result.factor(.valuation)?.value), 0.7310585786))
+}
+
+@Test
+func valuationFallsBackToTrailingPE() throws {
+  let ix = index(
+    "spx",
+    reference: .init(capeMean: 27, capeStandardDeviation: 6, peMean: 19, peStandardDeviation: 4)
+  )
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("spx", trailingPE: 19))
+  #expect(try approx(#require(result.factor(.valuation)?.value), 0.5))
+  #expect(try #require(result.factor(.valuation)?.detail.hasPrefix("PE 19.0")))
+}
+
+// MARK: - 2.2 Risk premium
+
+@Test
+func riskPremiumNormalization() throws {
+  // cape 20 → earnings yield 0.05; bonds 0.02 → erp 0.03 → (0.03 + 0.01) / 0.07 ≈ 0.5714286.
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 20, tenYearYield: 0.02)
+  )
+  #expect(try approx(#require(result.factor(.riskPremium)?.value), 0.04 / 0.07))
+}
+
+// MARK: - 2.3 Trend
+
+@Test
+func trendPeaksTwoPercentAboveAverage() throws {
+  // price 102 vs MA 100 → ext = 0.02 = peak → value 1.0.
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 102))
+  #expect(try approx(#require(result.factor(.trend)?.value), 1.0))
+}
+
+@Test
+func trendAtAverage() throws {
+  // ext = 0 → exp(−((−0.02)/0.12)^2) ≈ 0.9726045.
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 100))
+  #expect(try approx(#require(result.factor(.trend)?.value), 0.9726044771, tol: 1e-6))
+}
+
+@Test
+func trendOmittedWithoutHistory() {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: []))
+  #expect(result.factor(.trend) == nil)
+}
+
+// MARK: - 2.4 Income
+
+@Test
+func incomeHalfAndClamped() throws {
+  let half = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.025))
+  #expect(try approx(#require(half.factor(.income)?.value), 0.5))
+  let clamped = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.10))
+  #expect(try approx(#require(clamped.factor(.income)?.value), 1.0))
+}
+
+// MARK: - 2.5 Macro
+
+@Test
+func macroTailwindOnFallingYields() throws {
+  // 25bp drop → sigmoid(0.0025 * 200) = sigmoid(0.5) ≈ 0.6224593.
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.04, tenYearYieldPrior: 0.0425)
+  )
+  #expect(try approx(#require(result.factor(.macro)?.value), 0.6224593312, tol: 1e-6))
+  #expect(result.factor(.macro)?.detail == "Local 10-year yields fell 25bp — a tailwind.")
+}
+
+// MARK: - §3 Renormalization
+
+@Test
+func renormalizesToSingleAvailableFactor() throws {
+  // Only valuation has data: no history, no yields, no dividend.
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], cape: 20))
+  #expect(result.factors.count == 1)
+  #expect(try approx(#require(result.factor(.valuation)?.weight), 1.0))
+  #expect(try approx(result.attractiveness, #require(result.factor(.valuation)?.value)))
+}
+
+@Test
+func renormalizesOverValuationAndIncome() throws {
+  // valuation (0.35) + income (0.10) only → weights 0.35/0.45 and 0.10/0.45.
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", history: [], cape: 20, dividendYield: 0.025)
+  )
+  #expect(result.factors.count == 2)
+  #expect(try approx(#require(result.factor(.valuation)?.weight), 0.35 / 0.45))
+  #expect(try approx(#require(result.factor(.income)?.weight), 0.10 / 0.45))
+  #expect(approx(result.factors.reduce(0) { $0 + $1.weight }, 1.0))
+}
+
+// MARK: - §3 Ranking & tie-breaks
+
+@Test
+func ranksByAttractivenessDescending() {
+  let cheap = index("cheap")
+  let rich = index("rich")
+  let snaps = [
+    snapshot("cheap", cape: 10, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    snapshot("rich", cape: 30, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
+  ]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [rich, cheap], snapshots: snaps
+  )
+  #expect(rec.ranked.map(\.indexID) == ["cheap", "rich"])
+  #expect(rec.ranked.map(\.rank) == [1, 2])
+  #expect(rec.winnerID == "cheap")
+  #expect(rec.changeExplanation == nil)
+}
+
+@Test
+func tieBreaksDeterministicallyByIndexID() {
+  // Identical inputs → identical attractiveness and valuation → final tie-break is indexID ascending.
+  let snaps = [snapshot("bbb", cape: 20), snapshot("aaa", cape: 20)]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("bbb"), index("aaa")], snapshots: snaps
+  )
+  #expect(rec.ranked.map(\.indexID) == ["aaa", "bbb"])
+  #expect(rec.winnerID == "aaa")
+}
+
+// MARK: - Change engine fixtures
+
+/// Builds morning/afternoon recommendations for `alpha` and `beta` from the given snapshots.
+private func runs(
+  alphaMorning: IndexSnapshot, betaMorning: IndexSnapshot,
+  alphaAfternoon: IndexSnapshot, betaAfternoon: IndexSnapshot
+) -> (Recommendation, Recommendation, [String: IndexSnapshot], [String: IndexSnapshot], [MarketIndex]) {
+  let indices = [index("alpha"), index("beta")]
+  let day = Date(timeIntervalSince1970: 0)
+  let morning = RecommendationEngine.recommend(
+    date: day, session: .morning, generatedAt: day, indices: indices,
+    snapshots: [alphaMorning, betaMorning]
+  )
+  let afternoon = RecommendationEngine.recommend(
+    date: day, session: .afternoon, generatedAt: day, indices: indices,
+    snapshots: [alphaAfternoon, betaAfternoon]
+  )
+  let mSnaps = ["alpha": alphaMorning, "beta": betaMorning]
+  let aSnaps = ["alpha": alphaAfternoon, "beta": betaAfternoon]
+  return (morning, afternoon, mSnaps, aSnaps, indices)
+}
+
+@Test
+func explainChangeValuationDrivenSwitch() {
+  // alpha leads in the morning; in the afternoon beta gets much cheaper (cape 21 → 13) and overtakes.
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot(
+      "alpha",
+      price: 102,
+      cape: 19,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaMorning: snapshot(
+      "beta",
+      price: 101,
+      cape: 21,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    alphaAfternoon: snapshot(
+      "alpha",
+      price: 102,
+      cape: 19,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaAfternoon: snapshot(
+      "beta",
+      price: 101,
+      cape: 13,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    )
+  )
+  #expect(m.winnerID == "alpha")
+  #expect(a.winnerID == "beta")
+
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  #expect(change.changed)
+  #expect(change.fromIndexID == "alpha")
+  #expect(change.toIndexID == "beta")
+  // Valuation swing dominates, then risk premium; trend/income/macro do not move.
+  #expect(change.drivers.map(\.kind) == [.valuation, .riskPremium])
+  #expect(change.leadingDriver?.kind == .valuation)
+  // Margin ≈ 0.174 ≥ 0.08 and the leading driver is fundamental → no downgrade → high.
+  #expect(change.conviction == .high)
+  // Only stale-data fires (seed provenance); margin wide, valuation moved, no trend break, no noise.
+  #expect(change.risks == [.staleData])
+  #expect(change.summary.contains("switches from **Alpha** to **Beta**"))
+  #expect(change.summary.contains("Conviction is high"))
+}
+
+@Test
+func explainChangeUnchanged() {
+  // Afternoon snapshots identical to morning → alpha still wins, nothing changed.
+  let m1 = snapshot(
+    "alpha",
+    price: 102,
+    cape: 19,
+    dividendYield: 0.02,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.031
+  )
+  let m2 = snapshot(
+    "beta",
+    price: 101,
+    cape: 21,
+    dividendYield: 0.02,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.031
+  )
+  let (m, a, mS, aS, ix) = runs(alphaMorning: m1, betaMorning: m2, alphaAfternoon: m1, betaAfternoon: m2)
+  #expect(m.winnerID == "alpha")
+  #expect(a.winnerID == "alpha")
+
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  #expect(!change.changed)
+  #expect(change.drivers.isEmpty)
+  #expect(change.fromIndexID == "alpha")
+  #expect(change.toIndexID == "alpha")
+  // Margin ≈ 0.054 → moderate, not downgraded (unchanged).
+  #expect(change.conviction == .moderate)
+  #expect(change.risks == [.staleData])
+  #expect(change.summary.contains("still favours **Alpha**"))
+}
+
+@Test
+func explainChangeTrendDrivenIsNoisyAndDowngraded() {
+  // Beta overtakes purely on a price move toward its 200-day average; valuation is identical for both.
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot(
+      "alpha",
+      price: 92,
+      cape: 18,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaMorning: snapshot(
+      "beta",
+      price: 88,
+      cape: 18,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    alphaAfternoon: snapshot(
+      "alpha",
+      price: 86,
+      cape: 18,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaAfternoon: snapshot(
+      "beta",
+      price: 101,
+      cape: 18,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    )
+  )
+  #expect(m.winnerID == "alpha")
+  #expect(a.winnerID == "beta")
+
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  #expect(change.changed)
+  #expect(change.drivers.map(\.kind) == [.trend])
+  // Wide margin would be high, but the leading driver is trend → downgrade one notch to moderate.
+  #expect(change.conviction == .moderate)
+  // Trend dominates the positive swing (intradayNoise) and valuation barely moved (valuationUnchanged);
+  // plus staleData. Listed in the documented order.
+  #expect(change.risks == [.intradayNoise, .valuationUnchanged, .staleData])
+}

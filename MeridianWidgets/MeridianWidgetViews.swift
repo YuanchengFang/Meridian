@@ -1,0 +1,121 @@
+import MeridianDesignSystem
+import MeridianModels
+import SwiftUI
+import WidgetKit
+
+/// Routes the shared payload to the right layout for the requested widget family. All layouts use the
+/// `MeridianDesignSystem` tokens so the widget reads as a natural extension of the app. The layouts are
+/// deliberately spare — flag, index name, and the attractiveness gauge — so the widget stays glanceable
+/// and never crowds the home screen with prose.
+struct MeridianWidgetView: View {
+  @Environment(\.widgetFamily) private var family
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    switch family {
+    case .accessoryRectangular:
+      // Lock-screen widgets render in the system's monochrome/vibrant style — keep the background clear.
+      AccessoryRectangularWidget(snapshot: snapshot)
+        .containerBackground(.clear, for: .widget)
+    case .systemMedium:
+      MediumWidget(snapshot: snapshot)
+        .containerBackground(Color.appBackground, for: .widget)
+    default:
+      SmallWidget(snapshot: snapshot)
+        .containerBackground(Color.appBackground, for: .widget)
+    }
+  }
+}
+
+// MARK: - Shared pieces
+
+/// A subtle "changed this afternoon" mark — a small arrow in the warm accent. Purely a glyph, no text.
+private struct ChangedMark: View {
+  var body: some View {
+    Image(systemName: "arrow.triangle.swap")
+      .font(.system(size: 11, weight: .bold))
+      .foregroundStyle(Color.appAccent)
+      .accessibilityLabel(Text("Pick changed this afternoon"))
+  }
+}
+
+/// Flag + short name header, shared by the system families.
+private struct PickHeader: View {
+  let snapshot: WidgetSnapshot
+  var nameFont: Font = .serifTitle(17, weight: .semibold)
+
+  var body: some View {
+    HStack(spacing: 6) {
+      Text(snapshot.regionFlag)
+        .font(.system(size: 15))
+      Text(snapshot.winnerShortName)
+        .font(nameFont)
+        .foregroundStyle(Color.appInk)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+      Spacer(minLength: 0)
+      if snapshot.changedFromMorning { ChangedMark() }
+    }
+  }
+}
+
+// MARK: - Small (home screen)
+
+private struct SmallWidget: View {
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    VStack(spacing: 0) {
+      PickHeader(snapshot: snapshot)
+      Spacer(minLength: 8)
+      AttractivenessGauge(score: snapshot.attractiveness, diameter: 78, lineWidth: 8)
+      Spacer(minLength: 2)
+    }
+  }
+}
+
+// MARK: - Medium (home screen)
+
+private struct MediumWidget: View {
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    HStack(spacing: 20) {
+      AttractivenessGauge(score: snapshot.attractiveness, diameter: 104, lineWidth: 10)
+
+      HStack(spacing: 8) {
+        Text(snapshot.regionFlag)
+          .font(.system(size: 22))
+        Text(snapshot.winnerShortName)
+          .font(.serifTitle(24, weight: .semibold))
+          .foregroundStyle(Color.appInk)
+          .lineLimit(2)
+          .minimumScaleFactor(0.7)
+        if snapshot.changedFromMorning { ChangedMark() }
+      }
+      Spacer(minLength: 0)
+    }
+  }
+}
+
+// MARK: - Accessory rectangular (lock screen)
+
+private struct AccessoryRectangularWidget: View {
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    HStack(spacing: 6) {
+      Text(snapshot.winnerShortName)
+        .font(.headline)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+      if snapshot.changedFromMorning {
+        Image(systemName: "arrow.triangle.swap")
+          .font(.system(size: 11, weight: .bold))
+      }
+      Spacer(minLength: 0)
+      Text("\(Int((snapshot.attractiveness * 100).rounded()))")
+        .font(.system(.title3, design: .rounded).weight(.semibold))
+    }
+  }
+}
