@@ -38,10 +38,11 @@ public final class RecommendationStore {
     lastError = nil
   }
 
-  /// Composition root for the app: the bundled seed provider over the shared App Group store.
+  /// Composition root for the app: live market data (Sina + East Money) over the shared App Group store.
+  /// The refresh pipeline falls back to cache then seed if live fetching fails.
   public static func live() throws -> RecommendationStore {
     let store = try MeridianStore()
-    return RecommendationStore(store: store, provider: SeedMarketDataProvider())
+    return RecommendationStore(store: store, provider: LiveMarketDataProvider())
   }
 
   /// In-memory store seeded from the bundled data, for previews and tests.
