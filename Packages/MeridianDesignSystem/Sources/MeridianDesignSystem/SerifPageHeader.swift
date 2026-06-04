@@ -22,7 +22,6 @@ public struct SerifPageHeader: View {
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
-    .padding(.horizontal, 20)
     .padding(.top, 8)
     .padding(.bottom, 12)
   }
