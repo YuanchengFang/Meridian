@@ -28,7 +28,6 @@ struct MeridianApp: App {
         let s = (try? RecommendationStore.live()) ?? .preview()
         BackgroundRefresh.register {
           await s.refresh(session: nil, now: .now)
-          await MainActor.run { BackgroundRefresh.schedule() }
         }
 
         let now = Date.now
@@ -40,8 +39,11 @@ struct MeridianApp: App {
         // Setting it earlier would cancel this .task via a view-identity change.
         store = s
 
+        // Defer notification prompt slightly so the user sees the app first
         let notifications = NotificationScheduler()
-        if await notifications.requestAuthorization() {
+        if await notifications.isAuthorized() {
+          notifications.scheduleDailyRuns()
+        } else if await notifications.requestAuthorization() {
           notifications.scheduleDailyRuns()
         }
       }
