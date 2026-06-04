@@ -32,6 +32,9 @@ public struct SettingsView: View {
     .appScreenBackground()
     .navigationTitle(Text("Settings", bundle: .module))
     .navigationBarTitleDisplayMode(.inline)
+    .task {
+      notificationsEnabled = await scheduler.isAuthorized()
+    }
   }
 
   // MARK: - Cards
