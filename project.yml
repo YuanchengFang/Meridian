@@ -74,6 +74,7 @@ targets:
         # transition from launch screen to live content is seamless instead of white→cream.
         UILaunchScreen:
           UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Light
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIBackgroundModes:
