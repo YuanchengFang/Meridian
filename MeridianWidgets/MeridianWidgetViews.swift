@@ -100,18 +100,25 @@ private struct MediumWidget: View {
   let snapshot: WidgetSnapshot
 
   var body: some View {
-    HStack(spacing: 20) {
-      AttractivenessGauge(score: snapshot.attractiveness, diameter: 104, lineWidth: 10)
+    HStack(spacing: 16) {
+      AttractivenessGauge(score: snapshot.attractiveness, diameter: 96, lineWidth: 9)
 
-      HStack(spacing: 8) {
-        Text(snapshot.regionFlag)
-          .font(.system(size: 22))
-        Text(snapshot.winnerShortName)
-          .font(.serifTitle(24, weight: .semibold))
-          .foregroundStyle(Color.appInk)
+      VStack(alignment: .leading, spacing: 6) {
+        HStack(spacing: 8) {
+          Text(snapshot.regionFlag)
+            .font(.system(size: 20))
+          Text(snapshot.winnerShortName)
+            .font(.serifTitle(22, weight: .semibold))
+            .foregroundStyle(Color.appInk)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+          if snapshot.changedFromMorning { ChangedMark() }
+        }
+        Text(snapshot.headline)
+          .font(.system(.footnote, design: .serif))
+          .foregroundStyle(Color.appInk.opacity(0.75))
           .lineLimit(2)
-          .minimumScaleFactor(0.7)
-        if snapshot.changedFromMorning { ChangedMark() }
+        StalenessLabel(asOf: snapshot.asOf)
       }
       Spacer(minLength: 0)
     }

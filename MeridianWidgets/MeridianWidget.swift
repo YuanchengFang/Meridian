@@ -23,10 +23,13 @@ struct MeridianProvider: TimelineProvider {
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<MeridianEntry>) -> Void) {
     let entry = currentEntry()
-    // Ask to be reloaded in ~1 hour; the app pushes fresh payloads around the 10:00 / 14:30 runs and
-    // WidgetKit coalesces requests, so a gentle cadence is enough.
-    let refresh = Calendar.current.date(byAdding: .hour, value: 1, to: entry.date)
-      ?? entry.date.addingTimeInterval(3600)
+    // Reload more frequently during market hours (every 30 min), less frequently outside (2 hours).
+    // The app pushes WidgetCenter.reloadAllTimelines() on each run, so this is just a fallback.
+    let calendar = Calendar.current
+    let hour = calendar.component(.hour, from: entry.date)
+    let isMarketHours = (9...15).contains(hour)
+    let refreshInterval: TimeInterval = isMarketHours ? 1800 : 7200
+    let refresh = entry.date.addingTimeInterval(refreshInterval)
     completion(Timeline(entries: [entry], policy: .after(refresh)))
   }
 
