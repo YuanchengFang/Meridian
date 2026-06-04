@@ -36,7 +36,7 @@ private struct ChangedMark: View {
     Image(systemName: "arrow.triangle.swap")
       .font(.system(size: 11, weight: .bold))
       .foregroundStyle(Color.appAccent)
-      .accessibilityLabel(Text("Pick changed this afternoon", bundle: .main))
+      .accessibilityLabel(Text("Pick changed this afternoon"))
   }
 }
 
