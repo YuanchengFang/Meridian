@@ -128,6 +128,7 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
   // MARK: - QQ Finance (historical daily closes for 200-day MA)
 
   private func fetchHistories() async throws -> [String: [Double]] {
+    try Task.checkCancellation()
     var result: [String: [Double]] = [:]
     let maxConcurrent = 4
 
@@ -137,6 +138,7 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
       let mappings = HistorySymbols.all
 
       while index < mappings.count {
+        if Task.isCancelled { break }
         while queued < maxConcurrent, index < mappings.count {
           let mapping = mappings[index]
           group.addTask {
