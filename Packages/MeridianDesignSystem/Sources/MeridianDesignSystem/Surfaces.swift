@@ -34,12 +34,13 @@ public struct SoftCardModifier: ViewModifier {
       .background(
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
           .fill(Color.appCard)
+          .shadow(color: Color.appInk.opacity(0.06), radius: 10, x: 0, y: 4)
       )
       .overlay(
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
           .strokeBorder(Color.appInk.opacity(0.06), lineWidth: 1)
       )
-      .shadow(color: Color.appInk.opacity(0.06), radius: 10, x: 0, y: 4)
+      .compositingGroup()
   }
 }
 
