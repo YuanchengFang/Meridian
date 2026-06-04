@@ -38,6 +38,15 @@ public struct IndexDetailView: View {
           trendCard
           if let snapshot { inputsCard(snapshot) }
           factorCard(result)
+        } else if store.isRefreshing {
+          VStack(spacing: 14) {
+            ProgressView()
+            Text("Loading data…", bundle: .module)
+              .font(.callout)
+              .foregroundStyle(.secondary)
+          }
+          .frame(maxWidth: .infinity)
+          .padding(.vertical, 60)
         } else {
           Text("No scored data for this index yet.", bundle: .module)
             .font(.callout)
@@ -116,9 +125,57 @@ public struct IndexDetailView: View {
         .foregroundStyle(Color.appInk.opacity(0.7))
       Sparkline(values: values)
         .frame(height: 56)
+      if values.count > 20 {
+        timeAxis(count: values.count)
+      }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
+  }
+
+  private func timeAxis(count: Int) -> some View {
+    let calendar = Calendar.current
+    let today = Date.now
+    // ~220 trading days ≈ 1 calendar year. Approximate trading days → calendar days ratio.
+    let calendarDays = Double(count) / 220.0 * 305.0
+    let startDate = calendar.date(byAdding: .day, value: -Int(calendarDays), to: today) ?? today
+
+    let labels = Self.monthLabels(from: startDate, to: today, slots: 4)
+    return HStack {
+      ForEach(Array(labels.enumerated()), id: \.offset) { _, label in
+        Text(label)
+          .font(.system(.caption2, design: .rounded))
+          .foregroundStyle(Color.appInk.opacity(0.3))
+        if label != labels.last {
+          Spacer()
+        }
+      }
+    }
+  }
+
+  private static let monthDayFormatter: DateFormatter = {
+    let f = DateFormatter()
+    f.setLocalizedDateFormatFromTemplate("MMMd")
+    return f
+  }()
+
+  private static let monthFormatter: DateFormatter = {
+    let f = DateFormatter()
+    f.setLocalizedDateFormatFromTemplate("MMM")
+    return f
+  }()
+
+  private static func monthLabels(from start: Date, to end: Date, slots: Int) -> [String] {
+    let totalInterval = end.timeIntervalSince(start)
+    guard totalInterval > 0, slots >= 2 else { return [] }
+    var labels: [String] = []
+    for i in 0..<slots {
+      let fraction = Double(i) / Double(slots - 1)
+      let date = start.addingTimeInterval(totalInterval * fraction)
+      let formatter = (i == 0 || i == slots - 1) ? monthDayFormatter : monthFormatter
+      labels.append(formatter.string(from: date))
+    }
+    return labels
   }
 
   /// The raw fundamental inputs behind the score, straight from the snapshot.
