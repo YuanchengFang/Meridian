@@ -43,7 +43,10 @@ public final class NotificationScheduler {
 
         let content = UNMutableNotificationContent()
         content.title = "Meridian · \(session.label)"
-        content.body = String(localized: "Your \(session.timeLabel) read is ready.", bundle: .module)
+        content.body = String(
+          localized: "Your \(session.timeLabel) read is ready — tap to see today's most attractive index.",
+          bundle: .module
+        )
         content.sound = .default
 
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
