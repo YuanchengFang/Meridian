@@ -183,6 +183,8 @@ public struct TodayView: View {
             withAnimation(.easeInOut(duration: 0.2)) { showFullRanking.toggle() }
           } label: {
             Text(showFullRanking ? "Show less" : "View full ranking", bundle: .module)
+              .padding(.vertical, 8)
+              .padding(.horizontal, 4)
           }
           .font(.system(.footnote, design: .rounded).weight(.semibold))
           .foregroundStyle(Color.appTeal)
