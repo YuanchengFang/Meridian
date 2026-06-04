@@ -111,13 +111,13 @@ public struct LiveMarketDataProvider: MarketDataProviding {
         ?? String(decoding: data, as: UTF8.self)
 
       var prices: [String: Double] = [:]
+      let lines = text.components(separatedBy: "\n")
       for mapping in SinaSymbols.all {
-        guard let line = text.components(separatedBy: "\n")
-          .first(where: { $0.contains(mapping.sinaCode) }) else { continue }
+        guard let line = lines.first(where: { $0.contains(mapping.sinaCode) }) else { continue }
         guard let quoted = line.split(separator: "\"").dropFirst().first else { continue }
         let fields = quoted.split(separator: ",")
-        if let priceField = mapping.priceFieldIndex < fields.count
-          ? Double(fields[mapping.priceFieldIndex]) : nil, priceField > 0 {
+        guard fields.count > mapping.priceFieldIndex else { continue }
+        if let priceField = Double(fields[mapping.priceFieldIndex]), priceField > 0 {
           prices[mapping.indexID] = priceField
         }
       }
@@ -129,14 +129,30 @@ public struct LiveMarketDataProvider: MarketDataProviding {
 
   private func fetchHistories() async throws -> [String: [Double]] {
     var result: [String: [Double]] = [:]
+    let maxConcurrent = 4
 
     await withTaskGroup(of: (String, [Double])?.self) { group in
-      for mapping in HistorySymbols.all {
-        group.addTask {
-          guard let closes = try? await self.fetchOneHistory(mapping: mapping) else { return nil }
-          return (mapping.indexID, closes)
+      var queued = 0
+      var index = 0
+      let mappings = HistorySymbols.all
+
+      while index < mappings.count {
+        while queued < maxConcurrent, index < mappings.count {
+          let mapping = mappings[index]
+          group.addTask {
+            guard let closes = try? await self.fetchOneHistory(mapping: mapping) else { return nil }
+            return (mapping.indexID, closes)
+          }
+          queued += 1
+          index += 1
+        }
+        if let pair = await group.next() {
+          queued -= 1
+          guard let (id, closes) = pair else { continue }
+          result[id] = closes
         }
       }
+
       for await pair in group {
         guard let (id, closes) = pair else { continue }
         result[id] = closes
