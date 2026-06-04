@@ -25,11 +25,12 @@ public enum Conviction: String, Codable, Sendable, Hashable, CaseIterable {
 }
 
 /// A risk worth flagging about acting on the (possibly changed) pick. Each flag is user-facing copy.
+/// Case order matches the spec-mandated stable evaluation order (CONTRACTS.md §4.3).
 public enum RiskFlag: String, Codable, Sendable, Hashable, CaseIterable, Identifiable {
-  /// The swap was driven mainly by an intraday price/trend move — may be noise, not signal.
-  case intradayNoise
   /// The winner barely edges the runner-up — the field is nearly tied.
   case narrowMargin
+  /// The swap was driven mainly by an intraday price/trend move — may be noise, not signal.
+  case intradayNoise
   /// The new winner's price slipped below its 200-day average between runs.
   case trendBreak
   /// Valuation barely moved, yet the pick flipped — the flip rests on transient factors.
