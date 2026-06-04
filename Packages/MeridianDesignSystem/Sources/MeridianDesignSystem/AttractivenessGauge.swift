@@ -32,8 +32,9 @@ public struct AttractivenessGauge: View {
         Text("\(Int((score * 100).rounded()))")
           .font(.appNumber(diameter * 0.30, weight: .bold))
           .foregroundStyle(Color.appInk)
+          .minimumScaleFactor(0.6)
         Text("/ 100", bundle: .module)
-          .font(.system(size: diameter * 0.12, weight: .medium, design: .rounded))
+          .font(.appNumber(diameter * 0.12, weight: .medium))
           .foregroundStyle(.secondary)
       }
     }
