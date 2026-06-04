@@ -21,6 +21,26 @@
         }
       }
     },
+    "%@, rank %lld, score %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, rank %2$lld, score %3$lld"
+          }
+        }
+      }
+    },
+    "%@: %lld out of 100" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$lld out of 100"
+          }
+        }
+      }
+    },
     "%lld" : {
 
     },
