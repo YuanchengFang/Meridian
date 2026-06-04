@@ -27,6 +27,7 @@ public final class RecommendationStore {
 
   private let store: MeridianStore
   private let provider: MarketDataProviding
+  private var activeRefreshes = 0
 
   public init(store: MeridianStore, provider: MarketDataProviding) {
     self.store = store
@@ -65,17 +66,22 @@ public final class RecommendationStore {
   /// widget payload.
   public func refresh(session: RunSession?, now: Date) async {
     let session = session ?? Self.inferSession(now: now)
+    activeRefreshes += 1
     isRefreshing = true
     lastError = nil
-    defer { isRefreshing = false }
+    defer {
+      activeRefreshes -= 1
+      isRefreshing = activeRefreshes > 0
+    }
 
     let snapshots = await snapshots(for: session, on: now)
+    guard !Task.isCancelled else { return }
     try? store.cacheSnapshots(snapshots, for: session, on: now)
 
     // Score on a background thread so the main thread stays free to render the loading state.
     let day = Calendar.current.startOfDay(for: now)
     let capturedSnapshots = snapshots
-    let recommendation = await Task.detached {
+    let recommendation = await Task.detached(priority: .userInitiated) {
       RecommendationEngine.recommend(
         date: day,
         session: session,
@@ -84,6 +90,8 @@ public final class RecommendationStore {
         snapshots: capturedSnapshots
       )
     }.value
+
+    guard !Task.isCancelled else { return }
 
     var persisted = true
     do {
@@ -112,15 +120,49 @@ public final class RecommendationStore {
 
   /// Snapshots for the run: live provider first, falling back to the day's cache, then the bundled seed.
   /// Sets `lastError` when the provider fails so the UI can surface a calm, honest message.
+  /// When live returns a partial set, fills gaps from cache/seed so all catalog indices participate.
   private func snapshots(for session: RunSession, on date: Date) async -> [IndexSnapshot] {
     do {
-      return try await provider.snapshots(for: session, on: date)
+      let live = try await provider.snapshots(for: session, on: date)
+      return await fillGaps(live, session: session, on: date)
+    } catch is CancellationError {
+      return []
     } catch {
-      lastError = "Live data unavailable — showing cached or bundled figures."
+      let detail: String
+      let nsError = error as NSError
+      if nsError.domain == NSURLErrorDomain {
+        detail = "NSURLError \(nsError.code): \(nsError.localizedDescription)"
+      } else {
+        detail = "\(error)"
+      }
+      lastError = "Live data unavailable (\(detail))"
       let cached = store.cachedSnapshots(for: session, on: date)
-      if !cached.isEmpty { return cached }
+      if !cached.isEmpty { return await fillGaps(cached, session: session, on: date) }
       return await (try? SeedMarketDataProvider().snapshots(for: session, on: date)) ?? []
     }
+  }
+
+  /// Fill in missing indices from cache or seed so the engine scores the full catalog.
+  private func fillGaps(_ primary: [IndexSnapshot], session: RunSession, on date: Date) async -> [IndexSnapshot] {
+    let catalogIDs = Set(MarketIndex.catalog.map(\.id))
+    let presentIDs = Set(primary.map(\.indexID))
+    let missingIDs = catalogIDs.subtracting(presentIDs)
+    guard !missingIDs.isEmpty else { return primary }
+
+    let cached = store.cachedSnapshots(for: session, on: date)
+    let seed = await (try? SeedMarketDataProvider().snapshots(for: session, on: date)) ?? []
+    let cachedByID = Dictionary(cached.map { ($0.indexID, $0) }, uniquingKeysWith: { first, _ in first })
+    let seedByID = Dictionary(seed.map { ($0.indexID, $0) }, uniquingKeysWith: { first, _ in first })
+
+    var merged = primary
+    for id in missingIDs {
+      if let cached = cachedByID[id] {
+        merged.append(cached)
+      } else if let seeded = seedByID[id] {
+        merged.append(seeded)
+      }
+    }
+    return merged
   }
 
   /// When both of today's runs are persisted, compute the change explanation and attach it to the
