@@ -59,6 +59,8 @@ public struct CircleIconButtonStyle: ButtonStyle {
       .frame(width: diameter, height: diameter)
       .background(Circle().fill(Color.appCard))
       .overlay(Circle().strokeBorder(Color.appInk.opacity(0.08), lineWidth: 1))
+      .contentShape(Circle())
+      .frame(width: max(diameter, 44), height: max(diameter, 44))
       .opacity(configuration.isPressed ? 0.8 : 1)
   }
 }
