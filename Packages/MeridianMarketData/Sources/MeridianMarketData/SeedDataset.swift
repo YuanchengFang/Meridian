@@ -7,10 +7,16 @@ import MeridianModels
 /// has demonstrable data. `closeHistory` is shared by both runs of a day (daily closes don't move
 /// intraday); the two runs differ only in `price` and the fundamental fields.
 public struct SeedDataset: Codable, Sendable {
-  /// The fundamental inputs for one run of one index. All present in the seed; the engine treats the
-  /// corresponding `IndexSnapshot` fields as optional and renormalizes when a live source omits one.
+  /// The fundamental inputs for one run of one index. Most are present in the seed; some indices
+  /// (e.g. goldetf) lack PE/CAPE. The engine treats the corresponding `IndexSnapshot` fields as optional
+  /// and renormalizes when a source omits one.
   public struct Fundamentals: Codable, Sendable {
-    public var price, cape, trailingPE, dividendYield, tenYearYield, tenYearYieldPrior: Double
+    public var price: Double
+    public var cape: Double?
+    public var trailingPE: Double?
+    public var dividendYield: Double
+    public var tenYearYield: Double
+    public var tenYearYieldPrior: Double
   }
 
   /// One catalog index: its shared close history plus the morning and afternoon fundamentals.
