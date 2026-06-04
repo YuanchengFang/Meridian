@@ -11,11 +11,12 @@ import MeridianModels
 /// `WidgetSnapshot` (in MeridianModels) so the widget reader and this writer share one source of truth.
 public enum WidgetBridge {
   /// Persist the latest snapshot into the App Group and ask WidgetKit to refresh. No-op if the suite is
-  /// unavailable or encoding fails.
+  /// unavailable or encoding fails. UserDefaults writes are atomic at the key level.
   public static func write(_ snapshot: WidgetSnapshot) {
     guard let defaults = UserDefaults(suiteName: WidgetSnapshot.appGroupSuite) else { return }
     guard let data = try? JSONEncoder().encode(snapshot) else { return }
     defaults.set(data, forKey: WidgetSnapshot.defaultsKey)
+    defaults.synchronize()
     #if canImport(WidgetKit)
       WidgetCenter.shared.reloadAllTimelines()
     #endif
