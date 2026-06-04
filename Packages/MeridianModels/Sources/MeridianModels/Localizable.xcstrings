@@ -11,14 +11,79 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中国" } }
       }
     },
+    "ChiNext Index" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创业板指数" } }
+      }
+    },
+    "ChiNext short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创业板指" } }
+      }
+    },
+    "CNI 2000" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "国证2000" } }
+      }
+    },
+    "CNI 2000 short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "国证2000" } }
+      }
+    },
+    "CSI 300" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "沪深300" } }
+      }
+    },
+    "CSI 500" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中证500" } }
+      }
+    },
+    "CSI 500 short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中证500" } }
+      }
+    },
+    "CSI New Energy" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中证新能源" } }
+      }
+    },
+    "CSI New Energy short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "中证新能" } }
+      }
+    },
+    "DAX 40" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "德国DAX" } }
+      }
+    },
     "Data not live" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "非实时数据" } }
       }
     },
+    "Dow Jones" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "道琼斯" } }
+      }
+    },
+    "Dow Jones Industrial Average" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "道琼斯工业平均指数" } }
+      }
+    },
     "Europe" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "欧洲" } }
+      }
+    },
+    "FTSE 100" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "英国富时100" } }
       }
     },
     "Fundamentals unchanged" : {
@@ -29,6 +94,26 @@
     "Germany" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "德国" } }
+      }
+    },
+    "Gold ETF" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "黄金ETF" } }
+      }
+    },
+    "Gold ETF short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "黄金ETF" } }
+      }
+    },
+    "Hang Seng" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "恒生指数" } }
+      }
+    },
+    "Hang Seng Index" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "恒生指数" } }
       }
     },
     "High conviction" : {
@@ -91,6 +176,21 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "优势微弱" } }
       }
     },
+    "Nasdaq 100" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "纳斯达克100" } }
+      }
+    },
+    "Nifty 50" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "印度Nifty 50" } }
+      }
+    },
+    "Nikkei 225" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "日经225" } }
+      }
+    },
     "Possible intraday noise" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "可能是日内噪音" } }
@@ -99,6 +199,51 @@
     "Risk Premium" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "风险溢价" } }
+      }
+    },
+    "S&P 500" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "标普500" } }
+      }
+    },
+    "SSE 50" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上证50" } }
+      }
+    },
+    "SSE 50 short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上证50" } }
+      }
+    },
+    "SSE Composite" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上证综合指数" } }
+      }
+    },
+    "SSE Composite short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上证指数" } }
+      }
+    },
+    "STOXX 600" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "欧洲STOXX 600" } }
+      }
+    },
+    "STOXX Europe 600" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "欧洲STOXX 600" } }
+      }
+    },
+    "SZSE Component" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "深证成份指数" } }
+      }
+    },
+    "SZSE Component short" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "深证成指" } }
       }
     },
     "The dividend cushion you're paid to wait." : {

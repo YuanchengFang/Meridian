@@ -93,58 +93,134 @@ public struct MarketIndex: Codable, Sendable, Hashable, Identifiable {
 }
 
 public extension MarketIndex {
-  /// The canonical universe of ~10 global core indices Meridian ranks. Reference valuation anchors are
+  /// The canonical universe of global core indices Meridian ranks. Reference valuation anchors are
   /// illustrative long-run values (see `docs/CONTRACTS.md`); current observations come from snapshots.
   static let catalog: [MarketIndex] = [
     MarketIndex(
-      id: "spx", symbol: "SPX", name: "S&P 500", shortName: "S&P 500",
+      id: "spx", symbol: "SPX",
+      name: String(localized: "S&P 500", bundle: .module),
+      shortName: String(localized: "S&P 500", bundle: .module),
       region: .unitedStates, currency: "USD",
       valuationReference: .init(capeMean: 27, capeStandardDeviation: 6, peMean: 19, peStandardDeviation: 4)
     ),
     MarketIndex(
-      id: "ndx", symbol: "NDX", name: "Nasdaq 100", shortName: "Nasdaq 100",
+      id: "ndx", symbol: "NDX",
+      name: String(localized: "Nasdaq 100", bundle: .module),
+      shortName: String(localized: "Nasdaq 100", bundle: .module),
       region: .unitedStates, currency: "USD",
       valuationReference: .init(capeMean: 30, capeStandardDeviation: 8, peMean: 26, peStandardDeviation: 6)
     ),
     MarketIndex(
-      id: "dji", symbol: "DJI", name: "Dow Jones Industrial Average", shortName: "Dow Jones",
+      id: "dji", symbol: "DJI",
+      name: String(localized: "Dow Jones Industrial Average", bundle: .module),
+      shortName: String(localized: "Dow Jones", bundle: .module),
       region: .unitedStates, currency: "USD",
       valuationReference: .init(capeMean: 22, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 3.5)
     ),
     MarketIndex(
-      id: "csi300", symbol: "CSI300", name: "CSI 300", shortName: "CSI 300",
+      id: "csi300", symbol: "CSI300",
+      name: String(localized: "CSI 300", bundle: .module),
+      shortName: String(localized: "CSI 300", bundle: .module),
       region: .china, currency: "CNY",
       valuationReference: .init(capeMean: 13, capeStandardDeviation: 3, peMean: 13, peStandardDeviation: 3)
     ),
     MarketIndex(
-      id: "hsi", symbol: "HSI", name: "Hang Seng Index", shortName: "Hang Seng",
+      id: "hsi", symbol: "HSI",
+      name: String(localized: "Hang Seng Index", bundle: .module),
+      shortName: String(localized: "Hang Seng", bundle: .module),
       region: .hongKong, currency: "HKD",
       valuationReference: .init(capeMean: 12, capeStandardDeviation: 3.5, peMean: 11, peStandardDeviation: 3)
     ),
     MarketIndex(
-      id: "n225", symbol: "N225", name: "Nikkei 225", shortName: "Nikkei 225",
+      id: "n225", symbol: "N225",
+      name: String(localized: "Nikkei 225", bundle: .module),
+      shortName: String(localized: "Nikkei 225", bundle: .module),
       region: .japan, currency: "JPY",
       valuationReference: .init(capeMean: 24, capeStandardDeviation: 7, peMean: 18, peStandardDeviation: 4)
     ),
     MarketIndex(
-      id: "ftse", symbol: "FTSE", name: "FTSE 100", shortName: "FTSE 100",
+      id: "ftse", symbol: "FTSE",
+      name: String(localized: "FTSE 100", bundle: .module),
+      shortName: String(localized: "FTSE 100", bundle: .module),
       region: .unitedKingdom, currency: "GBP",
       valuationReference: .init(capeMean: 15, capeStandardDeviation: 3, peMean: 14, peStandardDeviation: 3)
     ),
     MarketIndex(
-      id: "dax", symbol: "DAX", name: "DAX 40", shortName: "DAX",
+      id: "dax", symbol: "DAX",
+      name: String(localized: "DAX 40", bundle: .module),
+      shortName: String(localized: "DAX 40", bundle: .module),
       region: .germany, currency: "EUR",
       valuationReference: .init(capeMean: 18, capeStandardDeviation: 4, peMean: 15, peStandardDeviation: 3.5)
     ),
     MarketIndex(
-      id: "nifty", symbol: "NIFTY", name: "Nifty 50", shortName: "Nifty 50",
+      id: "nifty", symbol: "NIFTY",
+      name: String(localized: "Nifty 50", bundle: .module),
+      shortName: String(localized: "Nifty 50", bundle: .module),
       region: .india, currency: "INR",
       valuationReference: .init(capeMean: 24, capeStandardDeviation: 4, peMean: 22, peStandardDeviation: 4)
     ),
     MarketIndex(
-      id: "stoxx", symbol: "SXXP", name: "STOXX Europe 600", shortName: "STOXX 600",
+      id: "stoxx", symbol: "SXXP",
+      name: String(localized: "STOXX Europe 600", bundle: .module),
+      shortName: String(localized: "STOXX 600", bundle: .module),
       region: .europe, currency: "EUR",
       valuationReference: .init(capeMean: 18, capeStandardDeviation: 4, peMean: 15, peStandardDeviation: 3)
+    ),
+    MarketIndex(
+      id: "sse", symbol: "SSE",
+      name: String(localized: "SSE Composite", bundle: .module),
+      shortName: String(localized: "SSE Composite short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 14, capeStandardDeviation: 4, peMean: 14, peStandardDeviation: 4)
+    ),
+    MarketIndex(
+      id: "szse", symbol: "SZSE",
+      name: String(localized: "SZSE Component", bundle: .module),
+      shortName: String(localized: "SZSE Component short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 25, capeStandardDeviation: 8, peMean: 25, peStandardDeviation: 8)
+    ),
+    MarketIndex(
+      id: "chinext", symbol: "ChiNext",
+      name: String(localized: "ChiNext Index", bundle: .module),
+      shortName: String(localized: "ChiNext short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 40, capeStandardDeviation: 12, peMean: 35, peStandardDeviation: 10)
+    ),
+    MarketIndex(
+      id: "sse50", symbol: "SSE50",
+      name: String(localized: "SSE 50", bundle: .module),
+      shortName: String(localized: "SSE 50 short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 11, capeStandardDeviation: 3, peMean: 10, peStandardDeviation: 2.5)
+    ),
+    MarketIndex(
+      id: "csi500", symbol: "CSI500",
+      name: String(localized: "CSI 500", bundle: .module),
+      shortName: String(localized: "CSI 500 short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 28, capeStandardDeviation: 8, peMean: 25, peStandardDeviation: 7)
+    ),
+    MarketIndex(
+      id: "cni2000", symbol: "CNI2000",
+      name: String(localized: "CNI 2000", bundle: .module),
+      shortName: String(localized: "CNI 2000 short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 35, capeStandardDeviation: 10, peMean: 32, peStandardDeviation: 9)
+    ),
+    MarketIndex(
+      id: "csinewenergy", symbol: "CSINE",
+      name: String(localized: "CSI New Energy", bundle: .module),
+      shortName: String(localized: "CSI New Energy short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 30, capeStandardDeviation: 10, peMean: 28, peStandardDeviation: 8)
+    ),
+    MarketIndex(
+      id: "goldetf", symbol: "AU",
+      name: String(localized: "Gold ETF", bundle: .module),
+      shortName: String(localized: "Gold ETF short", bundle: .module),
+      region: .china, currency: "CNY",
+      valuationReference: .init(capeMean: 0, capeStandardDeviation: 1, peMean: 0, peStandardDeviation: 1)
     )
   ]
 
