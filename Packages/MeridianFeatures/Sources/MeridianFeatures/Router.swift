@@ -34,7 +34,7 @@ public final class Router {
   /// Handle a deep link URL (e.g. "meridian://today", "meridian://index/spx").
   public func handle(url: URL) {
     guard url.scheme == "meridian" else { return }
-    switch url.host {
+    switch url.host(percentEncoded: false) {
     case "today":
       popToRoot()
     case "index":

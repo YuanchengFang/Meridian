@@ -14,10 +14,13 @@ public extension Font {
   static let appLargeTitle: Font = .system(.largeTitle, design: .serif).weight(.bold)
   static let appTitle: Font = .system(.title2, design: .serif).weight(.semibold)
   static let appHeadline: Font = .system(.headline, design: .serif)
-  /// Rounded numerals for scores and prices, respecting Dynamic Type scaling.
-  @MainActor static func appNumber(_ size: CGFloat = 20, weight: Font.Weight = .semibold) -> Font {
-    let metrics = UIFontMetrics(forTextStyle: .body)
-    let scaledSize = metrics.scaledValue(for: size)
-    return .system(size: scaledSize, weight: weight, design: .rounded)
+  /// Rounded numerals for scores and prices, respecting Dynamic Type scaling on iOS.
+  static func appNumber(_ size: CGFloat = 20, weight: Font.Weight = .semibold) -> Font {
+    #if canImport(UIKit)
+      let scaledSize = UIFontMetrics(forTextStyle: .body).scaledValue(for: size)
+      return .system(size: scaledSize, weight: weight, design: .rounded)
+    #else
+      return .system(size: size, weight: weight, design: .rounded)
+    #endif
   }
 }

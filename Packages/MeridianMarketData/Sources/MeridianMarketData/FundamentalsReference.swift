@@ -10,9 +10,9 @@ enum FundamentalsReference {
   /// The date these reference values were last updated. UI can display this for transparency.
   static let lastUpdated = "2026-05"
   struct Entry {
-    let trailingPE: Double
+    let trailingPE: Double?
     let cape: Double?
-    let dividendYield: Double
+    let dividendYield: Double?
     let tenYearYield: Double
     let tenYearYieldPrior: Double
   }
@@ -92,7 +92,7 @@ enum FundamentalsReference {
       tenYearYield: 0.022, tenYearYieldPrior: 0.024
     ),
     "goldetf": Entry(
-      trailingPE: 0, cape: nil, dividendYield: 0,
+      trailingPE: nil, cape: nil, dividendYield: nil,
       tenYearYield: 0.022, tenYearYieldPrior: 0.024
     ),
   ]

@@ -66,11 +66,12 @@ public final class RecommendationStore {
   /// field, persists it, attaches the change explanation once both of today's runs exist, and writes the
   /// widget payload.
   public func refresh(session: RunSession?, now: Date) async {
-    // Debounce: skip if a refresh started less than 30 seconds ago
-    if let last = lastRefreshStart, now.timeIntervalSince(last) < 30 {
+    // Debounce: skip if a refresh started less than 30 seconds ago (wall-clock)
+    let wallClock = Date.now
+    if let last = lastRefreshStart, wallClock.timeIntervalSince(last) < 30 {
       return
     }
-    lastRefreshStart = now
+    lastRefreshStart = wallClock
 
     let session = session ?? Self.inferSession(now: now)
     activeRefreshes += 1

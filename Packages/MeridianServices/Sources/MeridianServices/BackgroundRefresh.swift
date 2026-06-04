@@ -10,7 +10,7 @@ import Foundation
 /// the host-toolchain test build happy.
 public enum BackgroundRefresh {
   /// The task identifier declared in `Info.plist` (`BGTaskSchedulerPermittedIdentifiers`).
-  public static let taskID = "com.fyc.meridian.refresh"
+  public nonisolated static let taskID = "com.fyc.meridian.refresh"
 
   /// Register the launch handler. Call once, early in app launch, before the app finishes launching.
   public static func register(handler: @escaping @Sendable () async -> Void) {
@@ -33,7 +33,7 @@ public enum BackgroundRefresh {
   }
 
   /// Submit a request for the next background refresh, no earlier than an hour from now.
-  public static func schedule() {
+  public nonisolated static func schedule() {
     #if os(iOS)
       let request = BGAppRefreshTaskRequest(identifier: taskID)
       request.earliestBeginDate = Date(timeIntervalSinceNow: 60 * 60)
