@@ -119,7 +119,8 @@ public struct IndexDetailView: View {
   }
 
   private func sparklineCard(title: Text, values: [Double]) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
+    let trend = Self.trendDescription(values)
+    return VStack(alignment: .leading, spacing: 10) {
       title
         .font(.system(.subheadline, design: .rounded).weight(.semibold))
         .foregroundStyle(Color.appInk.opacity(0.7))
@@ -131,6 +132,17 @@ public struct IndexDetailView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("Chart: \(trend)")
+  }
+
+  private static func trendDescription(_ values: [Double]) -> String {
+    guard let first = values.first, let last = values.last, first > 0 else {
+      return "No data"
+    }
+    let change = (last - first) / first * 100
+    let direction = change >= 0 ? "up" : "down"
+    return "\(values.count) sessions, \(direction) \(String(format: "%.0f", abs(change)))%"
   }
 
   private func timeAxis(count: Int) -> some View {
