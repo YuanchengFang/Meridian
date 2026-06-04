@@ -91,19 +91,20 @@ public struct TodayView: View {
         .foregroundStyle(Color.appTeal)
         .textCase(.uppercase)
 
-      HStack(alignment: .center, spacing: 16) {
+      HStack(alignment: .center, spacing: 12) {
         VStack(alignment: .leading, spacing: 8) {
           HStack(spacing: 8) {
             Text(info.flag).font(.system(size: 26))
             Text(info.name)
               .font(.appTitle)
               .foregroundStyle(Color.appInk)
-              .fixedSize(horizontal: false, vertical: true)
+              .lineLimit(2)
+              .minimumScaleFactor(0.8)
           }
           ConvictionBadge(FeatureSupport.conviction(for: today))
         }
-        Spacer(minLength: 8)
-        AttractivenessGauge(score: winner.attractiveness)
+        Spacer(minLength: 4)
+        AttractivenessGauge(score: winner.attractiveness, diameter: 84)
       }
 
       Text(FeatureSupport.rationale(for: winner))
