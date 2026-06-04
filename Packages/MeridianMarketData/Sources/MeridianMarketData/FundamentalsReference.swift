@@ -7,6 +7,8 @@ import Foundation
 ///
 /// Sources: Bloomberg, MSCI, Siblis Research, central bank publications (as of mid-2026).
 enum FundamentalsReference {
+  /// The date these reference values were last updated. UI can display this for transparency.
+  static let lastUpdated = "2026-05"
   struct Entry {
     let trailingPE: Double
     let cape: Double?
@@ -60,6 +62,38 @@ enum FundamentalsReference {
     "stoxx": Entry(
       trailingPE: 15.0, cape: 17.5, dividendYield: 0.030,
       tenYearYield: 0.024, tenYearYieldPrior: 0.025
+    ),
+    "sse": Entry(
+      trailingPE: 14.0, cape: 13.0, dividendYield: 0.025,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "szse": Entry(
+      trailingPE: 25.0, cape: 22.0, dividendYield: 0.012,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "chinext": Entry(
+      trailingPE: 35.0, cape: 30.0, dividendYield: 0.005,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "sse50": Entry(
+      trailingPE: 10.5, cape: 10.0, dividendYield: 0.035,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "csi500": Entry(
+      trailingPE: 24.0, cape: 20.0, dividendYield: 0.015,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "cni2000": Entry(
+      trailingPE: 32.0, cape: 28.0, dividendYield: 0.008,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "csinewenergy": Entry(
+      trailingPE: 20.0, cape: 18.0, dividendYield: 0.012,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
+    ),
+    "goldetf": Entry(
+      trailingPE: 0, cape: nil, dividendYield: 0,
+      tenYearYield: 0.022, tenYearYieldPrior: 0.024
     ),
   ]
 
