@@ -46,12 +46,12 @@ enum FeatureSupport {
 
   /// Margin rendered as percentage points, one decimal — e.g. `0.041` → `"4.1"`.
   static func marginPoints(_ margin: Double) -> String {
-    String(format: "%.1f", margin * 100)
+    (margin * 100).formatted(.number.precision(.fractionLength(1)))
   }
 
   /// A fraction rendered as a percentage, one decimal — e.g. `0.066` → `"6.6%"`.
   static func percent(_ fraction: Double) -> String {
-    String(format: "%.1f%%", fraction * 100)
+    fraction.formatted(.percent.precision(.fractionLength(1)))
   }
 
   /// An index price level with thousands grouping and no decimals — e.g. `3672.0` → `"3,672"`.
@@ -61,8 +61,8 @@ enum FeatureSupport {
 }
 
 extension Date {
-  /// A medium editorial date, e.g. "30 May 2026".
+  /// A medium editorial date, e.g. "30 May 2026" / "2026年5月30日".
   var editorialDay: String {
-    formatted(.dateTime.day().month(.wide).year())
+    formatted(.dateTime.year().month(.wide).day())
   }
 }
