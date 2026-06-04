@@ -12,8 +12,12 @@ public struct HistoryView: View {
 
   /// Recent runs collapsed into per-day groups, newest day first.
   private var days: [DayGroup] {
+    Self.groupByDay(store.history)
+  }
+
+  private static func groupByDay(_ history: [Recommendation]) -> [DayGroup] {
     let calendar = Calendar.current
-    let grouped = Dictionary(grouping: store.history) { calendar.startOfDay(for: $0.date) }
+    let grouped = Dictionary(grouping: history) { calendar.startOfDay(for: $0.date) }
     return grouped.keys.sorted(by: >).map { day in
       let runs = grouped[day] ?? []
       return DayGroup(
@@ -92,7 +96,8 @@ public struct HistoryView: View {
       Text(run.session.timeLabel)
         .font(.appNumber(14, weight: .semibold))
         .foregroundStyle(Color.appInk.opacity(0.55))
-        .frame(width: 48, alignment: .leading)
+        .frame(minWidth: 48, alignment: .leading)
+        .fixedSize()
       Text(info.flag).font(.system(size: 18))
       Text(info.name)
         .font(.system(.body, design: .serif))
