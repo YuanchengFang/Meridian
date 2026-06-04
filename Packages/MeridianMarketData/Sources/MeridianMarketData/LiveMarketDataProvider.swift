@@ -8,7 +8,7 @@ import MeridianModels
 /// **Graceful degradation:** Each network call is independent and best-effort. A failed price fetch leaves
 /// that index out of the result set (the engine scores only what it gets); a failed history fetch falls
 /// back to the seed's closeHistory. The caller (`RecommendationStore`) has further fallback to cache/seed.
-public struct LiveMarketDataProvider: MarketDataProviding {
+public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
   private let urlSession: URLSession
 
   public init(session: URLSession? = nil) {
