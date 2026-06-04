@@ -37,7 +37,7 @@ enum Prose {
     guard let factor else { return String(localized: "it leads on the blend of factors", bundle: .module) }
     switch factor.kind {
     case .valuation: return String(
-        localized: "its valuation remains among the cheapest of the field",
+        localized: "its valuation remains the cheapest of the field",
         bundle: .module
       )
     case .riskPremium: return String(
@@ -90,15 +90,17 @@ enum Prose {
     }
   }
 
-  /// "Conviction is {high|moderate|low} ({m.m} pts ahead of the runner-up)."
+  /// "Conviction is {high|moderate|low} ({m.m} points ahead of the runner-up)."
   static func convictionClause(_ conviction: Conviction, margin: Double) -> String {
-    let points = String(format: "%.1f", margin * 100)
+    let points = (margin * 100).formatted(
+      .number.precision(.fractionLength(1)).locale(Locale(identifier: "en_US_POSIX"))
+    )
     let word = switch conviction {
     case .high: String(localized: "high", bundle: .module)
     case .moderate: String(localized: "moderate", bundle: .module)
     case .low: String(localized: "low", bundle: .module)
     }
-    return String(localized: "Conviction is \(word) (\(points) pts ahead of the runner-up).", bundle: .module)
+    return String(localized: "Conviction is \(word) (\(points) points ahead of the runner-up).", bundle: .module)
   }
 
   /// " Watch: {risk titles joined with '; '}." — or "" when there are no risks. Note the leading space.
