@@ -26,6 +26,8 @@ public enum BackgroundRefresh {
           work.cancel()
           if guardOnce.claim() { box.value.setTaskCompleted(success: false) }
         }
+        // Always re-schedule regardless of success or failure
+        schedule()
       }
     #endif
   }
