@@ -79,7 +79,6 @@ targets:
           - UIInterfaceOrientationPortrait
         UIBackgroundModes:
           - fetch
-          - processing
         BGTaskSchedulerPermittedIdentifiers:
           - com.fyc.meridian.refresh
         ITSAppUsesNonExemptEncryption: false
