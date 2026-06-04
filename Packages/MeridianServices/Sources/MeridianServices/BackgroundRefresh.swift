@@ -37,7 +37,11 @@ public enum BackgroundRefresh {
     #if os(iOS)
       let request = BGAppRefreshTaskRequest(identifier: taskID)
       request.earliestBeginDate = Date(timeIntervalSinceNow: 60 * 60)
-      try? BGTaskScheduler.shared.submit(request)
+      do {
+        try BGTaskScheduler.shared.submit(request)
+      } catch {
+        print("[Meridian] Background refresh schedule failed: \(error.localizedDescription)")
+      }
     #endif
   }
 }
