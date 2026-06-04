@@ -14,15 +14,16 @@ struct MeridianWidgetView: View {
   var body: some View {
     switch family {
     case .accessoryRectangular:
-      // Lock-screen widgets render in the system's monochrome/vibrant style — keep the background clear.
       AccessoryRectangularWidget(snapshot: snapshot)
         .containerBackground(.clear, for: .widget)
     case .systemMedium:
       MediumWidget(snapshot: snapshot)
         .containerBackground(Color.appBackground, for: .widget)
+        .widgetURL(URL(string: "meridian://today"))
     default:
       SmallWidget(snapshot: snapshot)
         .containerBackground(Color.appBackground, for: .widget)
+        .widgetURL(URL(string: "meridian://today"))
     }
   }
 }
@@ -35,7 +36,25 @@ private struct ChangedMark: View {
     Image(systemName: "arrow.triangle.swap")
       .font(.system(size: 11, weight: .bold))
       .foregroundStyle(Color.appAccent)
-      .accessibilityLabel(Text("Pick changed this afternoon"))
+      .accessibilityLabel(Text("Pick changed this afternoon", bundle: .main))
+  }
+}
+
+/// Shows a faint timestamp when data is stale (>4 hours old).
+private struct StalenessLabel: View {
+  let asOf: Date
+
+  private var isStale: Bool {
+    Date.now.timeIntervalSince(asOf) > 4 * 3600
+  }
+
+  var body: some View {
+    if isStale {
+      Text(asOf, style: .relative)
+        .font(.system(.caption2, design: .rounded))
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+    }
   }
 }
 
@@ -67,9 +86,10 @@ private struct SmallWidget: View {
   var body: some View {
     VStack(spacing: 0) {
       PickHeader(snapshot: snapshot)
-      Spacer(minLength: 8)
+      Spacer(minLength: 6)
       AttractivenessGauge(score: snapshot.attractiveness, diameter: 78, lineWidth: 8)
       Spacer(minLength: 2)
+      StalenessLabel(asOf: snapshot.asOf)
     }
   }
 }

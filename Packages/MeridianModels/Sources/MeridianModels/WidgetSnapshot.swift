@@ -54,7 +54,7 @@ public extension WidgetSnapshot {
       regionFlag: "🇺🇸",
       attractiveness: 0.62,
       session: .morning,
-      asOf: Date(timeIntervalSince1970: 1_733_040_000),
+      asOf: .now,
       headline: "A balanced read across valuation and trend.",
       changedFromMorning: false,
       conviction: .moderate
