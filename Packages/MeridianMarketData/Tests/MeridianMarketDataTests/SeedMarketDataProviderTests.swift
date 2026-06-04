@@ -9,7 +9,7 @@ struct SeedMarketDataProviderTests {
   func decodesSeed() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
     #expect(seed.schemaVersion == 1)
-    #expect(seed.indices.count == 10)
+    #expect(seed.indices.count == 18)
     // Every catalog index is represented.
     let seededIDs = Set(seed.indices.map(\.indexID))
     let catalogIDs = Set(MarketIndex.catalog.map(\.id))
@@ -24,8 +24,8 @@ struct SeedMarketDataProviderTests {
     let morning = try await provider.snapshots(for: .morning, on: date)
     let afternoon = try await provider.snapshots(for: .afternoon, on: date)
 
-    #expect(morning.count == 10)
-    #expect(afternoon.count == 10)
+    #expect(morning.count == 18)
+    #expect(afternoon.count == 18)
     #expect(morning.allSatisfy { $0.provenance == .seed })
     #expect(afternoon.allSatisfy { $0.provenance == .seed })
   }

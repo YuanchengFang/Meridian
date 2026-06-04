@@ -7,7 +7,7 @@ struct MeridianModelsTests {
   @Test("Catalog holds the expected core indices and unique ids")
   func catalogIntegrity() {
     let catalog = MarketIndex.catalog
-    #expect(catalog.count == 10)
+    #expect(catalog.count == 18)
     let ids = Set(catalog.map(\.id))
     #expect(ids.count == catalog.count, "ids must be unique")
     #expect(MarketIndex.named("spx")?.name == "S&P 500")
