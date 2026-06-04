@@ -1,568 +1,587 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "" : {
-
-    },
-    "%@ · %@ · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$@ · %3$@"
+  "sourceLanguage": "en",
+  "strings": {
+    "": {},
+    "%@ · %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@ · %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ · %3$@"
           }
         }
       }
     },
-    "%lld" : {
-
-    },
-    "%lld → %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld → %2$lld"
+    "%lld": {},
+    "%lld → %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld → %2$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld → %2$lld"
           }
         }
       }
     },
-    "%lld%%" : {
-
-    },
-    "A balanced read across the five factors." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "对五项因素的均衡解读。"
+    "%lld%%": {},
+    "A balanced read across the five factors.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对五项因素的均衡解读。"
           }
         }
       }
     },
-    "A nudge at 10:00 and 14:30 when each read is ready." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每次解读就绪时，于 10:00 和 14:30 轻声提醒。"
+    "A nudge at 10:00 and 14:30 when each read is ready.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次解读就绪时，于 10:00 和 14:30 轻声提醒。"
           }
         }
       }
     },
-    "Attractiveness over recent runs" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "近期各次运行的吸引力"
+    "Attractiveness over recent runs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近期各次运行的吸引力"
           }
         }
       }
     },
-    "Bundled data" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "内置数据"
+    "Bundled data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置数据"
           }
         }
       }
     },
-    "Cached data" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "缓存数据"
+    "Cached data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缓存数据"
           }
         }
       }
     },
-    "Changed" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已变化"
+    "Changed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已变化"
           }
         }
       }
     },
-    "Computing today's read…" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在计算今日解读…"
+    "Computing today's read…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在计算今日解读…"
           }
         }
       }
     },
-    "Conviction" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信心"
+    "Conviction": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信心"
           }
         }
       }
     },
-    "Conviction reflects how far the pick leads the runner-up. A comfortable lead reads as high conviction; a near-tie reads as low. When the pick flips on a transient factor — trend or macro — Meridian steps the conviction down a notch, because shorter-term signals reverse more easily." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "信心反映精选领先次优者的幅度。领先从容则为高信心；接近平手则为低信心。当精选因短期因素——趋势或宏观——而翻转时，Meridian 会将信心下调一档，因为短期信号更易反转。"
+    "Conviction reflects how far the pick leads the runner-up. A comfortable lead reads as high conviction; a near-tie reads as low. When the pick flips on a transient factor — trend or macro — Meridian steps the conviction down a notch, because shorter-term signals reverse more easily.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信心反映精选领先次优者的幅度。领先从容则为高信心；接近平手则为低信心。当精选因短期因素——趋势或宏观——而翻转时，Meridian 会将信心下调一档，因为短期信号更易反转。"
           }
         }
       }
     },
-    "Daily reminders" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每日提醒"
+    "Daily reminders": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日提醒"
           }
         }
       }
     },
-    "Data source" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数据来源"
+    "Data source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据来源"
           }
         }
       }
     },
-    "Dividend yield" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "股息率"
+    "Dividend yield": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "股息率"
           }
         }
       }
     },
-    "Each factor's figures — CAPE, PE, yields and the equity risk premium — are shown in its detail line above." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每项因素的数据——CAPE、市盈率、收益率以及股票风险溢价——均显示在上方的明细行中。"
+    "Each factor's figures — CAPE, PE, yields and the equity risk premium — are shown in its detail line above.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每项因素的数据——CAPE、市盈率、收益率以及股票风险溢价——均显示在上方的明细行中。"
           }
         }
       }
     },
-    "Factor breakdown" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "因素拆解"
+    "Factor breakdown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "因素拆解"
           }
         }
       }
     },
-    "Five transparent factors — no black box" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "五项透明因素——绝非黑箱"
+    "Five transparent factors — no black box": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五项透明因素——绝非黑箱"
           }
         }
       }
     },
-    "Full ranking" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "完整排名"
+    "Full ranking": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整排名"
           }
         }
       }
     },
-    "held steady" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保持平稳"
+    "held steady": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持平稳"
           }
         }
       }
     },
-    "History" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "历史"
+    "History": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史"
           }
         }
       }
     },
-    "How the pick has moved, day by day" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "逐日追踪精选的变化"
+    "How the pick has moved, day by day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逐日追踪精选的变化"
           }
         }
       }
     },
-    "Inputs" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "输入数据"
+    "Inputs": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入数据"
           }
         }
       }
     },
-    "Leading drivers" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "主要驱动因素"
+    "Leading drivers": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主要驱动因素"
           }
         }
       }
     },
-    "Live data" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "实时数据"
+    "Live data": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时数据"
           }
         }
       }
     },
-    "Local 10-year" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "本地10年期收益率"
+    "Local 10-year": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地10年期收益率"
           }
         }
       }
     },
-    "Meridian %@" : {
-
-    },
-    "Meridian is an educational tool. Its scores are reproducible signals derived from public fundamentals, not recommendations to buy or sell. Do your own research and consider professional advice before investing." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meridian 是一款教育工具。其评分是源自公开基本面、可复现的信号，并非买卖建议。投资前请自行研究，并考虑咨询专业意见。"
+    "Meridian %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Meridian %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meridian %@"
           }
         }
       }
     },
-    "Meridian ships with a bundled dataset so it always works offline. When a live quote is available it is used and cached; otherwise the most recent cached or bundled figures are shown, and reads are marked accordingly." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meridian 内置了一份数据集，因此始终可离线使用。当有实时报价时即采用并缓存；否则显示最近的缓存或内置数据，并对解读作相应标记。"
+    "Meridian is an educational tool. Its scores are reproducible signals derived from public fundamentals, not recommendations to buy or sell. Do your own research and consider professional advice before investing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meridian 是一款教育工具。其评分是源自公开基本面、可复现的信号，并非买卖建议。投资前请自行研究，并考虑咨询专业意见。"
           }
         }
       }
     },
-    "Methodology" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "方法论"
+    "Meridian ships with a bundled dataset so it always works offline. When a live quote is available it is used and cached; otherwise the most recent cached or bundled figures are shown, and reads are marked accordingly.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meridian 内置了一份数据集，因此始终可离线使用。当有实时报价时即采用并缓存；否则显示最近的缓存或内置数据，并对解读作相应标记。"
           }
         }
       }
     },
-    "No history yet — your past reads will collect here." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂无历史——你过往的解读将汇集于此。"
+    "Methodology": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "方法论"
           }
         }
       }
     },
-    "No read yet" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂无解读"
+    "No history yet — your past reads will collect here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无历史——你过往的解读将汇集于此。"
           }
         }
       }
     },
-    "No scored data for this index yet." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "该指数暂无评分数据。"
+    "No read yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无解读"
           }
         }
       }
     },
-    "Not financial advice" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "非投资建议"
+    "No scored data for this index yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该指数暂无评分数据。"
           }
         }
       }
     },
-    "Notifications, data and the fine print" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "通知、数据与细则"
+    "Not financial advice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非投资建议"
           }
         }
       }
     },
-    "Price" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "价格"
+    "Notifications, data and the fine print": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知、数据与细则"
           }
         }
       }
     },
-    "Price · recent sessions" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "价格 · 近期交易日"
+    "Price": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "价格"
           }
         }
       }
     },
-    "Pull to refresh to compute today's recommendation." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "下拉刷新以计算今日推荐。"
+    "Price · recent sessions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "价格 · 近期交易日"
           }
         }
       }
     },
-    "Rank #%lld" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "排名 #%lld"
+    "Pull to refresh to compute today's recommendation.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下拉刷新以计算今日推荐。"
           }
         }
       }
     },
-    "Refresh now" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "立即刷新"
+    "Rank #%lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排名 #%lld"
           }
         }
       }
     },
-    "Risk checks" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "风险检查"
+    "Refresh now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即刷新"
           }
         }
       }
     },
-    "Risk premium" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "风险溢价"
+    "Risk checks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "风险检查"
           }
         }
       }
     },
-    "Risks to weigh" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要权衡的风险"
+    "Risk premium": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "风险溢价"
           }
         }
       }
     },
-    "Settings" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设置"
+    "Risks to weigh": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要权衡的风险"
           }
         }
       }
     },
-    "Show less" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "收起"
+    "Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
           }
         }
       }
     },
-    "strengthened" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "走强"
+    "Show less": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起"
           }
         }
       }
     },
-    "The five factors" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "五项因素"
+    "strengthened": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走强"
           }
         }
       }
     },
-    "Today" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日"
+    "The five factors": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五项因素"
           }
         }
       }
     },
-    "Today's pick" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "今日精选"
+    "Today": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日"
           }
         }
       }
     },
-    "Trailing P/E" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "滚动市盈率"
+    "Today's pick": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今日精选"
           }
         }
       }
     },
-    "Twice a day Meridian scores every index on five factors, each normalised to a 0–100 scale where higher means more attractive to buy now. A weighted blend produces the Buy Attractiveness Score, and the highest score is the pick. Every number is reproducible from the formulas below — there is no AI in the scoring path." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meridian 每日两次对每个指数按五项因素评分，每项均归一化至 0–100 区间，分值越高代表当前买入越具吸引力。加权融合得出买入吸引力评分，分值最高者即为精选。下方公式可复现每一个数字——评分过程中不含任何 AI。"
+    "Trailing P/E": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滚动市盈率"
           }
         }
       }
     },
-    "View full ranking" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看完整排名"
+    "Twice a day Meridian scores every index on five factors, each normalised to a 0–100 scale where higher means more attractive to buy now. A weighted blend produces the Buy Attractiveness Score, and the highest score is the pick. Every number is reproducible from the formulas below — there is no AI in the scoring path.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meridian 每日两次对每个指数按五项因素评分，每项均归一化至 0–100 区间，分值越高代表当前买入越具吸引力。加权融合得出买入吸引力评分，分值最高者即为精选。下方公式可复现每一个数字——评分过程中不含任何 AI。"
           }
         }
       }
     },
-    "weakened" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "走弱"
+    "View full ranking": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看完整排名"
           }
         }
       }
     },
-    "When the afternoon pick differs from the morning, Meridian runs a short risk checklist and surfaces any that fire:" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "当下午的精选与早盘不同时，Meridian 会执行一份简短的风险清单，并提示其中触发的项目："
+    "weakened": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走弱"
           }
         }
       }
     },
-    "Why" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "原因"
+    "When the afternoon pick differs from the morning, Meridian runs a short risk checklist and surfaces any that fire:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当下午的精选与早盘不同时，Meridian 会执行一份简短的风险清单，并提示其中触发的项目："
           }
         }
       }
     },
-    "Why it changed this afternoon" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "为何下午发生变化"
+    "Why": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原因"
           }
         }
       }
     },
-    "Your twice-daily read on where value sits" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每日两次，洞悉价值所在"
+    "Why it changed this afternoon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为何下午发生变化"
+          }
+        }
+      }
+    },
+    "Your twice-daily read on where value sits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日两次，洞悉价值所在"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
