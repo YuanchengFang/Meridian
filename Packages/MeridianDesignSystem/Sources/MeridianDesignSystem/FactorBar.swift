@@ -46,5 +46,8 @@ public struct FactorBar: View {
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(factor.kind.title): \(Int((factor.value * 100).rounded())) out of 100")
+    .accessibilityValue(factor.detail)
   }
 }
