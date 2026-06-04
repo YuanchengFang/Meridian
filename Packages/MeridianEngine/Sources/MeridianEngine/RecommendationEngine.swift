@@ -75,7 +75,8 @@ public enum RecommendationEngine {
   }
 
   /// Deterministic ranking (§3): attractiveness desc, then `value_valuation` desc, then `indexID` asc.
-  /// Reassigns the 1-based `rank` on each returned result.
+  /// Reassigns the 1-based `rank` on each returned result. When valuation is unavailable for an index,
+  /// it sorts after all indices that have a valuation score (sentinel -1 < any real 0...1 value).
   static func rank(_ results: [IndexResult]) -> [IndexResult] {
     let sorted = results.sorted { lhs, rhs in
       if lhs.attractiveness != rhs.attractiveness {
