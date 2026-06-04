@@ -25,4 +25,26 @@ public final class Router {
   public func push(_ d: RouterDestination) {
     path.append(d)
   }
+
+  /// Reset navigation to root (Today screen).
+  public func popToRoot() {
+    path.removeAll()
+  }
+
+  /// Handle a deep link URL (e.g. "meridian://today", "meridian://index/spx").
+  public func handle(url: URL) {
+    guard url.scheme == "meridian" else { return }
+    switch url.host {
+    case "today":
+      popToRoot()
+    case "index":
+      let indexID = url.lastPathComponent
+      if !indexID.isEmpty, indexID != "/" {
+        popToRoot()
+        push(.indexDetail(indexID: indexID))
+      }
+    default:
+      popToRoot()
+    }
+  }
 }
