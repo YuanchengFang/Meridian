@@ -32,6 +32,8 @@ public struct IndexRow: View {
         Text(name)
           .font(.system(.body, design: .serif).weight(isWinner ? .semibold : .regular))
           .foregroundStyle(Color.appInk)
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
         Capsule()
           .fill(Color.appInk.opacity(0.06))
           .frame(height: 4)
@@ -50,5 +52,7 @@ public struct IndexRow: View {
         .frame(width: 34, alignment: .trailing)
     }
     .padding(.vertical, 6)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(name), rank \(rank), score \(Int((attractiveness * 100).rounded()))")
   }
 }
