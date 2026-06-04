@@ -1,7 +1,7 @@
 import Foundation
 import MeridianModels
 
-/// Fetches real-time prices from Sina Finance and historical closes from East Money to build live
+/// Fetches real-time prices from Sina Finance and historical closes from QQ Finance to build live
 /// `IndexSnapshot`s. Fundamental data (PE, dividend yield, 10-year yield) that changes slowly is sourced
 /// from a bundled reference table updated at app-release cadence.
 ///
@@ -11,15 +11,28 @@ import MeridianModels
 public struct LiveMarketDataProvider: MarketDataProviding {
   private let urlSession: URLSession
 
-  public init(session: URLSession = .shared) {
-    urlSession = session
+  public init(session: URLSession? = nil) {
+    if let session {
+      urlSession = session
+    } else {
+      let config = URLSessionConfiguration.default
+      config.waitsForConnectivity = true
+      config.timeoutIntervalForResource = 30
+      urlSession = URLSession(configuration: config)
+    }
   }
 
   public func snapshots(for session: RunSession, on date: Date) async throws -> [IndexSnapshot] {
     async let prices = fetchSinaPrices()
-    async let histories = fetchEastMoneyHistories()
+    async let histories = fetchHistories()
 
-    let priceMap = (try? await prices) ?? [:]
+    let priceMap: [String: Double]
+    do {
+      priceMap = try await prices
+    } catch {
+      // Propagate the underlying network error so the caller can surface it for diagnostics.
+      throw error
+    }
     let historyMap = (try? await histories) ?? [:]
 
     guard !priceMap.isEmpty else { throw MarketDataError.unavailable }
@@ -30,7 +43,7 @@ public struct LiveMarketDataProvider: MarketDataProviding {
     for index in MarketIndex.catalog {
       guard let price = priceMap[index.id] else { continue }
       let fundamentals = FundamentalsReference.lookup(index.id)
-      let history = historyMap[index.id] ?? []
+      let history = Self.scaledHistory(historyMap[index.id] ?? [], toMatch: price)
 
       snapshots.append(IndexSnapshot(
         indexID: index.id,
@@ -50,48 +63,77 @@ public struct LiveMarketDataProvider: MarketDataProviding {
     return snapshots
   }
 
+  // MARK: - Retry helper
+
+  private func withRetry<T>(attempts: Int = 2, delay: Duration = .milliseconds(800), _ work: () async throws -> T) async throws -> T {
+    var lastError: Error = MarketDataError.unavailable
+    for attempt in 0..<attempts {
+      try Task.checkCancellation()
+      do {
+        return try await work()
+      } catch is CancellationError {
+        throw CancellationError()
+      } catch {
+        lastError = error
+        if attempt < attempts - 1 {
+          try await Task.sleep(for: delay)
+        }
+      }
+    }
+    throw lastError
+  }
+
   // MARK: - Sina Finance (real-time prices)
 
   /// Sina Finance hq.sinajs.cn: returns a JavaScript-like var assignment per symbol.
   /// Format: `var hq_str_X="name,price,...";`
   private func fetchSinaPrices() async throws -> [String: Double] {
-    let symbols = SinaSymbols.all.map(\.sinaCode).joined(separator: ",")
-    let url = URL(string: "https://hq.sinajs.cn/list=\(symbols)")!
-    var request = URLRequest(url: url, timeoutInterval: 10)
-    request.setValue("https://finance.sina.com.cn", forHTTPHeaderField: "Referer")
+    try await withRetry {
+      let symbols = SinaSymbols.all.map(\.sinaCode).joined(separator: ",")
+      let url = URL(string: "https://hq.sinajs.cn/list=\(symbols)")!
+      var request = URLRequest(url: url, timeoutInterval: 10)
+      request.setValue("https://finance.sina.com.cn", forHTTPHeaderField: "Referer")
+      request.setValue(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+        forHTTPHeaderField: "User-Agent"
+      )
 
-    let (data, response) = try await urlSession.data(for: request)
-    guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-      throw MarketDataError.unavailable
-    }
-
-    let text = String(data: data, encoding: .utf8)
-      ?? String(data: data, encoding: .unicode)
-      ?? String(decoding: data, as: UTF8.self)
-
-    var prices: [String: Double] = [:]
-    for mapping in SinaSymbols.all {
-      guard let line = text.components(separatedBy: "\n")
-        .first(where: { $0.contains(mapping.sinaCode) }) else { continue }
-      guard let quoted = line.split(separator: "\"").dropFirst().first else { continue }
-      let fields = quoted.split(separator: ",")
-      if let priceField = mapping.priceFieldIndex < fields.count
-        ? Double(fields[mapping.priceFieldIndex]) : nil, priceField > 0 {
-        prices[mapping.indexID] = priceField
+      let (data, response) = try await urlSession.data(for: request)
+      guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+        throw MarketDataError.unavailable
       }
+
+      let gbkEncoding = CFStringConvertEncodingToNSStringEncoding(
+        CFStringEncoding(CFStringEncodings.GB_18030_2000.rawValue)
+      )
+      let text = String(data: data, encoding: .utf8)
+        ?? String(data: data, encoding: String.Encoding(rawValue: gbkEncoding))
+        ?? String(decoding: data, as: UTF8.self)
+
+      var prices: [String: Double] = [:]
+      for mapping in SinaSymbols.all {
+        guard let line = text.components(separatedBy: "\n")
+          .first(where: { $0.contains(mapping.sinaCode) }) else { continue }
+        guard let quoted = line.split(separator: "\"").dropFirst().first else { continue }
+        let fields = quoted.split(separator: ",")
+        if let priceField = mapping.priceFieldIndex < fields.count
+          ? Double(fields[mapping.priceFieldIndex]) : nil, priceField > 0 {
+          prices[mapping.indexID] = priceField
+        }
+      }
+      return prices
     }
-    return prices
   }
 
-  // MARK: - East Money (historical daily closes for 200-day MA)
+  // MARK: - QQ Finance (historical daily closes for 200-day MA)
 
-  private func fetchEastMoneyHistories() async throws -> [String: [Double]] {
+  private func fetchHistories() async throws -> [String: [Double]] {
     var result: [String: [Double]] = [:]
 
     await withTaskGroup(of: (String, [Double])?.self) { group in
-      for mapping in EastMoneySymbols.all {
+      for mapping in HistorySymbols.all {
         group.addTask {
-          guard let closes = try? await self.fetchOneHistory(secid: mapping.secid) else { return nil }
+          guard let closes = try? await self.fetchOneHistory(mapping: mapping) else { return nil }
           return (mapping.indexID, closes)
         }
       }
@@ -103,27 +145,56 @@ public struct LiveMarketDataProvider: MarketDataProviding {
     return result
   }
 
-  private func fetchOneHistory(secid: String) async throws -> [Double] {
-    let urlString = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
-      + "?secid=\(secid)&fields1=f1,f2,f3&fields2=f51,f52,f53&klt=101&fqt=1&beg=0&end=20500101&lmt=220"
-    guard let url = URL(string: urlString) else { return [] }
-    var request = URLRequest(url: url, timeoutInterval: 15)
-    request.setValue("Mozilla/5.0", forHTTPHeaderField: "User-Agent")
+  /// Fetches 220-day close history from Tencent/QQ Finance proxy.
+  private func fetchOneHistory(mapping: HistorySymbols.Mapping) async throws -> [Double] {
+    try await withRetry {
+      let urlString = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
+        + "?param=\(mapping.qqSymbol),day,,,220,qfq"
+      guard let url = URL(string: urlString) else { throw MarketDataError.unavailable }
+      var request = URLRequest(url: url, timeoutInterval: 15)
+      request.setValue(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+        forHTTPHeaderField: "User-Agent"
+      )
 
-    let (data, _) = try await urlSession.data(for: request)
-    guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-          let dataObj = json["data"] as? [String: Any],
-          let klines = dataObj["klines"] as? [String] else { return [] }
+      let (data, response) = try await self.urlSession.data(for: request)
+      guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+        throw MarketDataError.unavailable
+      }
 
-    // Each kline: "date,open,close,high,low,volume" — we want the close (index 2)
-    return klines.compactMap { line in
-      let fields = line.split(separator: ",")
-      guard fields.count >= 3 else { return nil }
-      return Double(fields[2])
+      guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let dataDict = json["data"] as? [String: Any],
+            let symbolData = dataDict[mapping.qqSymbol] as? [String: Any],
+            let klines = symbolData["day"] as? [[Any]] else {
+        if data.isEmpty { return [] }
+        throw MarketDataError.unavailable
+      }
+
+      // Each kline: [date, open, close, high, low, volume]
+      return klines.compactMap { fields in
+        guard fields.count >= 3 else { return nil }
+        if let close = fields[2] as? String {
+          return Double(close)
+        } else if let close = fields[2] as? Double {
+          return close
+        }
+        return nil
+      }
     }
   }
 
   // MARK: - Helpers
+
+  /// When history comes from a proxy ETF (e.g. Nikkei ETF instead of the index itself), the absolute
+  /// values differ by a large factor. Scale the entire series so the last value matches the live price,
+  /// preserving the trend shape and making MA200 approximately correct.
+  private static func scaledHistory(_ history: [Double], toMatch livePrice: Double) -> [Double] {
+    guard let last = history.last, last > 0 else { return history }
+    let ratio = livePrice / last
+    // Only scale if the magnitude differs significantly (>5x), otherwise the source is already in index points.
+    guard ratio > 5 || ratio < 0.2 else { return history }
+    return history.map { $0 * ratio }
+  }
 
   private static func asOf(session: RunSession, on date: Date) -> Date {
     var components = Calendar.current.dateComponents([.year, .month, .day], from: date)
@@ -143,7 +214,6 @@ private enum SinaSymbols {
     let priceFieldIndex: Int // 0-based index into the comma-separated value string
   }
 
-  // International indices use "int_xxx" prefix; A-share uses "s_sh" or "s_sz"
   static let all: [Mapping] = [
     Mapping(indexID: "spx", sinaCode: "int_sp500", priceFieldIndex: 1),
     Mapping(indexID: "ndx", sinaCode: "int_nasdaq", priceFieldIndex: 1),
@@ -153,28 +223,44 @@ private enum SinaSymbols {
     Mapping(indexID: "n225", sinaCode: "int_nikkei", priceFieldIndex: 1),
     Mapping(indexID: "ftse", sinaCode: "int_ftse", priceFieldIndex: 1),
     Mapping(indexID: "dax", sinaCode: "int_dax", priceFieldIndex: 1),
-    Mapping(indexID: "nifty", sinaCode: "int_nsei", priceFieldIndex: 1),
+    Mapping(indexID: "nifty", sinaCode: "int_nifty", priceFieldIndex: 1),
     Mapping(indexID: "stoxx", sinaCode: "int_stoxx50", priceFieldIndex: 1),
+    Mapping(indexID: "sse", sinaCode: "s_sh000001", priceFieldIndex: 1),
+    Mapping(indexID: "szse", sinaCode: "s_sz399001", priceFieldIndex: 1),
+    Mapping(indexID: "chinext", sinaCode: "s_sz399006", priceFieldIndex: 1),
+    Mapping(indexID: "sse50", sinaCode: "s_sh000016", priceFieldIndex: 1),
+    Mapping(indexID: "csi500", sinaCode: "s_sh000905", priceFieldIndex: 1),
+    Mapping(indexID: "cni2000", sinaCode: "s_sz399303", priceFieldIndex: 1),
+    Mapping(indexID: "csinewenergy", sinaCode: "s_sz399808", priceFieldIndex: 1),
+    Mapping(indexID: "goldetf", sinaCode: "sh518880", priceFieldIndex: 3),
   ]
 }
 
-/// East Money secids for historical K-line data.
-private enum EastMoneySymbols {
+/// QQ Finance proxy symbols for historical K-line data.
+private enum HistorySymbols {
   struct Mapping {
     let indexID: String
-    let secid: String
+    let qqSymbol: String
   }
 
   static let all: [Mapping] = [
-    Mapping(indexID: "spx", secid: "100.SPX"),
-    Mapping(indexID: "ndx", secid: "100.NDX"),
-    Mapping(indexID: "dji", secid: "100.DJIA"),
-    Mapping(indexID: "csi300", secid: "1.000300"),
-    Mapping(indexID: "hsi", secid: "116.HSI"),
-    Mapping(indexID: "n225", secid: "100.N225"),
-    Mapping(indexID: "ftse", secid: "100.FTSE"),
-    Mapping(indexID: "dax", secid: "100.GDAXI"),
-    Mapping(indexID: "nifty", secid: "100.NSEI"),
-    Mapping(indexID: "stoxx", secid: "100.SX5E"),
+    Mapping(indexID: "spx", qqSymbol: "us.INX"),
+    Mapping(indexID: "ndx", qqSymbol: "usNDX"),
+    Mapping(indexID: "dji", qqSymbol: "usDJI"),
+    Mapping(indexID: "csi300", qqSymbol: "sh000300"),
+    Mapping(indexID: "hsi", qqSymbol: "hkHSI"),
+    Mapping(indexID: "ftse", qqSymbol: "ukUKX"),
+    Mapping(indexID: "dax", qqSymbol: "sh513030"),
+    Mapping(indexID: "nifty", qqSymbol: "sh164824"),
+    Mapping(indexID: "stoxx", qqSymbol: "sh513600"),
+    Mapping(indexID: "n225", qqSymbol: "sh513520"),
+    Mapping(indexID: "sse", qqSymbol: "sh000001"),
+    Mapping(indexID: "szse", qqSymbol: "sz399001"),
+    Mapping(indexID: "chinext", qqSymbol: "sz399006"),
+    Mapping(indexID: "sse50", qqSymbol: "sh000016"),
+    Mapping(indexID: "csi500", qqSymbol: "sh000905"),
+    Mapping(indexID: "cni2000", qqSymbol: "sz399303"),
+    Mapping(indexID: "csinewenergy", qqSymbol: "sz399808"),
+    Mapping(indexID: "goldetf", qqSymbol: "sh518880"),
   ]
 }
