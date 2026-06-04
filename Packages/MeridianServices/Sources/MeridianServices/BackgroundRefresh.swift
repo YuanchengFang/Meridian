@@ -46,9 +46,12 @@ public enum BackgroundRefresh {
   }
 }
 
-/// Carries a non-`Sendable` `BGTask` across the concurrency boundary into the completion `Task`. The system
-/// hands the task to a single launch handler and we only touch it from that handler's continuation, so the
-/// access is serial and safe.
+/// Carries a non-`Sendable` `BGTask` across the concurrency boundary into the completion `Task`.
+///
+/// Safety argument: `BGTaskScheduler` dispatches the handler exactly once per grant, on the main queue.
+/// The `Task` spawned inside that handler captures this box and calls `setTaskCompleted` at most once
+/// (guarded by `CompletionGuard`). The expirationHandler is the only other accessor, also guarded.
+/// No concurrent mutation occurs because `value` is `let`.
 private final class UncheckedBox<Value>: @unchecked Sendable {
   let value: Value
   init(_ value: Value) {
