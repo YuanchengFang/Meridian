@@ -27,6 +27,7 @@ public struct TodayView: View {
 
         if let today = store.today, let winner = today.winner {
           heroCard(today: today, winner: winner)
+            .transition(.opacity.combined(with: .move(edge: .bottom)))
           factorCard(winner: winner)
           if let change = today.changeExplanation, change.changed {
             changeCard(change)
@@ -298,6 +299,8 @@ private struct DriverRow: View {
         .font(.appNumber(14, weight: .semibold))
         .foregroundStyle(delta.delta >= 0 ? Color.appPositive : Color.appCaution)
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(delta.kind.title) \(FeatureSupport.directionWord(for: delta)), \(Int((delta.before * 100).rounded())) to \(Int((delta.after * 100).rounded()))")
   }
 }
 
