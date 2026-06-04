@@ -28,6 +28,9 @@ public struct RootView: View {
     }
     .environment(router)
     .tint(Color.appAccent)
+    .onOpenURL { url in
+      router.handle(url: url)
+    }
   }
 }
 
