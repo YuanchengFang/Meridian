@@ -31,11 +31,11 @@ enum Factors {
     let z: Double
     let metricLabel: String
     let metricValue: Double
-    if let cape = snapshot.cape {
+    if let cape = snapshot.cape, reference.capeStandardDeviation > 0 {
       z = (cape - reference.capeMean) / reference.capeStandardDeviation
       metricLabel = "CAPE"
       metricValue = cape
-    } else if let pe = snapshot.trailingPE {
+    } else if let pe = snapshot.trailingPE, reference.peStandardDeviation > 0 {
       z = (pe - reference.peMean) / reference.peStandardDeviation
       metricLabel = "PE"
       metricValue = pe
@@ -138,7 +138,8 @@ enum Factors {
   // MARK: - Formatting
 
   /// Render a number to one decimal place for the detail copy.
+  /// Uses POSIX locale intentionally — financial figures always use '.' as decimal separator.
   private static func oneDecimal(_ x: Double) -> String {
-    String(format: "%.1f", x)
+    x.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "en_US_POSIX")))
   }
 }
