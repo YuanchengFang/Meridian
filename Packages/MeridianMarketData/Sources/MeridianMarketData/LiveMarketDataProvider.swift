@@ -204,11 +204,14 @@ public struct LiveMarketDataProvider: MarketDataProviding {
   /// When history comes from a proxy ETF (e.g. Nikkei ETF instead of the index itself), the absolute
   /// values differ by a large factor. Scale the entire series so the last value matches the live price,
   /// preserving the trend shape and making MA200 approximately correct.
+  ///
+  /// The threshold (>3x or <0.33x) balances between ETF-to-index magnitude differences (typically 10-1000x)
+  /// and legitimate intraday price moves (rarely >2x for any tracked index). The scaling preserves the
+  /// relative shape but may shift the MA200 crossover point slightly.
   private static func scaledHistory(_ history: [Double], toMatch livePrice: Double) -> [Double] {
     guard let last = history.last, last > 0 else { return history }
     let ratio = livePrice / last
-    // Only scale if the magnitude differs significantly (>5x), otherwise the source is already in index points.
-    guard ratio > 5 || ratio < 0.2 else { return history }
+    guard ratio > 3 || ratio < 0.33 else { return history }
     return history.map { $0 * ratio }
   }
 
