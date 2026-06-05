@@ -33,6 +33,7 @@ public struct TodayView: View {
           if let change = today.changeExplanation, change.changed {
             changeCard(change)
           }
+          fieldScoreRow(today: today)
           rankingCard(today: today)
           dataFooter(today: today)
         } else if store.isRefreshing {
@@ -307,6 +308,31 @@ public struct TodayView: View {
     .background(
       RoundedRectangle(cornerRadius: 16, style: .continuous)
         .fill(Color.appWarmTag.opacity(0.35))
+    )
+  }
+
+  private func fieldScoreRow(today: Recommendation) -> some View {
+    let avg = today.ranked.reduce(0.0) { $0 + $1.attractiveness } / max(Double(today.ranked.count), 1)
+    let avgInt = Int((avg * 100).rounded())
+    return HStack(spacing: 10) {
+      Image(systemName: "chart.bar.fill")
+        .font(.system(size: 13))
+        .foregroundStyle(Color.appTeal)
+      Text("Field average: \(avgInt)/100", bundle: .module)
+        .font(.system(.footnote, design: .rounded).weight(.medium))
+        .foregroundStyle(Color.appInk.opacity(0.7))
+      Spacer()
+      NavigationLink(value: RouterDestination.marketOverview) {
+        Text("See all →", bundle: .module)
+          .font(.system(.footnote, design: .rounded).weight(.semibold))
+          .foregroundStyle(Color.appTeal)
+      }
+    }
+    .padding(.horizontal, 14)
+    .padding(.vertical, 10)
+    .background(
+      RoundedRectangle(cornerRadius: 12, style: .continuous)
+        .fill(Color.appChip.opacity(0.6))
     )
   }
 
