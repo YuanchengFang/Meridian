@@ -104,6 +104,11 @@ public struct IndexDetailView: View {
     return store.history.dropFirst().first?.ranked.first { $0.indexID == indexID }?.rank
   }
 
+  private var fieldAverage: Double? {
+    guard let ranked = store.today?.ranked, !ranked.isEmpty else { return nil }
+    return ranked.reduce(0.0) { $0 + $1.attractiveness } / Double(ranked.count)
+  }
+
   private func summaryCard(_ result: IndexResult) -> some View {
     HStack(alignment: .center, spacing: 16) {
       VStack(alignment: .leading, spacing: 8) {
@@ -117,6 +122,16 @@ public struct IndexDetailView: View {
               .font(.system(.caption, design: .rounded).weight(.bold))
               .foregroundStyle(delta > 0 ? Color.appPositive : Color.appCaution)
           }
+        }
+        if let avg = fieldAverage {
+          let diff = result.attractiveness - avg
+          Text(
+            diff >= 0
+              ? "+\(FeatureSupport.marginPoints(diff)) vs avg"
+              : "\(FeatureSupport.marginPoints(diff)) vs avg"
+          )
+          .font(.system(.caption, design: .rounded).weight(.medium))
+          .foregroundStyle(diff >= 0 ? Color.appPositive : Color.appCaution)
         }
         ProvenanceChip(provenance: result.provenance)
       }
