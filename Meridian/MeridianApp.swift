@@ -11,6 +11,7 @@ import SwiftUI
 @main
 @MainActor
 struct MeridianApp: App {
+  @Environment(\.scenePhase) private var scenePhase
   @State private var store: RecommendationStore?
 
   var body: some Scene {
@@ -46,6 +47,10 @@ struct MeridianApp: App {
         } else if await notifications.requestAuthorization() {
           notifications.scheduleDailyRuns()
         }
+      }
+      .onChange(of: scenePhase) { _, newPhase in
+        guard newPhase == .active, let store else { return }
+        Task { await store.refresh(session: nil, now: .now) }
       }
     }
   }
