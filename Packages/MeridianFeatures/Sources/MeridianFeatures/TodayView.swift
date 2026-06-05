@@ -228,6 +228,7 @@ public struct TodayView: View {
         if today.ranked.count > 3 {
           Button {
             withAnimation(.easeInOut(duration: 0.2)) { showFullRanking.toggle() }
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
           } label: {
             Text(showFullRanking ? "Show less" : "View full ranking", bundle: .module)
               .padding(.vertical, 8)
