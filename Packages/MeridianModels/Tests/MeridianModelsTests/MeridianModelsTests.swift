@@ -278,6 +278,15 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Recommendation session property is preserved")
+  func recommendationSession() {
+    let rec = Recommendation(
+      id: UUID(), date: .init(timeIntervalSince1970: 0), session: .afternoon,
+      generatedAt: .init(timeIntervalSince1970: 0), ranked: [], winnerID: ""
+    )
+    #expect(rec.session == .afternoon)
+  }
+
   @Test("MarketIndex catalog IDs are all lowercase")
   func catalogIDsLowercase() {
     for index in MarketIndex.catalog {
