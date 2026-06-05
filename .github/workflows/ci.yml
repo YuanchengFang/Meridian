@@ -51,8 +51,8 @@ jobs:
         run: |
           count=$(grep -r "@Test" Packages/*/Tests/ --include="*.swift" | wc -l | tr -d ' ')
           echo "Test count: $count"
-          if [ "$count" -lt 120 ]; then
-            echo "::error::Test count dropped below baseline (120). Current: $count"
+          if [ "$count" -lt 140 ]; then
+            echo "::error::Test count dropped below baseline (140). Current: $count"
             exit 1
           fi
 
