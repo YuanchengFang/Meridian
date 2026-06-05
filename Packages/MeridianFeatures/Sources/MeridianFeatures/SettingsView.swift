@@ -182,11 +182,16 @@ public struct SettingsView: View {
   }
 
   private var versionFooter: some View {
-    Text("Meridian \(appVersion)")
-      .font(.footnote)
-      .foregroundStyle(.secondary)
-      .frame(maxWidth: .infinity, alignment: .center)
-      .padding(.top, 4)
+    VStack(spacing: 4) {
+      Text("Meridian \(appVersion)")
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+      Text("\(store.history.count) reads tracked", bundle: .module)
+        .font(.caption2)
+        .foregroundStyle(.tertiary)
+    }
+    .frame(maxWidth: .infinity, alignment: .center)
+    .padding(.top, 4)
   }
 
   private var appVersion: String {
