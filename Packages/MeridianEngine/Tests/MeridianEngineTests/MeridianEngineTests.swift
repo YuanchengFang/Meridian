@@ -866,6 +866,13 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func trendPenalizesStretchedExtension() throws {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 130))
+  let value = try #require(result.factor(.trend)?.value)
+  #expect(value < 0.5)
+}
+
+@Test
 func trendPenalizesFallingKnife() throws {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 80))
   let value = try #require(result.factor(.trend)?.value)
