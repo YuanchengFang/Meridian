@@ -866,6 +866,17 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func fullCatalogHas18IndicesAndFullHistory() async throws {
+  let provider = SeedMarketDataProvider()
+  let date = Date(timeIntervalSince1970: 1_748_476_800)
+  let snapshots = try await provider.snapshots(for: .morning, on: date)
+  #expect(snapshots.count == 18)
+  for snap in snapshots {
+    #expect(snap.closeHistory.count >= 200)
+  }
+}
+
+@Test
 func recommendSessionIsPreservedInOutput() {
   let rec = RecommendationEngine.recommend(
     date: .init(timeIntervalSince1970: 0), session: .afternoon, generatedAt: .init(timeIntervalSince1970: 0),
