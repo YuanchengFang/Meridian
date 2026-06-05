@@ -866,6 +866,14 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func valuation2SigmaExpensiveScoresBelow027() throws {
+  let ix = index("x", reference: .init(capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4))
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 30))
+  let value = try #require(result.factor(.valuation)?.value)
+  #expect(value < 0.27)
+}
+
+@Test
 func riskPremiumDetailContainsYields() throws {
   let result = RecommendationEngine.score(
     index: index("x"),
