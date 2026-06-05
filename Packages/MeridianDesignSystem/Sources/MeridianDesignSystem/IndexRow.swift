@@ -3,7 +3,7 @@ import SwiftUI
 
 /// A row in the ranked field: rank numeral, region flag, index name, and its attractiveness as a compact
 /// trailing figure with a thin progress track. Designed to sit inside a `softCard` list.
-public struct IndexRow: View {
+public struct IndexRow: View, Equatable {
   let rank: Int
   let name: String
   let regionFlag: String
