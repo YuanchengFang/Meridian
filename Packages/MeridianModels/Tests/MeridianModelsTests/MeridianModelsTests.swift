@@ -278,6 +278,28 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Recommendation winner matches winnerID")
+  func recommendationWinnerConsistency() {
+    let results = [
+      IndexResult(indexID: "a", attractiveness: 0.8, factors: [], rank: 1, provenance: .seed),
+      IndexResult(indexID: "b", attractiveness: 0.6, factors: [], rank: 2, provenance: .seed),
+    ]
+    let rec = Recommendation(
+      id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
+      generatedAt: .init(timeIntervalSince1970: 0), ranked: results, winnerID: "a"
+    )
+    #expect(rec.winner?.indexID == rec.winnerID)
+  }
+
+  @Test("IndexSnapshot with no history has nil movingAverage200")
+  func noHistoryNoMA() {
+    let snap = IndexSnapshot(
+      indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100,
+      closeHistory: [], provenance: .seed
+    )
+    #expect(snap.movingAverage200 == nil)
+  }
+
   @Test("ChangeExplanation fromIndexID equals toIndexID when unchanged")
   func unchangedExplanationIDs() {
     let change = ChangeExplanation(
