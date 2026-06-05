@@ -219,9 +219,11 @@ public struct SettingsView: View {
         Text("History: \(store.history.count) runs")
           .font(.caption)
           .foregroundStyle(.secondary)
-        Text("Provenance: \(store.provenanceSummary.live)L / \(store.provenanceSummary.cached)C / \(store.provenanceSummary.seed)S")
-          .font(.caption)
-          .foregroundStyle(.secondary)
+        Text(
+          "Provenance: \(store.provenanceSummary.live)L / \(store.provenanceSummary.cached)C / \(store.provenanceSummary.seed)S"
+        )
+        .font(.caption)
+        .foregroundStyle(.secondary)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .softCard(padding: 18)
