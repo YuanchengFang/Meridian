@@ -1,5 +1,8 @@
 import Foundation
 import MeridianModels
+import OSLog
+
+private let logger = Logger(subsystem: "com.fyc.meridian", category: "MarketData")
 
 /// Fetches real-time prices from Sina Finance and historical closes from QQ Finance to build live
 /// `IndexSnapshot`s. Fundamental data (PE, dividend yield, 10-year yield) that changes slowly is sourced
@@ -39,6 +42,15 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
 
     let now = Self.asOf(session: session, on: date)
     var snapshots: [IndexSnapshot] = []
+
+    let missingPrices = MarketIndex.catalog.map(\.id).filter { priceMap[$0] == nil }
+    if !missingPrices.isEmpty {
+      logger.info("Indices missing from live prices: \(missingPrices.joined(separator: ", "))")
+    }
+    let missingHistory = MarketIndex.catalog.map(\.id).filter { historyMap[$0] == nil }
+    if !missingHistory.isEmpty {
+      logger.info("Indices missing history: \(missingHistory.joined(separator: ", "))")
+    }
 
     for index in MarketIndex.catalog {
       guard let price = priceMap[index.id] else { continue }
