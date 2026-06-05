@@ -74,6 +74,17 @@ public struct MethodologyView: View {
             .font(.appNumber(15, weight: .semibold))
             .foregroundStyle(Color.appAccent)
         }
+        GeometryReader { geo in
+          Capsule()
+            .fill(Color.appAccent.opacity(0.2))
+            .frame(width: geo.size.width)
+            .overlay(alignment: .leading) {
+              Capsule()
+                .fill(Color.appAccent)
+                .frame(width: geo.size.width * kind.defaultWeight / 0.35)
+            }
+        }
+        .frame(height: 4)
         Text(kind.blurb)
           .font(.footnote)
           .foregroundStyle(.secondary)
