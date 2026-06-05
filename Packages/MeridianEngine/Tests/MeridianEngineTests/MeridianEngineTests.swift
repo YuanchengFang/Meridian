@@ -866,6 +866,13 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreWithTrendOnlyProducesOneFactor() {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 102))
+  #expect(result.factor(.trend) != nil)
+  #expect(result.factors.count == 1)
+}
+
+@Test
 func valuationAtMeanReturnsExactlyHalf() throws {
   let ix = index("x")
   let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 20))
