@@ -278,6 +278,20 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("DataProvenance rawValues are expected strings")
+  func provenanceRawValues() {
+    #expect(DataProvenance.live.rawValue == "live")
+    #expect(DataProvenance.cached.rawValue == "cached")
+    #expect(DataProvenance.seed.rawValue == "seed")
+  }
+
+  @Test("Conviction rawValues are expected strings")
+  func convictionRawValues() {
+    #expect(Conviction.high.rawValue == "high")
+    #expect(Conviction.moderate.rawValue == "moderate")
+    #expect(Conviction.low.rawValue == "low")
+  }
+
   @Test("IndexSnapshot provenance is preserved")
   func snapshotProvenance() {
     let live = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .live)
