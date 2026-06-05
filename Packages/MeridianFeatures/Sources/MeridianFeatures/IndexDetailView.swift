@@ -142,7 +142,7 @@ public struct IndexDetailView: View {
             .foregroundStyle(Color.appInk.opacity(0.7))
           ForEach(Array(nearby)) { neighbor in
             let info = FeatureSupport.display(for: neighbor.indexID)
-            NavigationLink(value: RouterDestination.indexDetail(indexID: neighbor.indexID)) {
+            NavigationLink(value: RouterDestination.compare(leftID: indexID, rightID: neighbor.indexID)) {
               HStack(spacing: 8) {
                 Text(info.flag).font(.system(size: 16))
                 Text(info.shortName)
@@ -152,6 +152,9 @@ public struct IndexDetailView: View {
                 Text("\(Int((neighbor.attractiveness * 100).rounded()))")
                   .font(.appNumber(14, weight: .semibold))
                   .foregroundStyle(Color.appInk.opacity(0.6))
+                Image(systemName: "arrow.left.arrow.right")
+                  .font(.system(size: 10))
+                  .foregroundStyle(Color.appTeal)
               }
             }
             .buttonStyle(.plain)
