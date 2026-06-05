@@ -867,14 +867,20 @@ func emptyIndicesProducesEmptyWinnerID() {
 
 @Test
 func scoreWithOnlyDividendProducesOneIncomeFactor() {
-  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], dividendYield: 0.03))
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", history: [], dividendYield: 0.03)
+  )
   #expect(result.factor(.income) != nil)
   #expect(result.factors.count == 1)
 }
 
 @Test
 func scoreWithOnlyTenYearYieldAndPriorProducesMacro() {
-  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], tenYearYield: 0.04, tenYearYieldPrior: 0.042))
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", history: [], tenYearYield: 0.04, tenYearYieldPrior: 0.042)
+  )
   #expect(result.factor(.macro) != nil)
 }
 

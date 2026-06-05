@@ -43,7 +43,7 @@
 - Dynamic Type scaling for numeric fonts
 
 ### Testing
-- 164 automated tests (was 27)
+- 206 automated tests (was 27)
 - Full catalog regression guard
 - Boundary invariant tests
 - CI test count guard
