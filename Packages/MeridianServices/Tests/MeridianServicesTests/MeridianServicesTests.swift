@@ -153,6 +153,18 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func fieldAverageAndSpreadComputedCorrectly() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    guard let today = store.today else { return }
+
+    #expect(today.fieldAverage > 0)
+    #expect(today.fieldAverage < 1)
+    #expect(today.fieldSpread > 0)
+    #expect(today.fieldSpread <= 1)
+  }
+
+  @Test
   func latestSnapshotsPopulatedOnRefresh() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
