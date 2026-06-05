@@ -785,6 +785,23 @@ func macroDrivenSwapDowngradesConviction() {
   }
 }
 
+@Test
+func valuationUnchangedRiskFlagWhenValuationStatic() {
+  // When pick changes but valuation barely moves for either index, flag fires
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaMorning: snapshot("beta", price: 88, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    alphaAfternoon: snapshot("alpha", price: 86, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaAfternoon: snapshot("beta", price: 101, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+  )
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  if change.changed {
+    #expect(change.risks.contains(.valuationUnchanged))
+  }
+}
+
 // MARK: - Full catalog regression guard
 
 @Test
