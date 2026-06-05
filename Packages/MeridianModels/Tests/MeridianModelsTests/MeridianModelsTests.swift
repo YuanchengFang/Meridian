@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("WidgetSnapshot.appGroupSuite and defaultsKey are non-empty")
+  func widgetSnapshotConstants() {
+    #expect(!WidgetSnapshot.appGroupSuite.isEmpty)
+    #expect(!WidgetSnapshot.defaultsKey.isEmpty)
+  }
+
   @Test("FactorScore contribution is value times weight")
   func factorScoreContribution() {
     let factor = FactorScore(kind: .valuation, value: 0.7, weight: 0.35, detail: "test")
