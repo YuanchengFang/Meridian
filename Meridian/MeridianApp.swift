@@ -53,8 +53,13 @@ struct MeridianApp: App {
   private var loadingView: some View {
     ZStack {
       Color.appBackground.ignoresSafeArea()
-      ProgressView()
-        .tint(Color.appAccent)
+      VStack(spacing: 16) {
+        Text("Meridian")
+          .font(.system(.largeTitle, design: .serif).weight(.bold))
+          .foregroundStyle(Color.appInk)
+        ProgressView()
+          .tint(Color.appAccent)
+      }
     }
   }
 }
