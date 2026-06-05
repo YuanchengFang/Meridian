@@ -48,6 +48,12 @@ struct MeridianWidget: Widget {
     }
     .configurationDisplayName(Text("Today's Pick"))
     .description(Text("Meridian's most attractive index to buy now, with its score and headline."))
-    .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline, .accessoryCircular])
+    .supportedFamilies([
+      .systemSmall,
+      .systemMedium,
+      .accessoryRectangular,
+      .accessoryInline,
+      .accessoryCircular
+    ])
   }
 }
