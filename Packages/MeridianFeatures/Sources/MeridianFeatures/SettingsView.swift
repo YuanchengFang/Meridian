@@ -6,8 +6,10 @@ import SwiftUI
 /// App preferences and the standing disclaimer. Owns only view-local state; notification scheduling is
 /// delegated to `NotificationScheduler` from the services layer.
 public struct SettingsView: View {
+  @Environment(RecommendationStore.self) private var store
   @State private var scheduler = NotificationScheduler()
   @State private var notificationsEnabled = false
+  @State private var showingExport = false
 
   public init() {}
 
@@ -23,6 +25,7 @@ public struct SettingsView: View {
 
         notificationsCard
         dataSourceCard
+        exportCard
         disclaimerCard
         versionFooter
       }
@@ -96,6 +99,47 @@ public struct SettingsView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
+  }
+
+  private var exportCard: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Label {
+        Text("Export history", bundle: .module)
+      } icon: {
+        Image(systemName: "square.and.arrow.up")
+      }
+      .font(.system(.subheadline, design: .rounded).weight(.semibold))
+      .foregroundStyle(Color.appTeal)
+      Text(
+        "Share your recommendation history as CSV for analysis in spreadsheets.",
+        bundle: .module
+      )
+      .font(.system(.body, design: .serif))
+      .foregroundStyle(Color.appInk.opacity(0.85))
+      .fixedSize(horizontal: false, vertical: true)
+      if !store.history.isEmpty {
+        ShareLink(item: csvExport()) {
+          Text("Export \(store.history.count) runs", bundle: .module)
+        }
+        .buttonStyle(.softPill)
+        .fixedSize()
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
+  }
+
+  private func csvExport() -> String {
+    var csv = "Date,Session,Winner,Score,Rank Count\n"
+    for run in store.history {
+      let date = run.date.formatted(.iso8601.year().month().day())
+      let session = run.session.rawValue
+      let winner = run.winnerID
+      let score = run.winner.map { "\(Int(($0.attractiveness * 100).rounded()))" } ?? ""
+      let count = "\(run.ranked.count)"
+      csv += "\(date),\(session),\(winner),\(score),\(count)\n"
+    }
+    return csv
   }
 
   private var disclaimerCard: some View {
