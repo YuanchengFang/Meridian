@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex catalog IDs are all lowercase")
+  func catalogIDsLowercase() {
+    for index in MarketIndex.catalog {
+      #expect(index.id == index.id.lowercased(), "\(index.id) should be lowercase")
+    }
+  }
+
   @Test("ChangeExplanation drivers is empty when unchanged")
   func unchangedDriversEmpty() {
     let change = ChangeExplanation(
