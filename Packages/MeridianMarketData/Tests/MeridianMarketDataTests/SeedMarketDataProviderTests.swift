@@ -128,6 +128,12 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("FundamentalsReference fallback returns non-nil for unknown ID")
+  func fundamentalsFallback() {
+    let fallback = FundamentalsReference.lookup("nonexistent_index")
+    #expect(fallback.tenYearYield > 0)
+  }
+
   @Test("Seed morning and afternoon have same closeHistory")
   func seedSharedHistory() async throws {
     let provider = SeedMarketDataProvider()
