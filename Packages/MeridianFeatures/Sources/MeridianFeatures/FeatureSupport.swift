@@ -71,6 +71,21 @@ extension Date {
 }
 
 extension FeatureSupport {
+  /// Identifies indices whose rank has improved over recent runs.
+  static func trendingUp(in history: [Recommendation], limit: Int = 3) -> [(indexID: String, improvement: Int)] {
+    guard history.count >= 2 else { return [] }
+    let latest = history[0]
+    let previous = history[min(history.count - 1, 3)]
+    var deltas: [(String, Int)] = []
+    for result in latest.ranked {
+      if let prevRank = previous.ranked.first(where: { $0.indexID == result.indexID })?.rank {
+        let improvement = prevRank - result.rank
+        if improvement > 0 { deltas.append((result.indexID, improvement)) }
+      }
+    }
+    return Array(deltas.sorted { $0.1 > $1.1 }.prefix(limit))
+  }
+
   static func dailySummary(for recommendation: Recommendation) -> String {
     guard let winner = recommendation.winner else { return "" }
     let info = display(for: winner.indexID)
