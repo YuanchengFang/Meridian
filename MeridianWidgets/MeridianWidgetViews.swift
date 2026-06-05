@@ -13,6 +13,8 @@ struct MeridianWidgetView: View {
 
   var body: some View {
     switch family {
+    case .accessoryInline:
+      AccessoryInlineWidget(snapshot: snapshot)
     case .accessoryRectangular:
       AccessoryRectangularWidget(snapshot: snapshot)
         .containerBackground(.clear, for: .widget)
@@ -144,5 +146,15 @@ private struct AccessoryRectangularWidget: View {
       Text("\(Int((snapshot.attractiveness * 100).rounded()))")
         .font(.system(.title3, design: .rounded).weight(.semibold))
     }
+  }
+}
+
+// MARK: - Accessory inline (lock screen single line)
+
+private struct AccessoryInlineWidget: View {
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    Text("\(snapshot.winnerShortName) \(Int((snapshot.attractiveness * 100).rounded()))")
   }
 }
