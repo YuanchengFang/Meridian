@@ -12,7 +12,7 @@ let package = Package(
   ],
   dependencies: [
     .package(path: "../MeridianModels"),
-    .package(path: "../MeridianMarketData"),
+    .package(path: "../MeridianMarketData")
   ],
   targets: [
     .target(
@@ -26,7 +26,7 @@ let package = Package(
       dependencies: [
         "MeridianEngine",
         .product(name: "MeridianModels", package: "MeridianModels"),
-        .product(name: "MeridianMarketData", package: "MeridianMarketData"),
+        .product(name: "MeridianMarketData", package: "MeridianMarketData")
       ],
       swiftSettings: [.swiftLanguageMode(.v6)]
     )
