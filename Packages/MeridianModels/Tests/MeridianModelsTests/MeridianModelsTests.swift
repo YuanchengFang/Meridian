@@ -240,7 +240,7 @@ struct MeridianModelsTests {
     let deltas = [
       FactorDelta(kind: .valuation, before: 0.5, after: 0.7, swingContribution: 0.05),
       FactorDelta(kind: .trend, before: 0.3, after: 0.8, swingContribution: 0.12),
-      FactorDelta(kind: .macro, before: 0.6, after: 0.6, swingContribution: 0.01),
+      FactorDelta(kind: .macro, before: 0.6, after: 0.6, swingContribution: 0.01)
     ]
     let change = ChangeExplanation(
       changed: true, fromIndexID: "a", toIndexID: "b",
@@ -261,7 +261,7 @@ struct MeridianModelsTests {
   func runnerUpIsSecond() {
     let results = [
       IndexResult(indexID: "a", attractiveness: 0.9, factors: [], rank: 1, provenance: .seed),
-      IndexResult(indexID: "b", attractiveness: 0.7, factors: [], rank: 2, provenance: .seed),
+      IndexResult(indexID: "b", attractiveness: 0.7, factors: [], rank: 2, provenance: .seed)
     ]
     let rec = Recommendation(
       id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
