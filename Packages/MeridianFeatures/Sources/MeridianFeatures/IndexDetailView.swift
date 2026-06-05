@@ -377,6 +377,20 @@ public struct IndexDetailView: View {
           }
         }
       }
+      if let weakest = result.weakestFactor, weakest.value < 0.3 {
+        HStack(spacing: 6) {
+          Image(systemName: "exclamationmark.circle")
+            .font(.system(size: 11))
+            .foregroundStyle(Color.appCaution)
+          Text(
+            "Held back by \(weakest.kind.title.lowercased()) (\(Int((weakest.value * 100).rounded()))/100)",
+            bundle: .module
+          )
+          .font(.system(.caption, design: .rounded))
+          .foregroundStyle(Color.appCaution)
+        }
+        .padding(.top, 4)
+      }
       Text(
         "Each factor's figures — CAPE, PE, yields and the equity risk premium — are shown in its detail line above.",
         bundle: .module
