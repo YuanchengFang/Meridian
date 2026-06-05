@@ -71,6 +71,33 @@ extension Date {
 }
 
 extension FeatureSupport {
+  /// A warm editorial greeting that reflects the current field mood.
+  static func marketMoodGreeting(for recommendation: Recommendation, now: Date) -> String {
+    let avg = recommendation.ranked.reduce(0.0) { $0 + $1.attractiveness }
+      / max(Double(recommendation.ranked.count), 1)
+    let margin = recommendation.winnerMargin
+    let hour = Calendar.current.component(.hour, from: now)
+    let isMorning = hour < 12
+
+    if avg > 0.65, margin > 0.08 {
+      return isMorning
+        ? String(localized: "A bright morning for value hunters.", bundle: .module)
+        : String(localized: "The field is generous today — one index stands tall.", bundle: .module)
+    } else if avg > 0.55 {
+      return isMorning
+        ? String(localized: "A measured morning. Pockets of value, if you know where to look.", bundle: .module)
+        : String(localized: "Quiet conviction. The numbers tilt gently in one direction.", bundle: .module)
+    } else if avg < 0.40 {
+      return String(localized: "The field is priced for optimism. Tread carefully.", bundle: .module)
+    } else if margin < 0.02 {
+      return String(localized: "A coin-toss kind of day — the pack is tightly bunched.", bundle: .module)
+    } else {
+      return isMorning
+        ? String(localized: "Good morning. Here is where the numbers lead.", bundle: .module)
+        : String(localized: "Afternoon check-in. The picture has updated.", bundle: .module)
+    }
+  }
+
   /// How many consecutive runs the current winner has been #1.
   static func winnerStreak(history: [Recommendation], currentWinnerID: String) -> Int {
     var streak = 0

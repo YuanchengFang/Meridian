@@ -65,10 +65,7 @@ public struct TodayView: View {
 
   private var subtitle: String {
     if let today = store.today {
-      return String(
-        localized: "\(FeatureSupport.runLabel(for: today)) · \(today.date.editorialDay)",
-        bundle: .module
-      )
+      return FeatureSupport.marketMoodGreeting(for: today, now: .now)
     }
     return String(localized: "Your twice-daily read on where value sits", bundle: .module)
   }
