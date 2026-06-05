@@ -37,6 +37,7 @@ public struct MarketOverviewView: View {
         } else {
           regionFilter
           fieldSummary
+          trendingSection
           heatGrid
         }
       }
@@ -123,6 +124,40 @@ public struct MarketOverviewView: View {
       RoundedRectangle(cornerRadius: 14, style: .continuous)
         .fill(color.opacity(0.08))
     )
+  }
+
+  // MARK: - Trending
+
+  @ViewBuilder
+  private var trendingSection: some View {
+    let trending = FeatureSupport.trendingUp(in: store.history)
+    if !trending.isEmpty {
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Trending up", bundle: .module)
+          .font(.system(.subheadline, design: .rounded).weight(.semibold))
+          .foregroundStyle(Color.appPositive)
+        HStack(spacing: 12) {
+          ForEach(trending, id: \.indexID) { item in
+            let info = FeatureSupport.display(for: item.indexID)
+            HStack(spacing: 4) {
+              Text(info.flag)
+              Text(info.shortName)
+                .font(.system(.caption, design: .serif).weight(.medium))
+                .lineLimit(1)
+              Text("↑\(item.improvement)")
+                .font(.system(.caption2, design: .rounded).weight(.bold))
+                .foregroundStyle(Color.appPositive)
+            }
+          }
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .padding(12)
+      .background(
+        RoundedRectangle(cornerRadius: 12, style: .continuous)
+          .fill(Color.appPositive.opacity(0.08))
+      )
+    }
   }
 
   // MARK: - Heat grid
