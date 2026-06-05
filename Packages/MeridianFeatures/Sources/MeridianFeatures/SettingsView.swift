@@ -189,6 +189,10 @@ public struct SettingsView: View {
       Text("\(store.history.count) reads tracked", bundle: .module)
         .font(.caption2)
         .foregroundStyle(.tertiary)
+      Text("Made with care in Shanghai", bundle: .module)
+        .font(.caption2)
+        .foregroundStyle(.quaternary)
+        .padding(.top, 2)
     }
     .frame(maxWidth: .infinity, alignment: .center)
     .padding(.top, 4)
