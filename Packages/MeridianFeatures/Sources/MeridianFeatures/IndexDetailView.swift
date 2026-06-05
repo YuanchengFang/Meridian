@@ -39,6 +39,17 @@ public struct IndexDetailView: View {
           trendCard
           if let snapshot { inputsCard(snapshot) }
           factorCard(result)
+          if let snapshot {
+            HStack(spacing: 4) {
+              Text("Data as of:", bundle: .module)
+              Text(snapshot.asOf, style: .relative)
+              Text("ago", bundle: .module)
+            }
+            .font(.footnote)
+            .foregroundStyle(.tertiary)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 4)
+          }
         } else if store.isRefreshing {
           VStack(spacing: 14) {
             ProgressView()
