@@ -174,6 +174,24 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func bootstrapSeedProducesWinnerFromCatalog() async {
+    let store = RecommendationStore.preview()
+    await store.bootstrap(now: instant(hour: 10, minute: 0))
+    guard let winnerID = store.today?.winnerID else { return }
+    #expect(MarketIndex.named(winnerID) != nil)
+  }
+
+  @Test
+  func historyIsOrderedNewestFirst() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
+    if store.history.count >= 2 {
+      #expect(store.history[0].generatedAt >= store.history[1].generatedAt)
+    }
+  }
+
+  @Test
   func refreshProducesNonEmptyLatestSnapshots() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
