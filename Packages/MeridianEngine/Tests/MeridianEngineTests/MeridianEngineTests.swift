@@ -865,6 +865,21 @@ func emptyIndicesProducesEmptyWinnerID() {
   #expect(rec.ranked.isEmpty)
 }
 
+@Test
+func sigmoidReturnsHalfAtZero() {
+  #expect(approx(EngineConstants.sigmoid(0), 0.5))
+}
+
+@Test
+func sigmoidApproachesOneForLargePositive() {
+  #expect(EngineConstants.sigmoid(10) > 0.999)
+}
+
+@Test
+func sigmoidApproachesZeroForLargeNegative() {
+  #expect(EngineConstants.sigmoid(-10) < 0.001)
+}
+
 // MARK: - Full catalog regression guard
 
 @Test
