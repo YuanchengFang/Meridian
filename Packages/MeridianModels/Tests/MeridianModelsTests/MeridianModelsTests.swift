@@ -278,6 +278,17 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("WidgetSnapshot placeholder has moderate conviction")
+  func placeholderConviction() {
+    #expect(WidgetSnapshot.placeholder.conviction == .moderate)
+  }
+
+  @Test("MarketIndex catalog has unique IDs")
+  func catalogUniqueIDs() {
+    let ids = MarketIndex.catalog.map(\.id)
+    #expect(Set(ids).count == ids.count)
+  }
+
   @Test("IndexSnapshot with positive cape has positive earningsYield")
   func positiveCapePosEarnings() {
     let snap = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], cape: 20, provenance: .seed)
