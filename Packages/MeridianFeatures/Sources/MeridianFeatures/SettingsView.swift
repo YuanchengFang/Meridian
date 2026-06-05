@@ -96,9 +96,27 @@ public struct SettingsView: View {
       Text("Fundamentals reference: May 2026", bundle: .module)
         .font(.footnote)
         .foregroundStyle(.secondary)
+      let summary = store.provenanceSummary
+      if summary.live + summary.cached + summary.seed > 0 {
+        HStack(spacing: 12) {
+          provenanceDot(label: "Live", count: summary.live, color: .appPositive)
+          provenanceDot(label: "Cached", count: summary.cached, color: .appTeal)
+          provenanceDot(label: "Seed", count: summary.seed, color: .appCaution)
+        }
+        .padding(.top, 4)
+      }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
+  }
+
+  private func provenanceDot(label: String, count: Int, color: Color) -> some View {
+    HStack(spacing: 4) {
+      Circle().fill(color).frame(width: 6, height: 6)
+      Text("\(count) \(label)")
+        .font(.system(.caption2, design: .rounded))
+        .foregroundStyle(.secondary)
+    }
   }
 
   private var exportCard: some View {
