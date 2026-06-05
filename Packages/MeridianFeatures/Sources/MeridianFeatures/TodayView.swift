@@ -426,20 +426,43 @@ public struct TodayView: View {
   }
 
   private func dataFooter(today: Recommendation) -> some View {
-    HStack(spacing: 8) {
-      HStack(spacing: 4) {
-        Image(systemName: "clock")
-          .font(.system(size: 11))
-        Text(today.generatedAt, style: .relative)
-        Text("ago", bundle: .module)
+    VStack(spacing: 4) {
+      HStack(spacing: 8) {
+        HStack(spacing: 4) {
+          Image(systemName: "clock")
+            .font(.system(size: 11))
+          Text(today.generatedAt, style: .relative)
+          Text("ago", bundle: .module)
+        }
+        Text("·")
+        Text(MarketHours.statusLabel())
       }
-      Text("·")
-      Text(MarketHours.statusLabel())
+      if let nextLabel = nextReadLabel(after: today) {
+        Text(nextLabel)
+          .foregroundStyle(.quaternary)
+      }
     }
     .font(.footnote)
     .foregroundStyle(.tertiary)
     .frame(maxWidth: .infinity, alignment: .center)
     .padding(.top, 8)
+  }
+
+  private func nextReadLabel(after today: Recommendation) -> String? {
+    let now = Date.now
+    let cal = Calendar.current
+    let hour = cal.component(.hour, from: now)
+    let minute = cal.component(.minute, from: now)
+    let currentMinutes = hour * 60 + minute
+    let morningMinutes = RunSession.morning.scheduledHour * 60 + RunSession.morning.scheduledMinute
+    let afternoonMinutes = RunSession.afternoon.scheduledHour * 60 + RunSession.afternoon.scheduledMinute
+
+    if today.session == .morning, currentMinutes < afternoonMinutes {
+      return String(localized: "Next read at \(RunSession.afternoon.timeLabel)", bundle: .module)
+    } else if currentMinutes < morningMinutes {
+      return String(localized: "Next read at \(RunSession.morning.timeLabel)", bundle: .module)
+    }
+    return nil
   }
 }
 
