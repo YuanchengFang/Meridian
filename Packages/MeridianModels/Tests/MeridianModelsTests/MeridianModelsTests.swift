@@ -278,6 +278,20 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex catalog all have valid valuationReference")
+  func catalogValuationReferences() {
+    for index in MarketIndex.catalog {
+      #expect(index.valuationReference.capeMean >= 0)
+      #expect(index.valuationReference.peMean >= 0)
+    }
+  }
+
+  @Test("FactorDelta kind is preserved")
+  func factorDeltaKindPreserved() {
+    let delta = FactorDelta(kind: .income, before: 0.5, after: 0.7, swingContribution: 0.02)
+    #expect(delta.kind == .income)
+  }
+
   @Test("IndexResult attractiveness is preserved")
   func indexResultAttractiveness() {
     let result = IndexResult(indexID: "x", attractiveness: 0.73, factors: [], rank: 1, provenance: .seed)
