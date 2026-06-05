@@ -112,9 +112,16 @@ public struct IndexDetailView: View {
           .fixedSize(horizontal: false, vertical: true)
       }
       if let index {
-        Text("\(index.symbol) · \(index.region.displayName) · \(index.currency)")
-          .font(.callout)
-          .foregroundStyle(.secondary)
+        HStack(spacing: 8) {
+          Text("\(index.symbol) · \(index.region.displayName) · \(index.currency)")
+            .font(.callout)
+            .foregroundStyle(.secondary)
+          if let snap = snapshot {
+            Text(FeatureSupport.price(snap.price))
+              .font(.appNumber(14, weight: .semibold))
+              .foregroundStyle(Color.appInk.opacity(0.7))
+          }
+        }
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
