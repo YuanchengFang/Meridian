@@ -866,6 +866,12 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreResultRankIsZeroBeforeRanking() {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20))
+  #expect(result.rank == 0)
+}
+
+@Test
 func rankPreservesAttractivenessDescending() {
   let results = [
     IndexResult(indexID: "a", attractiveness: 0.3, factors: [], rank: 0, provenance: .seed),
