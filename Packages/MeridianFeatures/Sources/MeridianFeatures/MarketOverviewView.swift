@@ -257,9 +257,16 @@ public struct MarketOverviewView: View {
         .foregroundStyle(Color.appInk.opacity(0.8))
         .lineLimit(1)
         .minimumScaleFactor(0.8)
-      Text("#\(result.rank)")
-        .font(.system(.caption2, design: .rounded).weight(.semibold))
-        .foregroundStyle(Color.appInk.opacity(0.5))
+      HStack(spacing: 6) {
+        Text("#\(result.rank)")
+          .font(.system(.caption2, design: .rounded).weight(.semibold))
+          .foregroundStyle(Color.appInk.opacity(0.5))
+        if result.strongFactorCount >= 4 {
+          Text("●●●●")
+            .font(.system(size: 5))
+            .foregroundStyle(Color.appPositive.opacity(0.6))
+        }
+      }
     }
     .padding(12)
     .frame(maxWidth: .infinity, alignment: .leading)
