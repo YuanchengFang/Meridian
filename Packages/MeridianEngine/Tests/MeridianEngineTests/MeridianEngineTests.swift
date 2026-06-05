@@ -497,3 +497,99 @@ func convictionHighForWideMargin() {
   #expect(change.conviction == .high)
   #expect(!change.risks.contains(.narrowMargin))
 }
+
+// MARK: - Composite & determinism
+
+@Test
+func compositeEqualsExactSumWhenAllFactorsAvailable() throws {
+  let ix = index(
+    "full",
+    reference: .init(capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4)
+  )
+  let snap = snapshot(
+    "full", price: 102, cape: 18, dividendYield: 0.03,
+    tenYearYield: 0.035, tenYearYieldPrior: 0.038
+  )
+  let result = RecommendationEngine.score(index: ix, snapshot: snap)
+  #expect(result.factors.count == 5)
+  for factor in result.factors {
+    #expect(approx(factor.weight, factor.kind.defaultWeight, tol: 1e-10))
+  }
+  let expectedComposite = result.factors.reduce(0.0) { $0 + $1.value * $1.weight }
+  #expect(approx(result.attractiveness, expectedComposite, tol: 1e-10))
+}
+
+@Test
+func macroSigmoidSymmetry() throws {
+  let tailwind = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.04, tenYearYieldPrior: 0.0425)
+  )
+  let headwind = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.0425, tenYearYieldPrior: 0.04)
+  )
+  let tv = try #require(tailwind.factor(.macro)?.value)
+  let hv = try #require(headwind.factor(.macro)?.value)
+  #expect(approx(hv, 1.0 - tv, tol: 1e-10))
+}
+
+@Test
+func rankingDeterminismAcrossMultipleCalls() {
+  let indices = [index("delta"), index("gamma"), index("alpha"), index("beta")]
+  let snaps = [
+    snapshot("delta", price: 101, cape: 22, dividendYield: 0.025, tenYearYield: 0.03, tenYearYieldPrior: 0.032),
+    snapshot("gamma", price: 103, cape: 18, dividendYield: 0.015, tenYearYield: 0.04, tenYearYieldPrior: 0.038),
+    snapshot("alpha", price: 99, cape: 20, dividendYield: 0.03, tenYearYield: 0.025, tenYearYieldPrior: 0.027),
+    snapshot("beta", price: 105, cape: 25, dividendYield: 0.02, tenYearYield: 0.035, tenYearYieldPrior: 0.033),
+  ]
+  let day = Date(timeIntervalSince1970: 86400)
+  let baseline = RecommendationEngine.recommend(
+    date: day, session: .morning, generatedAt: day, indices: indices, snapshots: snaps
+  )
+  for _ in 1 ..< 10 {
+    let run = RecommendationEngine.recommend(
+      date: day, session: .morning, generatedAt: day, indices: indices, snapshots: snaps
+    )
+    #expect(run.winnerID == baseline.winnerID)
+    #expect(run.ranked.map(\.indexID) == baseline.ranked.map(\.indexID))
+    #expect(run.ranked.map(\.attractiveness) == baseline.ranked.map(\.attractiveness))
+  }
+}
+
+@Test
+func trendBreakFlagsWhenPriceCrossesBelowMA200() {
+  let indices = [index("alpha"), index("beta")]
+  let day = Date(timeIntervalSince1970: 0)
+  let alphaMorning = snapshot(
+    "alpha", price: 100, cape: 15, dividendYield: 0.03,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022
+  )
+  let betaMorning = snapshot(
+    "beta", price: 100, cape: 30, dividendYield: 0.01,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022
+  )
+  let alphaAfternoon = snapshot(
+    "alpha", price: 98, cape: 15, dividendYield: 0.03,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022
+  )
+  let betaAfternoon = snapshot(
+    "beta", price: 100, cape: 30, dividendYield: 0.01,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022
+  )
+  let morning = RecommendationEngine.recommend(
+    date: day, session: .morning, generatedAt: day, indices: indices, snapshots: [alphaMorning, betaMorning]
+  )
+  let afternoon = RecommendationEngine.recommend(
+    date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [alphaAfternoon, betaAfternoon]
+  )
+  #expect(morning.winnerID == "alpha")
+  #expect(afternoon.winnerID == "alpha")
+  let mSnaps = ["alpha": alphaMorning, "beta": betaMorning]
+  let aSnaps = ["alpha": alphaAfternoon, "beta": betaAfternoon]
+  let change = RecommendationEngine.explainChange(
+    morning: morning, afternoon: afternoon, indices: indices,
+    morningSnapshots: mSnaps, afternoonSnapshots: aSnaps
+  )
+  #expect(change.risks.contains(.trendBreak))
+}
