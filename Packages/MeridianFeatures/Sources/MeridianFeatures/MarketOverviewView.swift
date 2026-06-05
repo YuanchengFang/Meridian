@@ -168,12 +168,23 @@ public struct MarketOverviewView: View {
   ]
 
   private var heatGrid: some View {
-    LazyVGrid(columns: columns, spacing: 12) {
+    let winnerID = store.today?.winnerID ?? ""
+    return LazyVGrid(columns: columns, spacing: 12) {
       ForEach(ranked) { result in
         NavigationLink(value: RouterDestination.indexDetail(indexID: result.indexID)) {
           heatCard(result)
         }
         .buttonStyle(.plain)
+        .contextMenu {
+          if result.indexID != winnerID, !winnerID.isEmpty {
+            NavigationLink(value: RouterDestination.compare(leftID: winnerID, rightID: result.indexID)) {
+              Label("Compare with #1", systemImage: "arrow.left.arrow.right")
+            }
+          }
+          NavigationLink(value: RouterDestination.indexDetail(indexID: result.indexID)) {
+            Label("View detail", systemImage: "chart.bar")
+          }
+        }
       }
     }
   }
