@@ -61,6 +61,20 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func widgetBridgeMakeSnapshotFromRecommendation() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    guard let today = store.today else { return }
+
+    let snapshot = WidgetBridge.makeSnapshot(from: today, indices: MarketIndex.catalog)
+    #expect(!snapshot.winnerName.isEmpty)
+    #expect(!snapshot.winnerShortName.isEmpty)
+    #expect(!snapshot.regionFlag.isEmpty)
+    #expect(snapshot.attractiveness > 0)
+    #expect(!snapshot.headline.isEmpty)
+  }
+
+  @Test
   func debounceSkipsRapidRefreshCallsInProduction() async {
     // Use a non-zero debounce to test the debounce behavior
     let store = RecommendationStore(
