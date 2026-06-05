@@ -107,6 +107,10 @@ public struct MarketOverviewView: View {
       )
     }
     .frame(maxWidth: .infinity)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(
+      "Field summary: best \(Int((best * 100).rounded())), average \(Int((avg * 100).rounded())), worst \(Int((worst * 100).rounded()))"
+    )
   }
 
   private func summaryPill(label: Text, value: String, color: Color) -> some View {
