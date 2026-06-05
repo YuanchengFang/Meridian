@@ -501,7 +501,7 @@ func convictionHighForWideMargin() {
 // MARK: - Composite & determinism
 
 @Test
-func compositeEqualsExactSumWhenAllFactorsAvailable() throws {
+func compositeEqualsExactSumWhenAllFactorsAvailable() {
   let ix = index(
     "full",
     reference: .init(capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4)
@@ -538,10 +538,31 @@ func macroSigmoidSymmetry() throws {
 func rankingDeterminismAcrossMultipleCalls() {
   let indices = [index("delta"), index("gamma"), index("alpha"), index("beta")]
   let snaps = [
-    snapshot("delta", price: 101, cape: 22, dividendYield: 0.025, tenYearYield: 0.03, tenYearYieldPrior: 0.032),
-    snapshot("gamma", price: 103, cape: 18, dividendYield: 0.015, tenYearYield: 0.04, tenYearYieldPrior: 0.038),
-    snapshot("alpha", price: 99, cape: 20, dividendYield: 0.03, tenYearYield: 0.025, tenYearYieldPrior: 0.027),
-    snapshot("beta", price: 105, cape: 25, dividendYield: 0.02, tenYearYield: 0.035, tenYearYieldPrior: 0.033),
+    snapshot(
+      "delta",
+      price: 101,
+      cape: 22,
+      dividendYield: 0.025,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.032
+    ),
+    snapshot(
+      "gamma",
+      price: 103,
+      cape: 18,
+      dividendYield: 0.015,
+      tenYearYield: 0.04,
+      tenYearYieldPrior: 0.038
+    ),
+    snapshot(
+      "alpha",
+      price: 99,
+      cape: 20,
+      dividendYield: 0.03,
+      tenYearYield: 0.025,
+      tenYearYieldPrior: 0.027
+    ),
+    snapshot("beta", price: 105, cape: 25, dividendYield: 0.02, tenYearYield: 0.035, tenYearYieldPrior: 0.033)
   ]
   let day = Date(timeIntervalSince1970: 86400)
   let baseline = RecommendationEngine.recommend(
@@ -581,7 +602,10 @@ func trendBreakFlagsWhenPriceCrossesBelowMA200() {
     date: day, session: .morning, generatedAt: day, indices: indices, snapshots: [alphaMorning, betaMorning]
   )
   let afternoon = RecommendationEngine.recommend(
-    date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [alphaAfternoon, betaAfternoon]
+    date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [
+      alphaAfternoon,
+      betaAfternoon
+    ]
   )
   #expect(morning.winnerID == "alpha")
   #expect(afternoon.winnerID == "alpha")

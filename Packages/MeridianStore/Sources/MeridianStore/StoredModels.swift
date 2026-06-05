@@ -4,15 +4,23 @@ import SwiftData
 // MARK: - Schema versioning
 
 enum MeridianSchemaV1: VersionedSchema {
-  static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
+  static var versionIdentifier: Schema.Version {
+    Schema.Version(1, 0, 0)
+  }
+
   static var models: [any PersistentModel.Type] {
     [StoredRecommendation.self, StoredSnapshots.self]
   }
 }
 
 enum MeridianMigrationPlan: SchemaMigrationPlan {
-  static var schemas: [any VersionedSchema.Type] { [MeridianSchemaV1.self] }
-  static var stages: [MigrationStage] { [] }
+  static var schemas: [any VersionedSchema.Type] {
+    [MeridianSchemaV1.self]
+  }
+
+  static var stages: [MigrationStage] {
+    []
+  }
 }
 
 // MARK: - Models
