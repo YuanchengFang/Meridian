@@ -15,6 +15,9 @@ struct MeridianWidgetView: View {
     switch family {
     case .accessoryInline:
       AccessoryInlineWidget(snapshot: snapshot)
+    case .accessoryCircular:
+      AccessoryCircularWidget(snapshot: snapshot)
+        .containerBackground(.clear, for: .widget)
     case .accessoryRectangular:
       AccessoryRectangularWidget(snapshot: snapshot)
         .containerBackground(.clear, for: .widget)
@@ -159,5 +162,21 @@ private struct AccessoryInlineWidget: View {
 
   var body: some View {
     Text("\(snapshot.winnerShortName) \(Int((snapshot.attractiveness * 100).rounded()))")
+  }
+}
+
+// MARK: - Accessory circular (lock screen gauge)
+
+private struct AccessoryCircularWidget: View {
+  let snapshot: WidgetSnapshot
+
+  var body: some View {
+    Gauge(value: snapshot.attractiveness) {
+      Text(snapshot.regionFlag)
+    } currentValueLabel: {
+      Text("\(Int((snapshot.attractiveness * 100).rounded()))")
+        .font(.system(.body, design: .rounded).weight(.semibold))
+    }
+    .gaugeStyle(.accessoryCircular)
   }
 }
