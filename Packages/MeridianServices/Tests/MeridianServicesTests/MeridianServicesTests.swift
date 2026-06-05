@@ -174,6 +174,20 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func widgetBridgeWriteAndReadConsistency() {
+    let snapshot = WidgetSnapshot(
+      winnerName: "Test Index", winnerShortName: "TEST", regionFlag: "🏳️",
+      attractiveness: 0.75, session: .afternoon, asOf: .now,
+      headline: "Test headline", changedFromMorning: true, conviction: .high
+    )
+    WidgetBridge.write(snapshot)
+    let read = WidgetBridge.read()
+    #expect(read?.winnerName == "Test Index")
+    #expect(read?.conviction == .high)
+    #expect(read?.changedFromMorning == true)
+  }
+
+  @Test
   func todaySessionMatchesRefreshSession() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
