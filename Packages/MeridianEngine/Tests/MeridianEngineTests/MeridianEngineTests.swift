@@ -617,3 +617,41 @@ func trendBreakFlagsWhenPriceCrossesBelowMA200() {
   )
   #expect(change.risks.contains(.trendBreak))
 }
+
+// MARK: - Factor edge cases
+
+@Test
+func incomeOmittedForZeroDividend() {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", dividendYield: 0)
+  )
+  #expect(result.factor(.income) == nil)
+}
+
+@Test
+func valuationOmittedWithNilCapeAndNilPE() {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x")
+  )
+  #expect(result.factor(.valuation) == nil)
+}
+
+@Test
+func riskPremiumOmittedWithoutBondYield() {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 20)
+  )
+  #expect(result.factor(.riskPremium) == nil)
+}
+
+@Test
+func macroOmittedWithoutPriorYield() {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.04)
+  )
+  #expect(result.factor(.macro) == nil)
+}
