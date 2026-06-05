@@ -681,3 +681,27 @@ func macroOmittedWithoutPriorYield() {
   )
   #expect(result.factor(.macro) == nil)
 }
+
+@Test
+func attractivenessAlwaysInUnitRange() {
+  let extremeSnaps = [
+    snapshot("x", price: 1000, cape: 5, dividendYield: 0.08, tenYearYield: 0.01, tenYearYieldPrior: 0.05),
+    snapshot("x", price: 50, cape: 50, dividendYield: 0.001, tenYearYield: 0.08, tenYearYieldPrior: 0.02),
+    snapshot("x", price: 102, cape: 20, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.03),
+  ]
+  for snap in extremeSnaps {
+    let result = RecommendationEngine.score(index: index("x"), snapshot: snap)
+    #expect(result.attractiveness >= 0, "Attractiveness below 0")
+    #expect(result.attractiveness <= 1, "Attractiveness above 1")
+  }
+}
+
+@Test
+func provenancePassedThrough() {
+  let liveSnap = snapshot("x", provenance: .live)
+  let cachedSnap = snapshot("x", provenance: .cached)
+  let seedSnap = snapshot("x", provenance: .seed)
+  #expect(RecommendationEngine.score(index: index("x"), snapshot: liveSnap).provenance == .live)
+  #expect(RecommendationEngine.score(index: index("x"), snapshot: cachedSnap).provenance == .cached)
+  #expect(RecommendationEngine.score(index: index("x"), snapshot: seedSnap).provenance == .seed)
+}
