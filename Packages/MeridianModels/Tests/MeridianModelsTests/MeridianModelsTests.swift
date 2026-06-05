@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("FactorKind weights sum to exactly 1.0")
+  func factorKindWeightsSum() {
+    let sum = FactorKind.allCases.reduce(0.0) { $0 + $1.defaultWeight }
+    #expect(abs(sum - 1.0) < 1e-9)
+  }
+
   @Test("MarketIndex catalog contains spx and hsi")
   func catalogContainsKeyIndices() {
     #expect(MarketIndex.named("spx") != nil)
