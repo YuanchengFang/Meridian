@@ -885,11 +885,11 @@ func trendFactorSymmetricAroundPeak() throws {
 }
 
 @Test
-func factorWeightsSumToOneForAnySubset() throws {
+func factorWeightsSumToOneForAnySubset() {
   let subsets: [[FactorKind]] = [
     [.valuation, .trend],
     [.valuation, .riskPremium, .trend, .income, .macro],
-    [.income, .macro],
+    [.income, .macro]
   ]
   for subset in subsets {
     let totalDefault = subset.reduce(0.0) { $0 + $1.defaultWeight }
@@ -904,9 +904,16 @@ func factorWeightsSumToOneForAnySubset() throws {
 }
 
 @Test
-func scoringIsReferentiallyTransparent() throws {
+func scoringIsReferentiallyTransparent() {
   let ix = index("x")
-  let snap = snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+  let snap = snapshot(
+    "x",
+    price: 102,
+    cape: 18,
+    dividendYield: 0.03,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.032
+  )
   let r1 = RecommendationEngine.score(index: ix, snapshot: snap)
   let r2 = RecommendationEngine.score(index: ix, snapshot: snap)
   #expect(r1.attractiveness == r2.attractiveness)
