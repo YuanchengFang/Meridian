@@ -278,6 +278,16 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("ChangeExplanation fromIndexID equals toIndexID when unchanged")
+  func unchangedExplanationIDs() {
+    let change = ChangeExplanation(
+      changed: false, fromIndexID: "x", toIndexID: "x",
+      drivers: [], conviction: .moderate, risks: [], summary: ""
+    )
+    #expect(change.fromIndexID == change.toIndexID)
+    #expect(!change.changed)
+  }
+
   @Test("RiskFlag systemImage and detail are non-empty")
   func riskFlagMetadata() {
     for flag in RiskFlag.allCases {
