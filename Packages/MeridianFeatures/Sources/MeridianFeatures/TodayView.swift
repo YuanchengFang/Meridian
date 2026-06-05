@@ -254,6 +254,20 @@ public struct TodayView: View {
           Divider().overlay(Color.appInk.opacity(0.06))
         }
       }
+      if store.history.count <= 1 {
+        NavigationLink(value: RouterDestination.methodology) {
+          HStack(spacing: 6) {
+            Image(systemName: "book")
+              .font(.system(size: 12))
+            Text("Learn how this works", bundle: .module)
+              .font(.system(.footnote, design: .rounded).weight(.semibold))
+          }
+          .foregroundStyle(Color.appTeal)
+          .frame(maxWidth: .infinity)
+          .padding(.top, 6)
+        }
+        .buttonStyle(.plain)
+      }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
