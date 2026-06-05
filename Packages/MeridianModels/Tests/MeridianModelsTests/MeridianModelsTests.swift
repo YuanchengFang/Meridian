@@ -130,6 +130,23 @@ struct MeridianModelsTests {
     #expect(!MarketHours.isAnyMarketOpen(at: saturday))
   }
 
+  @Test("Recommendation fieldAverage and fieldSpread are computed correctly")
+  func recommendationFieldMetrics() {
+    let results = [
+      IndexResult(indexID: "a", attractiveness: 0.8, factors: [], rank: 1, provenance: .seed),
+      IndexResult(indexID: "b", attractiveness: 0.6, factors: [], rank: 2, provenance: .seed),
+      IndexResult(indexID: "c", attractiveness: 0.4, factors: [], rank: 3, provenance: .seed),
+    ]
+    let rec = Recommendation(
+      id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
+      generatedAt: .init(timeIntervalSince1970: 0),
+      ranked: results, winnerID: "a"
+    )
+    #expect(abs(rec.fieldAverage - 0.6) < 1e-9)
+    #expect(abs(rec.fieldSpread - 0.4) < 1e-9)
+    #expect(abs(rec.winnerMargin - 0.2) < 1e-9)
+  }
+
   @Test("All FactorKind cases have non-empty title and blurb")
   func factorKindMetadata() {
     for kind in FactorKind.allCases {
