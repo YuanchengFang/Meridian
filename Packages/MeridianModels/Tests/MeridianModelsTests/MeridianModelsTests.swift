@@ -235,7 +235,7 @@ struct MeridianModelsTests {
       FactorScore(kind: .riskPremium, value: 0.3, weight: 0.25, detail: ""),
       FactorScore(kind: .trend, value: 0.9, weight: 0.20, detail: ""),
       FactorScore(kind: .income, value: 0.6, weight: 0.10, detail: ""),
-      FactorScore(kind: .macro, value: 0.4, weight: 0.10, detail: ""),
+      FactorScore(kind: .macro, value: 0.4, weight: 0.10, detail: "")
     ]
     let result = IndexResult(indexID: "x", attractiveness: 0.7, factors: factors, rank: 1, provenance: .seed)
     #expect(result.weakestFactor?.kind == .riskPremium)
