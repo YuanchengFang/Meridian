@@ -93,9 +93,20 @@ public struct CompareView: View {
   // MARK: - Score comparison
 
   private func scoreComparison(left: IndexResult, right: IndexResult) -> some View {
-    HStack(spacing: 16) {
-      scoreColumn(result: left, isLeading: left.attractiveness >= right.attractiveness)
-      scoreColumn(result: right, isLeading: right.attractiveness > left.attractiveness)
+    VStack(spacing: 12) {
+      HStack(spacing: 16) {
+        scoreColumn(result: left, isLeading: left.attractiveness >= right.attractiveness)
+        scoreColumn(result: right, isLeading: right.attractiveness > left.attractiveness)
+      }
+      GeometryReader { geo in
+        let total = left.attractiveness + right.attractiveness
+        let leftWidth = total > 0 ? geo.size.width * (left.attractiveness / total) : geo.size.width / 2
+        HStack(spacing: 2) {
+          Capsule().fill(Color.appTeal).frame(width: leftWidth, height: 6)
+          Capsule().fill(Color.appCaution.opacity(0.5)).frame(height: 6)
+        }
+      }
+      .frame(height: 6)
     }
     .softCard(padding: 14)
   }
