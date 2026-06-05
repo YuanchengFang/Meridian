@@ -278,6 +278,11 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("WidgetSnapshot defaultsKey is non-empty string")
+  func widgetDefaultsKey() {
+    #expect(WidgetSnapshot.defaultsKey.count > 5)
+  }
+
   @Test("Region allCases contains china")
   func regionContainsChina() {
     #expect(Region.allCases.contains(.china))
