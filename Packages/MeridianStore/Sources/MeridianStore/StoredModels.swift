@@ -1,6 +1,22 @@
 import Foundation
 import SwiftData
 
+// MARK: - Schema versioning
+
+enum MeridianSchemaV1: VersionedSchema {
+  static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
+  static var models: [any PersistentModel.Type] {
+    [StoredRecommendation.self, StoredSnapshots.self]
+  }
+}
+
+enum MeridianMigrationPlan: SchemaMigrationPlan {
+  static var schemas: [any VersionedSchema.Type] { [MeridianSchemaV1.self] }
+  static var stages: [MigrationStage] { [] }
+}
+
+// MARK: - Models
+
 /// A persisted `Recommendation`, stored as an encoded blob plus a few queryable columns so we can
 /// fetch by `(day, session)` and list the most recent runs without modelling the whole object graph.
 @Model

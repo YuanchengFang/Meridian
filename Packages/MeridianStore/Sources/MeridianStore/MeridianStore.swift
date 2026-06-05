@@ -15,18 +15,19 @@ public final class MeridianStore {
   /// Pass `inMemory: true` for tests and SwiftUI previews; otherwise the shared App Group store is used
   /// when available, falling back to the app's local container when it is not.
   public init(inMemory: Bool = false) throws {
-    let schema = Schema([StoredRecommendation.self, StoredSnapshots.self])
+    let schema = Schema(versionedSchema: MeridianSchemaV1.self)
     let configuration = if inMemory {
       ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
     } else if Self.appGroupIsAvailable {
       ModelConfiguration(schema: schema, groupContainer: .identifier(Self.appGroupID))
     } else {
-      // The App Group container isn't reachable (e.g. an unsigned simulator build with no embedded
-      // entitlements). Rather than trap inside SwiftData, fall back to the app's own container so the
-      // app still runs. In this mode the widget can't see shared data — acceptable for development.
       ModelConfiguration(schema: schema)
     }
-    modelContainer = try ModelContainer(for: schema, configurations: [configuration])
+    modelContainer = try ModelContainer(
+      for: schema,
+      migrationPlan: MeridianMigrationPlan.self,
+      configurations: [configuration]
+    )
   }
 
   /// Whether the shared App Group container is actually resolvable at runtime. Asking SwiftData for a
