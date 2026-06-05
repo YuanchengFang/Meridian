@@ -35,6 +35,7 @@ public struct IndexDetailView: View {
 
         if let result {
           summaryCard(result)
+          radarSection(result)
           trendCard
           if let snapshot { inputsCard(snapshot) }
           factorCard(result)
@@ -111,6 +112,17 @@ public struct IndexDetailView: View {
   private var previousRank: Int? {
     guard store.history.count > 1 else { return nil }
     return store.history.dropFirst().first?.ranked.first { $0.indexID == indexID }?.rank
+  }
+
+  private func radarSection(_ result: IndexResult) -> some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("Factor profile", bundle: .module)
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+      FactorRadar(factors: result.factors)
+        .frame(maxWidth: .infinity)
+    }
+    .softCard(padding: 18)
   }
 
   private var fieldAverage: Double? {
