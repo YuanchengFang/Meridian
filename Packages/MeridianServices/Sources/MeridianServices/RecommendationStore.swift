@@ -246,9 +246,9 @@ public final class RecommendationStore {
     let snapshots = store.cachedSnapshots(for: currentSession, on: now)
     if !snapshots.isEmpty {
       latestSnapshots = Self.keyed(snapshots)
-      let live = snapshots.filter { $0.provenance == .live }.count
-      let cached = snapshots.filter { $0.provenance == .cached }.count
-      let seed = snapshots.filter { $0.provenance == .seed }.count
+      let live = snapshots.count(where: { $0.provenance == .live })
+      let cached = snapshots.count(where: { $0.provenance == .cached })
+      let seed = snapshots.count(where: { $0.provenance == .seed })
       provenanceSummary = (live: live, cached: cached, seed: seed)
     }
   }
