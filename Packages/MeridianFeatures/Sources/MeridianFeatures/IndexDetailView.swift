@@ -165,6 +165,8 @@ public struct IndexDetailView: View {
               }
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("\(info.name), score \(Int((neighbor.attractiveness * 100).rounded()))")
+            .accessibilityHint(Text("Compare side by side", bundle: .module))
           }
         }
         .softCard(padding: 14)
