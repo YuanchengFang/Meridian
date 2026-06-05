@@ -286,22 +286,43 @@ struct MeridianModelsTests {
 
   @Test("Recommendation date is preserved")
   func recommendationDate() {
-    let date = Date(timeIntervalSince1970: 100000)
-    let rec = Recommendation(id: UUID(), date: date, session: .morning, generatedAt: date, ranked: [], winnerID: "")
+    let date = Date(timeIntervalSince1970: 100_000)
+    let rec = Recommendation(
+      id: UUID(),
+      date: date,
+      session: .morning,
+      generatedAt: date,
+      ranked: [],
+      winnerID: ""
+    )
     #expect(rec.date == date)
   }
 
   @Test("MarketIndex init preserves all fields")
   func marketIndexInit() {
     let ref = ValuationReference(capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4)
-    let idx = MarketIndex(id: "test", symbol: "TST", name: "Test", shortName: "T", region: .china, currency: "CNY", valuationReference: ref)
+    let idx = MarketIndex(
+      id: "test",
+      symbol: "TST",
+      name: "Test",
+      shortName: "T",
+      region: .china,
+      currency: "CNY",
+      valuationReference: ref
+    )
     #expect(idx.id == "test")
     #expect(idx.region == .china)
   }
 
   @Test("IndexSnapshot price is preserved")
   func snapshotPrice() {
-    let snap = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 3456.78, closeHistory: [], provenance: .live)
+    let snap = IndexSnapshot(
+      indexID: "x",
+      asOf: .init(timeIntervalSince1970: 0),
+      price: 3456.78,
+      closeHistory: [],
+      provenance: .live
+    )
     #expect(snap.price == 3456.78)
   }
 
@@ -341,7 +362,7 @@ struct MeridianModelsTests {
   @Test("IndexResult factor lookup returns nil for missing kind")
   func factorLookupMissing() {
     let result = IndexResult(indexID: "x", attractiveness: 0.5, factors: [
-      FactorScore(kind: .valuation, value: 0.7, weight: 0.35, detail: ""),
+      FactorScore(kind: .valuation, value: 0.7, weight: 0.35, detail: "")
     ], rank: 1, provenance: .seed)
     #expect(result.factor(.valuation) != nil)
     #expect(result.factor(.trend) == nil)

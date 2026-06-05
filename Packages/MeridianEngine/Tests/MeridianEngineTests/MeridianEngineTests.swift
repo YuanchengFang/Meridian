@@ -866,10 +866,17 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
-func allFactorsHaveNonEmptyDetail() throws {
+func allFactorsHaveNonEmptyDetail() {
   let result = RecommendationEngine.score(
     index: index("x"),
-    snapshot: snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+    snapshot: snapshot(
+      "x",
+      price: 102,
+      cape: 18,
+      dividendYield: 0.03,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.032
+    )
   )
   for factor in result.factors {
     #expect(!factor.detail.isEmpty, "\(factor.kind) has empty detail")
@@ -916,9 +923,15 @@ func recommendChangeExplanationIsNilForSingleRun() {
 
 @Test
 func scoreResultProvenanceMatchesInput() {
-  let liveResult = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20, provenance: .live))
+  let liveResult = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 20, provenance: .live)
+  )
   #expect(liveResult.provenance == .live)
-  let seedResult = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20, provenance: .seed))
+  let seedResult = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 20, provenance: .seed)
+  )
   #expect(seedResult.provenance == .seed)
 }
 
