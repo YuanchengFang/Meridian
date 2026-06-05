@@ -1,4 +1,5 @@
 import Foundation
+import MeridianEngine
 import MeridianModels
 import Testing
 @testable import MeridianMarketData
@@ -88,6 +89,26 @@ struct SeedMarketDataProviderTests {
     for entry in seed.indices {
       #expect(entry.morning.price > 0, "\(entry.indexID) morning price must be positive")
       #expect(entry.afternoon.price > 0, "\(entry.indexID) afternoon price must be positive")
+    }
+  }
+
+  @Test("Scoring seed data produces non-zero attractiveness for all indices")
+  func seedScoringProducesResults() async throws {
+    let provider = SeedMarketDataProvider()
+    let date = Date(timeIntervalSince1970: 1_748_476_800)
+    let snapshots = try await provider.snapshots(for: .morning, on: date)
+
+    for snap in snapshots {
+      guard let index = MarketIndex.named(snap.indexID) else { continue }
+      let result = RecommendationEngine.score(index: index, snapshot: snap)
+      #expect(
+        result.attractiveness > 0,
+        "\(snap.indexID) should have non-zero attractiveness from seed data"
+      )
+      #expect(
+        !result.factors.isEmpty,
+        "\(snap.indexID) should have at least one scored factor"
+      )
     }
   }
 }
