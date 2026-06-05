@@ -26,6 +26,7 @@ public struct SettingsView: View {
         notificationsCard
         dataSourceCard
         exportCard
+        privacyCard
         disclaimerCard
         #if DEBUG
           debugCard
@@ -161,6 +162,27 @@ public struct SettingsView: View {
       csv += "\(date),\(session),\(winner),\(score),\(count)\n"
     }
     return csv
+  }
+
+  private var privacyCard: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Label {
+        Text("Privacy", bundle: .module)
+      } icon: {
+        Image(systemName: "lock.shield")
+      }
+      .font(.system(.subheadline, design: .rounded).weight(.semibold))
+      .foregroundStyle(Color.appPositive)
+      Text(
+        "Meridian does not collect, store, or transmit any personal data. All scoring happens on-device. Market data is fetched anonymously from public APIs.",
+        bundle: .module
+      )
+      .font(.system(.body, design: .serif))
+      .foregroundStyle(Color.appInk.opacity(0.85))
+      .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 18)
   }
 
   private var disclaimerCard: some View {
