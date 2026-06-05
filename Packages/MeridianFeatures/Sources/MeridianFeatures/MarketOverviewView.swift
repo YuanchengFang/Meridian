@@ -47,6 +47,9 @@ public struct MarketOverviewView: View {
     .appScreenBackground()
     .navigationTitle(Text("Overview", bundle: .module))
     .navigationBarTitleDisplayMode(.inline)
+    .refreshable {
+      await store.refresh(session: nil, now: .now)
+    }
   }
 
   // MARK: - Region filter
