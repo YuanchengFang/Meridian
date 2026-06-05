@@ -207,7 +207,9 @@ public struct MarketOverviewView: View {
       )
       .accessibilityElement(children: .ignore)
       .accessibilityLabel(
-        "Trending up: " + trending.map { "\(FeatureSupport.display(for: $0.indexID).name) up \($0.improvement)" }.joined(separator: ", ")
+        "Trending up: " + trending
+          .map { "\(FeatureSupport.display(for: $0.indexID).name) up \($0.improvement)" }
+          .joined(separator: ", ")
       )
     }
   }
