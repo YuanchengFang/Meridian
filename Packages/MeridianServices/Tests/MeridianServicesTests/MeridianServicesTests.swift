@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func widgetSnapshotPlaceholderIsValid() {
+    let p = WidgetSnapshot.placeholder
+    #expect(!p.winnerName.isEmpty)
+    #expect(p.attractiveness > 0)
+    #expect(p.conviction == .moderate)
+  }
+
+  @Test
   func widgetSnapshotSchemaVersionIsOne() {
     let snapshot = WidgetSnapshot.placeholder
     #expect(snapshot.version == 1)
