@@ -278,6 +278,11 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Region allCases contains china")
+  func regionContainsChina() {
+    #expect(Region.allCases.contains(.china))
+  }
+
   @Test("DataProvenance rawValues are expected strings")
   func provenanceRawValues() {
     #expect(DataProvenance.live.rawValue == "live")
