@@ -24,6 +24,10 @@ public struct TodayView: View {
 
         if let error = store.lastError {
           errorBanner(error)
+            .transition(.asymmetric(
+              insertion: .move(edge: .top).combined(with: .opacity),
+              removal: .opacity
+            ))
         }
 
         if let today = store.today, let winner = today.winner {
