@@ -278,6 +278,15 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("RiskFlag systemImage and detail are non-empty")
+  func riskFlagMetadata() {
+    for flag in RiskFlag.allCases {
+      #expect(!flag.systemImage.isEmpty)
+      #expect(!flag.detail.isEmpty)
+      #expect(!flag.title.isEmpty)
+    }
+  }
+
   @Test("Conviction systemImage is non-empty")
   func convictionSystemImages() {
     for c in Conviction.allCases {
