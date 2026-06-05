@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("FactorScore contribution is value times weight")
+  func factorScoreContribution() {
+    let factor = FactorScore(kind: .valuation, value: 0.7, weight: 0.35, detail: "test")
+    #expect(abs(factor.contribution - 0.245) < 1e-9)
+  }
+
   @Test("MarketIndex catalog currencies are valid ISO 4217")
   func catalogCurrencies() {
     let valid = Set(["USD", "CNY", "HKD", "JPY", "GBP", "EUR", "INR"])
