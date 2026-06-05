@@ -278,6 +278,33 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("IndexResult id matches indexID")
+  func indexResultId() {
+    let result = IndexResult(indexID: "test", attractiveness: 0.5, factors: [], rank: 1, provenance: .seed)
+    #expect(result.id == "test")
+  }
+
+  @Test("RunSession timeLabel is formatted HH:mm")
+  func sessionTimeLabelFormat() {
+    for session in RunSession.allCases {
+      #expect(session.timeLabel.count == 5)
+      #expect(session.timeLabel.contains(":"))
+    }
+  }
+
+  @Test("IndexSnapshot id matches indexID")
+  func indexSnapshotId() {
+    let snap = IndexSnapshot(indexID: "abc", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .seed)
+    #expect(snap.id == "abc")
+  }
+
+  @Test("Recommendation id is preserved")
+  func recommendationIdPreserved() {
+    let id = UUID()
+    let rec = Recommendation(id: id, date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0), ranked: [], winnerID: "")
+    #expect(rec.id == id)
+  }
+
   @Test("MarketIndex name and shortName differ for long names")
   func longIndexNamesDiffer() throws {
     let dji = MarketIndex.named("dji")
