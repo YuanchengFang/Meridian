@@ -107,7 +107,7 @@ enum Factors {
 
   /// Dividend cushion.
   static func income(snapshot: IndexSnapshot) -> FactorComputation? {
-    guard let dividendYield = snapshot.dividendYield else { return nil }
+    guard let dividendYield = snapshot.dividendYield, dividendYield > 0 else { return nil }
     let value = (dividendYield / EngineConstants.incomeFull).clamped(to: 0 ... 1)
     let dy = oneDecimal(dividendYield * 100) + "%"
     let detail = String(localized: "Pays a \(dy) dividend yield.", bundle: .module)

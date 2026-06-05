@@ -370,7 +370,7 @@ func goldetfNoValuationNoIncome() {
     snapshot: snapshot("goldetf", price: 7.85, dividendYield: 0, tenYearYield: 0.022, tenYearYieldPrior: 0.024)
   )
   #expect(result.factor(.valuation) == nil)
-  #expect(result.factor(.income)?.value == 0)
+  #expect(result.factor(.income) == nil)
   #expect(result.factor(.trend) != nil)
   #expect(result.factor(.macro) != nil)
 }
