@@ -25,5 +25,8 @@ public struct RiskCallout: View {
           .fixedSize(horizontal: false, vertical: true)
       }
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("Risk: \(flag.title)")
+    .accessibilityValue(flag.detail)
   }
 }
