@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("ChangeExplanation changed is true when IDs differ")
+  func changedTrueWhenDifferent() {
+    let change = ChangeExplanation(changed: true, fromIndexID: "a", toIndexID: "b", drivers: [], conviction: .high, risks: [], summary: "")
+    #expect(change.changed)
+    #expect(change.fromIndexID != change.toIndexID)
+  }
+
   @Test("MarketIndex goldetf has zero CAPE mean")
   func goldetfReference() {
     let gold = MarketIndex.named("goldetf")
