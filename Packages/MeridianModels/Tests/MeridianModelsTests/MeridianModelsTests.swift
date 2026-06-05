@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex goldetf has zero CAPE mean")
+  func goldetfReference() {
+    let gold = MarketIndex.named("goldetf")
+    #expect(gold?.valuationReference.capeMean == 0)
+  }
+
   @Test("FactorKind weights sum to exactly 1.0")
   func factorKindWeightsSum() {
     let sum = FactorKind.allCases.reduce(0.0) { $0 + $1.defaultWeight }
