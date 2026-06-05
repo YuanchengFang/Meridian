@@ -12,6 +12,16 @@ public struct MarketOverviewView: View {
 
   public init() {}
 
+  private var overviewSubtitle: String {
+    if let today = store.today {
+      return String(
+        localized: "\(today.ranked.count) indices · \(today.date.editorialDay)",
+        bundle: .module
+      )
+    }
+    return String(localized: "All indices ranked by attractiveness", bundle: .module)
+  }
+
   private var ranked: [IndexResult] {
     let all = store.today?.ranked ?? []
     guard let region = selectedRegion else { return all }
@@ -23,9 +33,7 @@ public struct MarketOverviewView: View {
       VStack(alignment: .leading, spacing: 18) {
         SerifPageHeader(
           LocalizedStringKey(String(localized: "Market Overview", bundle: .module)),
-          subtitle: LocalizedStringKey(
-            String(localized: "All indices ranked by attractiveness", bundle: .module)
-          )
+          subtitle: LocalizedStringKey(overviewSubtitle)
         )
 
         if (store.today?.ranked ?? []).isEmpty {
