@@ -866,6 +866,21 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func threeIndexRankingAssignsCorrectRanks() {
+  let snaps = [
+    snapshot("a", cape: 10), snapshot("b", cape: 20), snapshot("c", cape: 30),
+  ]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("a"), index("b"), index("c")], snapshots: snaps
+  )
+  #expect(rec.ranked.count == 3)
+  #expect(rec.ranked[0].rank == 1)
+  #expect(rec.ranked[1].rank == 2)
+  #expect(rec.ranked[2].rank == 3)
+}
+
+@Test
 func scoreWithOnlyDividendProducesOneIncomeFactor() {
   let result = RecommendationEngine.score(
     index: index("x"),
