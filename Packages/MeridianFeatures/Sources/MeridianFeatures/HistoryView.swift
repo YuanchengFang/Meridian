@@ -54,6 +54,32 @@ public struct HistoryView: View {
     .accessibilityLabel(trendAccessibilityLabel)
   }
 
+  private var winnerDistribution: some View {
+    let counts = Dictionary(grouping: store.history, by: \.winnerID)
+      .mapValues(\.count)
+      .sorted { $0.value > $1.value }
+    let top3 = counts.prefix(3)
+    return VStack(alignment: .leading, spacing: 8) {
+      Text("Most picked", bundle: .module)
+        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appInk.opacity(0.7))
+      HStack(spacing: 14) {
+        ForEach(Array(top3), id: \.key) { id, count in
+          let info = FeatureSupport.display(for: id)
+          VStack(spacing: 2) {
+            Text(info.flag).font(.system(size: 20))
+            Text("\(count)")
+              .font(.appNumber(14, weight: .bold))
+              .foregroundStyle(Color.appAccent)
+          }
+        }
+        Spacer()
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 14)
+  }
+
   public var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
@@ -73,6 +99,9 @@ public struct HistoryView: View {
         } else {
           if winnerScoreSeries.count > 2 {
             trendOverviewCard
+          }
+          if store.history.count >= 4 {
+            winnerDistribution
           }
           ForEach(days) { group in
             dayCard(group)
