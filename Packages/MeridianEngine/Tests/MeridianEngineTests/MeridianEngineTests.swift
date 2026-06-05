@@ -875,6 +875,14 @@ func engineConstantsAreConsistent() {
 }
 
 @Test
+func engineWeightsDictionaryMatchesDefaultWeights() {
+  for kind in FactorKind.allCases {
+    #expect(EngineConstants.weights[kind] == kind.defaultWeight)
+  }
+  #expect(EngineConstants.weights.count == FactorKind.allCases.count)
+}
+
+@Test
 func sigmoidReturnsHalfAtZero() {
   #expect(approx(EngineConstants.sigmoid(0), 0.5))
 }
