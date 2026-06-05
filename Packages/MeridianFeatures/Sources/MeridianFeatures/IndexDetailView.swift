@@ -269,6 +269,10 @@ public struct IndexDetailView: View {
     }
   }
 
+  private var morningResult: IndexResult? {
+    store.morning?.ranked.first { $0.indexID == indexID }
+  }
+
   private func factorCard(_ result: IndexResult) -> some View {
     VStack(alignment: .leading, spacing: 16) {
       HStack {
@@ -281,7 +285,25 @@ public struct IndexDetailView: View {
           .foregroundStyle(Color.appAccent)
       }
       ForEach(result.factors) { factor in
-        FactorBar(factor)
+        VStack(alignment: .leading, spacing: 4) {
+          FactorBar(factor)
+          if let prev = morningResult?.factor(factor.kind) {
+            let delta = factor.value - prev.value
+            if abs(delta) > 0.001 {
+              HStack(spacing: 4) {
+                Image(systemName: delta > 0 ? "arrow.up.right" : "arrow.down.right")
+                  .font(.system(size: 9, weight: .bold))
+                Text(
+                  "\(delta > 0 ? "+" : "")\(Int((delta * 100).rounded())) since morning",
+                  bundle: .module
+                )
+              }
+              .font(.system(.caption2, design: .rounded).weight(.medium))
+              .foregroundStyle(delta > 0 ? Color.appPositive : Color.appCaution)
+              .padding(.leading, 26)
+            }
+          }
+        }
       }
       Text(
         "Each factor's figures — CAPE, PE, yields and the equity risk premium — are shown in its detail line above.",
