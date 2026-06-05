@@ -294,9 +294,21 @@ struct MeridianModelsTests {
 
   @Test("IndexSnapshot provenance is preserved")
   func snapshotProvenance() {
-    let live = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .live)
+    let live = IndexSnapshot(
+      indexID: "x",
+      asOf: .init(timeIntervalSince1970: 0),
+      price: 100,
+      closeHistory: [],
+      provenance: .live
+    )
     #expect(live.provenance == .live)
-    let seed = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .seed)
+    let seed = IndexSnapshot(
+      indexID: "x",
+      asOf: .init(timeIntervalSince1970: 0),
+      price: 100,
+      closeHistory: [],
+      provenance: .seed
+    )
     #expect(seed.provenance == .seed)
   }
 

@@ -868,7 +868,7 @@ func emptyIndicesProducesEmptyWinnerID() {
 @Test
 func threeIndexRankingAssignsCorrectRanks() {
   let snaps = [
-    snapshot("a", cape: 10), snapshot("b", cape: 20), snapshot("c", cape: 30),
+    snapshot("a", cape: 10), snapshot("b", cape: 20), snapshot("c", cape: 30)
   ]
   let rec = RecommendationEngine.recommend(
     date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
