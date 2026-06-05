@@ -128,6 +128,19 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("Seed morning and afternoon have same closeHistory")
+  func seedSharedHistory() async throws {
+    let provider = SeedMarketDataProvider()
+    let date = Date(timeIntervalSince1970: 1_748_476_800)
+    let morning = try await provider.snapshots(for: .morning, on: date)
+    let afternoon = try await provider.snapshots(for: .afternoon, on: date)
+    for mSnap in morning {
+      if let aSnap = afternoon.first(where: { $0.indexID == mSnap.indexID }) {
+        #expect(mSnap.closeHistory == aSnap.closeHistory)
+      }
+    }
+  }
+
   @Test("FundamentalsReference has entries for all seed indices")
   func fundamentalsForAllSeed() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
