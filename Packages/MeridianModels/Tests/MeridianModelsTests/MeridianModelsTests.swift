@@ -180,6 +180,13 @@ struct MeridianModelsTests {
     }
   }
 
+  @Test("RunSession allCases has exactly two sessions")
+  func runSessionCompleteness() {
+    #expect(RunSession.allCases.count == 2)
+    #expect(RunSession.allCases.contains(.morning))
+    #expect(RunSession.allCases.contains(.afternoon))
+  }
+
   @Test("MarketHours detects weekday business hours as open")
   func marketHoursWeekday() throws {
     var cal = Calendar(identifier: .gregorian)
