@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func engineConstantsAreConsistent() {
+  #expect(EngineConstants.convictionHighMargin > EngineConstants.convictionModerateMargin)
+  #expect(EngineConstants.erpHigh > EngineConstants.erpLow)
+  #expect(EngineConstants.trendWidth > 0)
+  #expect(EngineConstants.incomeFull > 0)
+  #expect(EngineConstants.macroSlope > 0)
+}
+
+@Test
 func sigmoidReturnsHalfAtZero() {
   #expect(approx(EngineConstants.sigmoid(0), 0.5))
 }
