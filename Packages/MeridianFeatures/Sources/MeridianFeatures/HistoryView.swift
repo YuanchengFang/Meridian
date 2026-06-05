@@ -92,23 +92,26 @@ public struct HistoryView: View {
 
   private func runRow(_ run: Recommendation) -> some View {
     let info = FeatureSupport.display(for: run.winnerID)
-    return HStack(spacing: 12) {
-      Text(run.session.timeLabel)
-        .font(.appNumber(14, weight: .semibold))
-        .foregroundStyle(Color.appInk.opacity(0.55))
-        .frame(minWidth: 48, alignment: .leading)
-        .fixedSize()
-      Text(info.flag).font(.system(size: 18))
-      Text(info.name)
-        .font(.system(.body, design: .serif))
-        .foregroundStyle(Color.appInk)
-      Spacer(minLength: 8)
-      if let winner = run.winner {
-        Text("\(Int((winner.attractiveness * 100).rounded()))")
-          .font(.appNumber(15, weight: .semibold))
-          .foregroundStyle(Color.appInk.opacity(0.7))
+    return NavigationLink(value: RouterDestination.indexDetail(indexID: run.winnerID)) {
+      HStack(spacing: 12) {
+        Text(run.session.timeLabel)
+          .font(.appNumber(14, weight: .semibold))
+          .foregroundStyle(Color.appInk.opacity(0.55))
+          .frame(minWidth: 48, alignment: .leading)
+          .fixedSize()
+        Text(info.flag).font(.system(size: 18))
+        Text(info.name)
+          .font(.system(.body, design: .serif))
+          .foregroundStyle(Color.appInk)
+        Spacer(minLength: 8)
+        if let winner = run.winner {
+          Text("\(Int((winner.attractiveness * 100).rounded()))")
+            .font(.appNumber(15, weight: .semibold))
+            .foregroundStyle(Color.appInk.opacity(0.7))
+        }
       }
     }
+    .buttonStyle(.plain)
   }
 }
 
