@@ -278,6 +278,14 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex catalog currencies are valid ISO 4217")
+  func catalogCurrencies() {
+    let valid = Set(["USD", "CNY", "HKD", "JPY", "GBP", "EUR", "INR"])
+    for index in MarketIndex.catalog {
+      #expect(valid.contains(index.currency), "\(index.id) has unknown currency \(index.currency)")
+    }
+  }
+
   @Test("Conviction label includes the word 'conviction'")
   func convictionLabels() {
     for c in Conviction.allCases {
