@@ -92,11 +92,15 @@ public struct MarketOverviewView: View {
   // MARK: - Region filter
 
   private var regionFilter: some View {
-    ScrollView(.horizontal, showsIndicators: false) {
+    let allRanked = store.today?.ranked ?? []
+    return ScrollView(.horizontal, showsIndicators: false) {
       HStack(spacing: 8) {
-        filterChip(label: "All", region: nil)
+        filterChip(label: "All (\(allRanked.count))", region: nil)
         ForEach(Region.allCases, id: \.self) { region in
-          filterChip(label: region.flag, region: region)
+          let count = allRanked.filter { MarketIndex.named($0.indexID)?.region == region }.count
+          if count > 0 {
+            filterChip(label: "\(region.flag) \(count)", region: region)
+          }
         }
       }
     }
