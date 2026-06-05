@@ -278,6 +278,16 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("ChangeExplanation drivers is empty when unchanged")
+  func unchangedDriversEmpty() {
+    let change = ChangeExplanation(
+      changed: false, fromIndexID: "x", toIndexID: "x",
+      drivers: [], conviction: .moderate, risks: [], summary: ""
+    )
+    #expect(change.drivers.isEmpty)
+    #expect(change.leadingDriver == nil)
+  }
+
   @Test("IndexResult id matches indexID")
   func indexResultId() {
     let result = IndexResult(indexID: "test", attractiveness: 0.5, factors: [], rank: 1, provenance: .seed)
