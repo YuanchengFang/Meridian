@@ -6,9 +6,14 @@ import SwiftUI
 /// A visual heat-map of all tracked indices, sorted by attractiveness. Each index is a tappable card
 /// whose accent intensity reflects its score — hot (high attractiveness) to cool (low). Gives users
 /// an instant sense of where value sits across the entire field at a glance.
+private enum SortMode: String, CaseIterable {
+  case score, region
+}
+
 public struct MarketOverviewView: View {
   @Environment(RecommendationStore.self) private var store
   @State private var selectedRegion: Region?
+  @State private var sortMode: SortMode = .score
 
   public init() {}
 
@@ -23,9 +28,19 @@ public struct MarketOverviewView: View {
   }
 
   private var ranked: [IndexResult] {
-    let all = store.today?.ranked ?? []
-    guard let region = selectedRegion else { return all }
-    return all.filter { MarketIndex.named($0.indexID)?.region == region }
+    var all = store.today?.ranked ?? []
+    if let region = selectedRegion {
+      all = all.filter { MarketIndex.named($0.indexID)?.region == region }
+    }
+    if sortMode == .region {
+      all.sort { lhs, rhs in
+        let lr = MarketIndex.named(lhs.indexID)?.region.rawValue ?? ""
+        let rr = MarketIndex.named(rhs.indexID)?.region.rawValue ?? ""
+        if lr != rr { return lr < rr }
+        return lhs.attractiveness > rhs.attractiveness
+      }
+    }
+    return all
   }
 
   public var body: some View {
@@ -55,6 +70,19 @@ public struct MarketOverviewView: View {
     .appScreenBackground()
     .navigationTitle(Text("Overview", bundle: .module))
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      Menu {
+        Picker(selection: $sortMode) {
+          Text("By score", bundle: .module).tag(SortMode.score)
+          Text("By region", bundle: .module).tag(SortMode.region)
+        } label: {
+          EmptyView()
+        }
+      } label: {
+        Image(systemName: "arrow.up.arrow.down")
+      }
+      .buttonStyle(.circleIcon)
+    }
     .refreshable {
       await store.refresh(session: nil, now: .now)
     }
