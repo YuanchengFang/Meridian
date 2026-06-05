@@ -866,6 +866,18 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func rankPreservesAttractivenessDescending() {
+  let results = [
+    IndexResult(indexID: "a", attractiveness: 0.3, factors: [], rank: 0, provenance: .seed),
+    IndexResult(indexID: "b", attractiveness: 0.9, factors: [], rank: 0, provenance: .seed),
+    IndexResult(indexID: "c", attractiveness: 0.5, factors: [], rank: 0, provenance: .seed),
+  ]
+  let ranked = RecommendationEngine.rank(results)
+  #expect(ranked[0].attractiveness >= ranked[1].attractiveness)
+  #expect(ranked[1].attractiveness >= ranked[2].attractiveness)
+}
+
+@Test
 func fullCatalogHas18IndicesAndFullHistory() async throws {
   let provider = SeedMarketDataProvider()
   let date = Date(timeIntervalSince1970: 1_748_476_800)
