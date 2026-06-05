@@ -113,6 +113,19 @@ public struct TodayView: View {
         .font(.system(.body, design: .serif))
         .foregroundStyle(Color.appInk.opacity(0.85))
         .fixedSize(horizontal: false, vertical: true)
+
+      if today.winnerMargin > 0 {
+        HStack(spacing: 6) {
+          Image(systemName: "arrow.up.right")
+            .font(.system(size: 11, weight: .bold))
+          Text(
+            "\(FeatureSupport.marginPoints(today.winnerMargin)) pts ahead",
+            bundle: .module
+          )
+        }
+        .font(.system(.caption, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appPositive)
+      }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
