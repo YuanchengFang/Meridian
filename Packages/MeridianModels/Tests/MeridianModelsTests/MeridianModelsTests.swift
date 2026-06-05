@@ -115,4 +115,31 @@ struct MeridianModelsTests {
     #expect(MarketIndex.named("nonexistent") == nil)
     #expect(MarketIndex.named("spx") != nil)
   }
+
+  @Test("MarketHours detects weekends as closed")
+  func marketHoursWeekend() {
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = .current
+    // Create a Saturday at noon
+    var comps = DateComponents()
+    comps.year = 2026
+    comps.month = 6
+    comps.day = 6 // Saturday
+    comps.hour = 12
+    let saturday = cal.date(from: comps)!
+    #expect(!MarketHours.isAnyMarketOpen(at: saturday))
+  }
+
+  @Test("MarketHours detects weekday business hours as open")
+  func marketHoursWeekday() {
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = .current
+    var comps = DateComponents()
+    comps.year = 2026
+    comps.month = 6
+    comps.day = 5 // Thursday
+    comps.hour = 14
+    let thursday = cal.date(from: comps)!
+    #expect(MarketHours.isAnyMarketOpen(at: thursday))
+  }
 }
