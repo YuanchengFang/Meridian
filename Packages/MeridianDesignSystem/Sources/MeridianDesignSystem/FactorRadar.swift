@@ -66,7 +66,11 @@ public struct FactorRadar: View {
         }
         compShape.closeSubpath()
         context.fill(compShape, with: .color(Color.appCaution.opacity(0.08)))
-        context.stroke(compShape, with: .color(Color.appCaution.opacity(0.5)), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+        context.stroke(
+          compShape,
+          with: .color(Color.appCaution.opacity(0.5)),
+          style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])
+        )
       }
 
       // Primary shape (solid, teal)
