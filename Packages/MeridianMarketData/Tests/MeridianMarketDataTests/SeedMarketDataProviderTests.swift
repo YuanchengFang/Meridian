@@ -128,6 +128,14 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("Seed has valid asOfDate format yyyy-MM-dd")
+  func seedAsOfDateFormat() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    let parts = seed.asOfDate.split(separator: "-")
+    #expect(parts.count == 3)
+    #expect(parts[0].count == 4)
+  }
+
   @Test("FundamentalsReference fallback returns non-nil for unknown ID")
   func fundamentalsFallback() {
     let fallback = FundamentalsReference.lookup("nonexistent_index")
