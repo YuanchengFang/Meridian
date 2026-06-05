@@ -64,6 +64,22 @@ public final class RecommendationStore {
   public func bootstrap(now: Date) async {
     store.pruneOldData()
     reloadState(now: now)
+    // If no persisted data exists (first launch), score from seed immediately so the UI is never empty
+    // while waiting for the (potentially slow) live fetch.
+    if today == nil {
+      let session = Self.inferSession(now: now)
+      if let seedSnapshots = try? await SeedMarketDataProvider().snapshots(for: session, on: now) {
+        let day = Calendar.current.startOfDay(for: now)
+        let recommendation = RecommendationEngine.recommend(
+          date: day, session: session, generatedAt: now,
+          indices: MarketIndex.catalog, snapshots: seedSnapshots
+        )
+        today = recommendation
+        if session == .morning { morning = recommendation }
+        history = [recommendation]
+        latestSnapshots = Self.keyed(seedSnapshots)
+      }
+    }
   }
 
   /// Run a refresh for `session` (inferred from `now` when nil: before 14:30 local → morning, else

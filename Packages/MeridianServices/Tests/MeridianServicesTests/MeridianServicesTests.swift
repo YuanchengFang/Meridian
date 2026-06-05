@@ -41,11 +41,11 @@ struct RecommendationStoreTests {
 
   @Test
   func launchSequencePopulatesToday() async {
-    // Mirrors MeridianApp.launch(): bootstrap hydrates persisted state (empty here), then refresh
-    // computes the current run — so the UI is never left empty.
+    // Mirrors MeridianApp.launch(): bootstrap now seeds from bundled data on first launch so the UI
+    // is never empty — then refresh upgrades to live data when available.
     let store = RecommendationStore.preview()
     await store.bootstrap(now: instant(hour: 11, minute: 0))
-    #expect(store.today == nil) // load-only: nothing persisted yet
+    #expect(store.today != nil)
 
     await store.refresh(session: nil, now: instant(hour: 11, minute: 0))
     #expect(store.today != nil)
