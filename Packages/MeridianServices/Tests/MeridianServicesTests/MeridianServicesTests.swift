@@ -174,6 +174,13 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func todaySessionMatchesRefreshSession() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
+    #expect(store.today?.session == .afternoon)
+  }
+
+  @Test
   func storePreviewFactoryReturnsNonNil() {
     let store = RecommendationStore.preview()
     #expect(store.today == nil)
