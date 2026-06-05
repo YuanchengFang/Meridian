@@ -33,6 +33,7 @@ public struct TodayView: View {
             changeCard(change)
           }
           rankingCard(today: today)
+          dataFooter(today: today)
         } else if store.isRefreshing {
           loadingState
         } else {
@@ -286,6 +287,19 @@ public struct TodayView: View {
         .font(.appHeadline)
         .foregroundStyle(Color.appInk)
     }
+  }
+
+  private func dataFooter(today: Recommendation) -> some View {
+    HStack(spacing: 4) {
+      Image(systemName: "clock")
+        .font(.system(size: 11))
+      Text(today.generatedAt, style: .relative)
+      Text("ago", bundle: .module)
+    }
+    .font(.footnote)
+    .foregroundStyle(.tertiary)
+    .frame(maxWidth: .infinity, alignment: .center)
+    .padding(.top, 8)
   }
 }
 
