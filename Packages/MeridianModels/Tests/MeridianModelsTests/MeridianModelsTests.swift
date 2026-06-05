@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("IndexSnapshot with zero price is valid")
+  func zeroPrice() {
+    let snap = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 0, closeHistory: [], provenance: .seed)
+    #expect(snap.price == 0)
+  }
+
   @Test("WidgetSnapshot defaultsKey is non-empty string")
   func widgetDefaultsKey() {
     #expect(WidgetSnapshot.defaultsKey.count > 5)
