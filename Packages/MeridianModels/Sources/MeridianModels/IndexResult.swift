@@ -41,4 +41,14 @@ public struct IndexResult: Codable, Sendable, Hashable, Identifiable {
   public var leadingFactor: FactorScore? {
     factors.max { $0.contribution < $1.contribution }
   }
+
+  /// The weakest factor (lowest value among available factors).
+  public var weakestFactor: FactorScore? {
+    factors.min { $0.value < $1.value }
+  }
+
+  /// How many of the available factors score above 0.5 (the neutral midpoint).
+  public var strongFactorCount: Int {
+    factors.filter { $0.value > 0.5 }.count
+  }
 }
