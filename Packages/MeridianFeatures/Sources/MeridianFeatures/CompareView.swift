@@ -219,3 +219,13 @@ public struct CompareView: View {
     .frame(maxWidth: .infinity)
   }
 }
+
+#if DEBUG
+  #Preview {
+    PreviewHost {
+      NavigationStack {
+        CompareView(leftID: "hsi", rightID: "csi300")
+      }
+    }
+  }
+#endif
