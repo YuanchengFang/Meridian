@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func refreshPopulatesProvenanceSummary() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    let s = store.provenanceSummary
+    #expect(s.live + s.cached + s.seed == 18)
+  }
+
+  @Test
   func refreshProducesWinnerWithPositiveScore() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
