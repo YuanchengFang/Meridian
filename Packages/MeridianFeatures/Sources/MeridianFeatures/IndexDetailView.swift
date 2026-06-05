@@ -39,6 +39,7 @@ public struct IndexDetailView: View {
           trendCard
           if let snapshot { inputsCard(snapshot) }
           factorCard(result)
+          similarIndicesSection(result)
           if let snapshot {
             HStack(spacing: 4) {
               Text("Data as of:", bundle: .module)
@@ -123,6 +124,40 @@ public struct IndexDetailView: View {
   private var previousRank: Int? {
     guard store.history.count > 1 else { return nil }
     return store.history.dropFirst().first?.ranked.first { $0.indexID == indexID }?.rank
+  }
+
+  private func similarIndicesSection(_ result: IndexResult) -> some View {
+    let nearby = (store.today?.ranked ?? [])
+      .filter { $0.indexID != result.indexID }
+      .sorted { abs($0.attractiveness - result.attractiveness) < abs($1.attractiveness - result.attractiveness) }
+      .prefix(3)
+
+    return Group {
+      if !nearby.isEmpty {
+        VStack(alignment: .leading, spacing: 10) {
+          Text("Similar scores", bundle: .module)
+            .font(.system(.subheadline, design: .rounded).weight(.semibold))
+            .foregroundStyle(Color.appInk.opacity(0.7))
+          ForEach(Array(nearby)) { neighbor in
+            let info = FeatureSupport.display(for: neighbor.indexID)
+            NavigationLink(value: RouterDestination.indexDetail(indexID: neighbor.indexID)) {
+              HStack(spacing: 8) {
+                Text(info.flag).font(.system(size: 16))
+                Text(info.shortName)
+                  .font(.system(.subheadline, design: .serif))
+                  .foregroundStyle(Color.appInk)
+                Spacer()
+                Text("\(Int((neighbor.attractiveness * 100).rounded()))")
+                  .font(.appNumber(14, weight: .semibold))
+                  .foregroundStyle(Color.appInk.opacity(0.6))
+              }
+            }
+            .buttonStyle(.plain)
+          }
+        }
+        .softCard(padding: 14)
+      }
+    }
   }
 
   private func radarSection(_ result: IndexResult) -> some View {
