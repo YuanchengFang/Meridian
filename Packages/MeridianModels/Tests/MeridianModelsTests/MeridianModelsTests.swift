@@ -279,10 +279,10 @@ struct MeridianModelsTests {
   }
 
   @Test("MarketIndex name and shortName differ for long names")
-  func longIndexNamesDiffer() {
+  func longIndexNamesDiffer() throws {
     let dji = MarketIndex.named("dji")
     #expect(dji != nil)
-    #expect(dji!.name != dji!.shortName)
+    #expect(try #require(dji?.name) != dji!.shortName)
   }
 
   @Test("FactorDelta delta is after minus before")
