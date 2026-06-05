@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Conviction systemImage is non-empty")
+  func convictionSystemImages() {
+    for c in Conviction.allCases {
+      #expect(!c.systemImage.isEmpty)
+    }
+  }
+
   @Test("MarketIndex shortName is non-empty for all catalog entries")
   func catalogShortNames() {
     for index in MarketIndex.catalog {
