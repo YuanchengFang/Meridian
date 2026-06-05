@@ -129,14 +129,21 @@ public struct HistoryView: View {
           .font(.appHeadline)
           .foregroundStyle(Color.appInk)
         Spacer()
-        if group.changed {
-          Label {
-            Text("Changed", bundle: .module)
-          } icon: {
-            Image(systemName: "arrow.triangle.swap")
+        if group.changed, let explanation = group.afternoon?.changeExplanation {
+          VStack(alignment: .trailing, spacing: 2) {
+            Label {
+              Text("Changed", bundle: .module)
+            } icon: {
+              Image(systemName: "arrow.triangle.swap")
+            }
+            .font(.system(.caption, design: .rounded).weight(.semibold))
+            .foregroundStyle(Color.appAccent)
+            Text(
+              "\(FeatureSupport.display(for: explanation.fromIndexID).shortName) → \(FeatureSupport.display(for: explanation.toIndexID).shortName)"
+            )
+            .font(.system(.caption2, design: .rounded))
+            .foregroundStyle(.secondary)
           }
-          .font(.system(.caption, design: .rounded).weight(.semibold))
-          .foregroundStyle(Color.appAccent)
         }
       }
 
