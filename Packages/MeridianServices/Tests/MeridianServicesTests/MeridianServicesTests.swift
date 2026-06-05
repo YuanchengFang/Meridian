@@ -147,6 +147,12 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func spotlightIndexerDoesNotCrash() {
+    SpotlightIndexer.indexCatalog()
+    SpotlightIndexer.removeAll()
+  }
+
+  @Test
   func latestSnapshotsPopulatedOnRefresh() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
