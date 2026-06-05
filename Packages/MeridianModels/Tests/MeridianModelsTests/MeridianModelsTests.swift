@@ -278,6 +278,24 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Region has exactly 8 cases")
+  func regionCount() {
+    #expect(Region.allCases.count == 8)
+  }
+
+  @Test("WidgetSnapshot schemaVersion is static 1")
+  func widgetSchemaStatic() {
+    #expect(WidgetSnapshot.schemaVersion == 1)
+  }
+
+  @Test("RunSession scheduledHour is within valid range")
+  func sessionHourRange() {
+    for session in RunSession.allCases {
+      #expect((0 ... 23).contains(session.scheduledHour))
+      #expect((0 ... 59).contains(session.scheduledMinute))
+    }
+  }
+
   @Test("Recommendation winner matches winnerID")
   func recommendationWinnerConsistency() {
     let results = [
