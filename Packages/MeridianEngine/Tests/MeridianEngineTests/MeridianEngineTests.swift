@@ -866,6 +866,19 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func explainChangeFromAndToIDsAreSet() {
+  let snap = snapshot("a", price: 102, cape: 15, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
+  let snap2 = snapshot("b", price: 100, cape: 30, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
+  let indices = [index("a"), index("b")]
+  let day = Date(timeIntervalSince1970: 0)
+  let m = RecommendationEngine.recommend(date: day, session: .morning, generatedAt: day, indices: indices, snapshots: [snap, snap2])
+  let a = RecommendationEngine.recommend(date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [snap, snap2])
+  let change = RecommendationEngine.explainChange(morning: m, afternoon: a, indices: indices, morningSnapshots: ["a": snap, "b": snap2], afternoonSnapshots: ["a": snap, "b": snap2])
+  #expect(!change.fromIndexID.isEmpty)
+  #expect(!change.toIndexID.isEmpty)
+}
+
+@Test
 func changeExplanationConvictionIsAlwaysSet() {
   let snap = snapshot("a", price: 102, cape: 19, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
   let snap2 = snapshot("b", price: 101, cape: 21, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
