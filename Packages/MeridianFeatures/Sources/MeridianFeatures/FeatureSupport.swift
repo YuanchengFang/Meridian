@@ -73,8 +73,7 @@ extension Date {
 extension FeatureSupport {
   /// A warm editorial greeting that reflects the current field mood.
   static func marketMoodGreeting(for recommendation: Recommendation, now: Date) -> String {
-    let avg = recommendation.ranked.reduce(0.0) { $0 + $1.attractiveness }
-      / max(Double(recommendation.ranked.count), 1)
+    let avg = recommendation.fieldAverage
     let margin = recommendation.winnerMargin
     let hour = Calendar.current.component(.hour, from: now)
     let isMorning = hour < 12
@@ -151,9 +150,8 @@ extension FeatureSupport {
 
   /// A short contextual insight about the current field state.
   static func fieldInsight(for recommendation: Recommendation) -> String? {
-    let ranked = recommendation.ranked
-    guard ranked.count >= 2 else { return nil }
-    let avg = ranked.reduce(0.0) { $0 + $1.attractiveness } / Double(ranked.count)
+    guard recommendation.ranked.count >= 2 else { return nil }
+    let avg = recommendation.fieldAverage
     let margin = recommendation.winnerMargin
 
     if avg > 0.65 {
