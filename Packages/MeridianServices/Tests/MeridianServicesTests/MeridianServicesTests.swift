@@ -145,4 +145,16 @@ struct RecommendationStoreTests {
 
     #expect(store.lastSuccessfulRefresh == now)
   }
+
+  @Test
+  func latestSnapshotsPopulatedOnRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+
+    #expect(store.latestSnapshots.count == 18)
+    for (id, snap) in store.latestSnapshots {
+      #expect(snap.indexID == id)
+      #expect(snap.price > 0)
+    }
+  }
 }
