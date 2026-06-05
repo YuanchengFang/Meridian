@@ -866,6 +866,12 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func incomeTenPercentClampedToOne() throws {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.10))
+  #expect(try #require(result.factor(.income)?.value) == 1.0)
+}
+
+@Test
 func riskPremiumAtFullReturnsOne() throws {
   let result = RecommendationEngine.score(
     index: index("x"),
