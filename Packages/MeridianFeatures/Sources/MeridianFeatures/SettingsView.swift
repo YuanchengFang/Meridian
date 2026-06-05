@@ -90,6 +90,9 @@ public struct SettingsView: View {
       .font(.system(.body, design: .serif))
       .foregroundStyle(Color.appInk.opacity(0.85))
       .fixedSize(horizontal: false, vertical: true)
+      Text("Fundamentals reference: May 2026", bundle: .module)
+        .font(.footnote)
+        .foregroundStyle(.secondary)
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 18)
