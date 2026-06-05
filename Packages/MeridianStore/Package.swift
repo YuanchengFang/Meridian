@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
   name: "MeridianStore",
   defaultLocalization: "en",
-  platforms: [.iOS(.v18)],
+  platforms: [.iOS(.v18), .macOS(.v14)],
   products: [
     .library(name: "MeridianStore", targets: ["MeridianStore"])
   ],

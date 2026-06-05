@@ -1,4 +1,5 @@
 import Foundation
+import MeridianMarketData
 import MeridianModels
 import Testing
 @testable import MeridianServices
@@ -57,5 +58,40 @@ struct RecommendationStoreTests {
     WidgetBridge.write(snapshot)
 
     #expect(WidgetBridge.read() == snapshot)
+  }
+
+  @Test
+  func debounceSkipsRapidRefreshCallsInProduction() async {
+    // Use a non-zero debounce to test the debounce behavior
+    let store = RecommendationStore(
+      store: .preview(),
+      provider: SeedMarketDataProvider(),
+      debounceInterval: 60
+    )
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(store.today != nil)
+
+    // Second call within 60s wall-clock should be debounced
+    let firstToday = store.today
+    await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
+    #expect(store.today == firstToday)
+  }
+
+  @Test
+  func inferSessionReturnsCorrectPeriod() async {
+    let store = RecommendationStore.preview()
+
+    // 9:00 should be morning
+    await store.refresh(session: nil, now: instant(hour: 9, minute: 0))
+    #expect(store.today?.session == .morning)
+  }
+
+  @Test
+  func historyAccumulatesAcrossRuns() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
+
+    #expect(store.history.count >= 2)
   }
 }

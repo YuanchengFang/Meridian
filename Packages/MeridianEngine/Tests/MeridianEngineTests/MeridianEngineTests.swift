@@ -355,3 +355,76 @@ func explainChangeTrendDrivenIsNoisyAndDowngraded() {
   // plus staleData. Listed in the documented order.
   #expect(change.risks == [.intradayNoise, .valuationUnchanged, .staleData])
 }
+
+// MARK: - Edge cases
+
+@Test
+func goldetfNoValuationNoIncome() {
+  // Gold ETF: no PE, no CAPE, no dividend → valuation and income factors omitted
+  let ix = index(
+    "goldetf",
+    reference: .init(capeMean: 0, capeStandardDeviation: 1, peMean: 0, peStandardDeviation: 0)
+  )
+  let result = RecommendationEngine.score(
+    index: ix,
+    snapshot: snapshot("goldetf", price: 7.85, dividendYield: 0, tenYearYield: 0.022, tenYearYieldPrior: 0.024)
+  )
+  #expect(result.factor(.valuation) == nil)
+  #expect(result.factor(.income)?.value == 0)
+  #expect(result.factor(.trend) != nil)
+  #expect(result.factor(.macro) != nil)
+}
+
+@Test
+func singleIndexRecommendation() {
+  let ix = index("solo")
+  let snap = snapshot("solo", price: 102, cape: 20, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [ix], snapshots: [snap]
+  )
+  #expect(rec.ranked.count == 1)
+  #expect(rec.winnerID == "solo")
+  #expect(rec.winnerMargin == 0)
+}
+
+@Test
+func emptySnapshotsProduceEmptyRecommendation() {
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("x")], snapshots: []
+  )
+  #expect(rec.ranked.isEmpty)
+  #expect(rec.winnerID == "")
+}
+
+@Test
+func narrowMarginRiskFlag() {
+  // Two indices with nearly identical attractiveness → narrowMargin flag fires
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaMorning: snapshot("beta", price: 101, cape: 20.1, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    alphaAfternoon: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaAfternoon: snapshot("beta", price: 101, cape: 20.1, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+  )
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  #expect(change.risks.contains(.narrowMargin))
+}
+
+@Test
+func convictionHighForWideMargin() {
+  // One very cheap vs one expensive → large margin → high conviction
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot("alpha", price: 102, cape: 12, dividendYield: 0.04, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    betaMorning: snapshot("beta", price: 101, cape: 35, dividendYield: 0.005, tenYearYield: 0.05, tenYearYieldPrior: 0.048),
+    alphaAfternoon: snapshot("alpha", price: 102, cape: 12, dividendYield: 0.04, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    betaAfternoon: snapshot("beta", price: 101, cape: 35, dividendYield: 0.005, tenYearYield: 0.05, tenYearYieldPrior: 0.048)
+  )
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  #expect(change.conviction == .high)
+  #expect(!change.risks.contains(.narrowMargin))
+}

@@ -27,12 +27,14 @@ public final class RecommendationStore {
 
   private let store: MeridianStore
   private let provider: MarketDataProviding
+  private let debounceInterval: TimeInterval
   private var activeRefreshes = 0
   private var lastRefreshStart: Date?
 
-  public init(store: MeridianStore, provider: MarketDataProviding) {
+  public init(store: MeridianStore, provider: MarketDataProviding, debounceInterval: TimeInterval = 30) {
     self.store = store
     self.provider = provider
+    self.debounceInterval = debounceInterval
     today = nil
     morning = nil
     history = []
@@ -47,9 +49,9 @@ public final class RecommendationStore {
     return RecommendationStore(store: store, provider: LiveMarketDataProvider())
   }
 
-  /// In-memory store seeded from the bundled data, for previews and tests.
+  /// In-memory store seeded from the bundled data, for previews and tests. Debounce disabled.
   public static func preview() -> RecommendationStore {
-    RecommendationStore(store: .preview(), provider: SeedMarketDataProvider())
+    RecommendationStore(store: .preview(), provider: SeedMarketDataProvider(), debounceInterval: 0)
   }
 
   // MARK: - Lifecycle
@@ -66,9 +68,9 @@ public final class RecommendationStore {
   /// field, persists it, attaches the change explanation once both of today's runs exist, and writes the
   /// widget payload.
   public func refresh(session: RunSession?, now: Date) async {
-    // Debounce: skip if a refresh started less than 30 seconds ago (wall-clock)
+    // Debounce: skip if a refresh started less than debounceInterval ago (wall-clock)
     let wallClock = Date.now
-    if let last = lastRefreshStart, wallClock.timeIntervalSince(last) < 30 {
+    if let last = lastRefreshStart, wallClock.timeIntervalSince(last) < debounceInterval {
       return
     }
     lastRefreshStart = wallClock

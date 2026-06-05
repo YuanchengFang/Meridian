@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
   name: "MeridianServices",
   defaultLocalization: "en",
-  platforms: [.iOS(.v18)],
+  platforms: [.iOS(.v18), .macOS(.v14)],
   products: [
     .library(name: "MeridianServices", targets: ["MeridianServices"])
   ],
@@ -27,7 +27,10 @@ let package = Package(
     ),
     .testTarget(
       name: "MeridianServicesTests",
-      dependencies: ["MeridianServices"],
+      dependencies: [
+        "MeridianServices",
+        .product(name: "MeridianMarketData", package: "MeridianMarketData"),
+      ],
       swiftSettings: [.swiftLanguageMode(.v6), .defaultIsolation(MainActor.self)]
     )
   ]
