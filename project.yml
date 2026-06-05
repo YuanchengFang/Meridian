@@ -85,6 +85,13 @@ targets:
           - CFBundleURLName: com.fyc.meridian
             CFBundleURLSchemes:
               - meridian
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: com.fyc.meridian.refresh
+            UIApplicationShortcutItemTitle: Refresh
+            UIApplicationShortcutItemIconType: UIApplicationShortcutIconTypeUpdate
+          - UIApplicationShortcutItemType: com.fyc.meridian.overview
+            UIApplicationShortcutItemTitle: Market Overview
+            UIApplicationShortcutItemIconType: UIApplicationShortcutIconTypeSearch
         ITSAppUsesNonExemptEncryption: false
         NSUserNotificationsUsageDescription: Meridian sends you a gentle nudge twice a day when a fresh read on the markets is ready.
 
