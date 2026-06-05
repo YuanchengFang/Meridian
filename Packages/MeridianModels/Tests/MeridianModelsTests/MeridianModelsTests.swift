@@ -71,4 +71,42 @@ struct MeridianModelsTests {
     let decoded = try JSONDecoder().decode(WidgetSnapshot.self, from: data)
     #expect(decoded == original)
   }
+
+  @Test("WidgetSnapshot decodes gracefully without version field (backwards compat)")
+  func widgetSnapshotBackwardsCompat() throws {
+    let json = """
+    {"winnerName":"Test","winnerShortName":"T","regionFlag":"🇺🇸","attractiveness":0.5,\
+    "session":"morning","asOf":0,"headline":"test","changedFromMorning":false,"conviction":"moderate"}
+    """
+    let decoded = try JSONDecoder().decode(WidgetSnapshot.self, from: Data(json.utf8))
+    #expect(decoded.version == 1)
+    #expect(decoded.winnerName == "Test")
+  }
+
+  @Test("Conviction has exactly three cases in the expected order")
+  func convictionCases() {
+    let cases = Conviction.allCases
+    #expect(cases == [.high, .moderate, .low])
+  }
+
+  @Test("RiskFlag cases match spec evaluation order")
+  func riskFlagOrder() {
+    let cases = RiskFlag.allCases
+    #expect(cases.map(\.rawValue) == ["narrowMargin", "intradayNoise", "trendBreak", "valuationUnchanged", "staleData"])
+  }
+
+  @Test("IndexSnapshot earningsYield returns nil for zero PE")
+  func earningsYieldZeroPE() {
+    let snap = IndexSnapshot(
+      indexID: "gold", asOf: .init(timeIntervalSince1970: 0), price: 7.85,
+      closeHistory: [], trailingPE: 0, provenance: .seed
+    )
+    #expect(snap.earningsYield == nil)
+  }
+
+  @Test("MarketIndex.named returns nil for unknown id")
+  func namedUnknown() {
+    #expect(MarketIndex.named("nonexistent") == nil)
+    #expect(MarketIndex.named("spx") != nil)
+  }
 }
