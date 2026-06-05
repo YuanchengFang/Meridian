@@ -181,7 +181,7 @@ public struct IndexDetailView: View {
     let totalInterval = end.timeIntervalSince(start)
     guard totalInterval > 0, slots >= 2 else { return [] }
     var labels: [String] = []
-    for i in 0..<slots {
+    for i in 0 ..< slots {
       let fraction = Double(i) / Double(slots - 1)
       let date = start.addingTimeInterval(totalInterval * fraction)
       let formatter = (i == 0 || i == slots - 1) ? monthDayFormatter : monthFormatter

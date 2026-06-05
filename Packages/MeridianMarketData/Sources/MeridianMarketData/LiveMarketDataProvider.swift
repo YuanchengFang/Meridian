@@ -33,7 +33,7 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
       // Propagate the underlying network error so the caller can surface it for diagnostics.
       throw error
     }
-    let historyMap = (try? await histories) ?? [:]
+    let historyMap = await (try? histories) ?? [:]
 
     guard !priceMap.isEmpty else { throw MarketDataError.unavailable }
 
@@ -65,9 +65,13 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
 
   // MARK: - Retry helper
 
-  private func withRetry<T>(attempts: Int = 2, delay: Duration = .milliseconds(800), _ work: () async throws -> T) async throws -> T {
+  private func withRetry<T>(
+    attempts: Int = 2,
+    delay: Duration = .milliseconds(800),
+    _ work: () async throws -> T
+  ) async throws -> T {
     var lastError: Error = MarketDataError.unavailable
-    for attempt in 0..<attempts {
+    for attempt in 0 ..< attempts {
       try Task.checkCancellation()
       do {
         return try await work()
@@ -142,7 +146,7 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
         while queued < maxConcurrent, index < mappings.count {
           let mapping = mappings[index]
           group.addTask {
-            guard let closes = try? await self.fetchOneHistory(mapping: mapping) else { return nil }
+            guard let closes = try? await fetchOneHistory(mapping: mapping) else { return nil }
             return (mapping.indexID, closes)
           }
           queued += 1
@@ -175,7 +179,7 @@ public struct LiveMarketDataProvider: MarketDataProviding, @unchecked Sendable {
         forHTTPHeaderField: "User-Agent"
       )
 
-      let (data, response) = try await self.urlSession.data(for: request)
+      let (data, response) = try await urlSession.data(for: request)
       guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
         throw MarketDataError.unavailable
       }
@@ -253,7 +257,7 @@ private enum SinaSymbols {
     Mapping(indexID: "csi500", sinaCode: "s_sh000905", priceFieldIndex: 1),
     Mapping(indexID: "cni2000", sinaCode: "s_sz399303", priceFieldIndex: 1),
     Mapping(indexID: "csinewenergy", sinaCode: "s_sz399808", priceFieldIndex: 1),
-    Mapping(indexID: "goldetf", sinaCode: "sh518880", priceFieldIndex: 3),
+    Mapping(indexID: "goldetf", sinaCode: "sh518880", priceFieldIndex: 3)
   ]
 }
 
@@ -282,6 +286,6 @@ private enum HistorySymbols {
     Mapping(indexID: "csi500", qqSymbol: "sh000905"),
     Mapping(indexID: "cni2000", qqSymbol: "sz399303"),
     Mapping(indexID: "csinewenergy", qqSymbol: "sz399808"),
-    Mapping(indexID: "goldetf", qqSymbol: "sh518880"),
+    Mapping(indexID: "goldetf", qqSymbol: "sh518880")
   ]
 }

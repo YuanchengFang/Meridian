@@ -367,7 +367,13 @@ func goldetfNoValuationNoIncome() {
   )
   let result = RecommendationEngine.score(
     index: ix,
-    snapshot: snapshot("goldetf", price: 7.85, dividendYield: 0, tenYearYield: 0.022, tenYearYieldPrior: 0.024)
+    snapshot: snapshot(
+      "goldetf",
+      price: 7.85,
+      dividendYield: 0,
+      tenYearYield: 0.022,
+      tenYearYieldPrior: 0.024
+    )
   )
   #expect(result.factor(.valuation) == nil)
   #expect(result.factor(.income) == nil)
@@ -378,7 +384,14 @@ func goldetfNoValuationNoIncome() {
 @Test
 func singleIndexRecommendation() {
   let ix = index("solo")
-  let snap = snapshot("solo", price: 102, cape: 20, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+  let snap = snapshot(
+    "solo",
+    price: 102,
+    cape: 20,
+    dividendYield: 0.03,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.031
+  )
   let rec = RecommendationEngine.recommend(
     date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
     indices: [ix], snapshots: [snap]
@@ -402,10 +415,38 @@ func emptySnapshotsProduceEmptyRecommendation() {
 func narrowMarginRiskFlag() {
   // Two indices with nearly identical attractiveness → narrowMargin flag fires
   let (m, a, mS, aS, ix) = runs(
-    alphaMorning: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
-    betaMorning: snapshot("beta", price: 101, cape: 20.1, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
-    alphaAfternoon: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
-    betaAfternoon: snapshot("beta", price: 101, cape: 20.1, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+    alphaMorning: snapshot(
+      "alpha",
+      price: 102,
+      cape: 20,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaMorning: snapshot(
+      "beta",
+      price: 101,
+      cape: 20.1,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    alphaAfternoon: snapshot(
+      "alpha",
+      price: 102,
+      cape: 20,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    ),
+    betaAfternoon: snapshot(
+      "beta",
+      price: 101,
+      cape: 20.1,
+      dividendYield: 0.02,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.031
+    )
   )
   let change = RecommendationEngine.explainChange(
     morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
@@ -417,10 +458,38 @@ func narrowMarginRiskFlag() {
 func convictionHighForWideMargin() {
   // One very cheap vs one expensive → large margin → high conviction
   let (m, a, mS, aS, ix) = runs(
-    alphaMorning: snapshot("alpha", price: 102, cape: 12, dividendYield: 0.04, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
-    betaMorning: snapshot("beta", price: 101, cape: 35, dividendYield: 0.005, tenYearYield: 0.05, tenYearYieldPrior: 0.048),
-    alphaAfternoon: snapshot("alpha", price: 102, cape: 12, dividendYield: 0.04, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
-    betaAfternoon: snapshot("beta", price: 101, cape: 35, dividendYield: 0.005, tenYearYield: 0.05, tenYearYieldPrior: 0.048)
+    alphaMorning: snapshot(
+      "alpha",
+      price: 102,
+      cape: 12,
+      dividendYield: 0.04,
+      tenYearYield: 0.02,
+      tenYearYieldPrior: 0.022
+    ),
+    betaMorning: snapshot(
+      "beta",
+      price: 101,
+      cape: 35,
+      dividendYield: 0.005,
+      tenYearYield: 0.05,
+      tenYearYieldPrior: 0.048
+    ),
+    alphaAfternoon: snapshot(
+      "alpha",
+      price: 102,
+      cape: 12,
+      dividendYield: 0.04,
+      tenYearYield: 0.02,
+      tenYearYieldPrior: 0.022
+    ),
+    betaAfternoon: snapshot(
+      "beta",
+      price: 101,
+      cape: 35,
+      dividendYield: 0.005,
+      tenYearYield: 0.05,
+      tenYearYieldPrior: 0.048
+    )
   )
   let change = RecommendationEngine.explainChange(
     morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS

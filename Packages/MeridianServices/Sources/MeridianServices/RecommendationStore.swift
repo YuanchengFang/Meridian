@@ -149,7 +149,11 @@ public final class RecommendationStore {
   }
 
   /// Fill in missing indices from cache or seed so the engine scores the full catalog.
-  private func fillGaps(_ primary: [IndexSnapshot], session: RunSession, on date: Date) async -> [IndexSnapshot] {
+  private func fillGaps(
+    _ primary: [IndexSnapshot],
+    session: RunSession,
+    on date: Date
+  ) async -> [IndexSnapshot] {
     let catalogIDs = Set(MarketIndex.catalog.map(\.id))
     let presentIDs = Set(primary.map(\.indexID))
     let missingIDs = catalogIDs.subtracting(presentIDs)

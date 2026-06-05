@@ -27,7 +27,7 @@ struct MeridianProvider: TimelineProvider {
     // The app pushes WidgetCenter.reloadAllTimelines() on each run, so this is just a fallback.
     let calendar = Calendar.current
     let hour = calendar.component(.hour, from: entry.date)
-    let isMarketHours = (9...15).contains(hour)
+    let isMarketHours = (9 ... 15).contains(hour)
     let refreshInterval: TimeInterval = isMarketHours ? 1800 : 7200
     let refresh = entry.date.addingTimeInterval(refreshInterval)
     completion(Timeline(entries: [entry], policy: .after(refresh)))

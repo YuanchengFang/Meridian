@@ -100,7 +100,10 @@ enum Prose {
     case .moderate: String(localized: "moderate", bundle: .module)
     case .low: String(localized: "low", bundle: .module)
     }
-    return String(localized: "Conviction is \(word) (\(points) points ahead of the runner-up).", bundle: .module)
+    return String(
+      localized: "Conviction is \(word) (\(points) points ahead of the runner-up).",
+      bundle: .module
+    )
   }
 
   /// " Watch: {risk titles joined with '; '}." — or "" when there are no risks. Note the leading space.

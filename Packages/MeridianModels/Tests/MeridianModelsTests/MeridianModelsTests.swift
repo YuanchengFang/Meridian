@@ -92,7 +92,13 @@ struct MeridianModelsTests {
   @Test("RiskFlag cases match spec evaluation order")
   func riskFlagOrder() {
     let cases = RiskFlag.allCases
-    #expect(cases.map(\.rawValue) == ["narrowMargin", "intradayNoise", "trendBreak", "valuationUnchanged", "staleData"])
+    #expect(cases.map(\.rawValue) == [
+      "narrowMargin",
+      "intradayNoise",
+      "trendBreak",
+      "valuationUnchanged",
+      "staleData"
+    ])
   }
 
   @Test("IndexSnapshot earningsYield returns nil for zero PE")

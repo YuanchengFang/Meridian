@@ -34,7 +34,10 @@ enum FeatureSupport {
 
   /// "Morning · 10:00" style label for a run.
   static func runLabel(for recommendation: Recommendation) -> String {
-    String(localized: "\(recommendation.session.label) · \(recommendation.session.timeLabel)", bundle: .module)
+    String(
+      localized: "\(recommendation.session.label) · \(recommendation.session.timeLabel)",
+      bundle: .module
+    )
   }
 
   /// A human direction word for a factor delta.

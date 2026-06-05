@@ -313,7 +313,9 @@ private struct DriverRow: View {
         .foregroundStyle(delta.delta >= 0 ? Color.appPositive : Color.appCaution)
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(delta.kind.title) \(FeatureSupport.directionWord(for: delta)), \(Int((delta.before * 100).rounded())) to \(Int((delta.after * 100).rounded()))")
+    .accessibilityLabel(
+      "\(delta.kind.title) \(FeatureSupport.directionWord(for: delta)), \(Int((delta.before * 100).rounded())) to \(Int((delta.after * 100).rounded()))"
+    )
   }
 }
 

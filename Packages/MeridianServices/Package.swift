@@ -29,7 +29,7 @@ let package = Package(
       name: "MeridianServicesTests",
       dependencies: [
         "MeridianServices",
-        .product(name: "MeridianMarketData", package: "MeridianMarketData"),
+        .product(name: "MeridianMarketData", package: "MeridianMarketData")
       ],
       swiftSettings: [.swiftLanguageMode(.v6), .defaultIsolation(MainActor.self)]
     )

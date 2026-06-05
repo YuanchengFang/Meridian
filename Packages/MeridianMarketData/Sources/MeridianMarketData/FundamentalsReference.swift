@@ -21,7 +21,7 @@ enum FundamentalsReference {
     table[indexID] ?? fallback
   }
 
-  // Values as of ~May 2026 (illustrative; update at each release)
+  /// Values as of ~May 2026 (illustrative; update at each release)
   private static let table: [String: Entry] = [
     "spx": Entry(
       trailingPE: 24.5, cape: 33.0, dividendYield: 0.013,
@@ -94,7 +94,7 @@ enum FundamentalsReference {
     "goldetf": Entry(
       trailingPE: nil, cape: nil, dividendYield: nil,
       tenYearYield: 0.022, tenYearYieldPrior: 0.024
-    ),
+    )
   ]
 
   private static let fallback = Entry(
