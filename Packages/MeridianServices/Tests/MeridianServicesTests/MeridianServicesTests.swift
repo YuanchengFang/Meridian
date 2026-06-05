@@ -28,15 +28,15 @@ struct RecommendationStoreTests {
   }
 
   @Test
-  func afternoonRefreshExplainsTheChange() async {
+  func afternoonRefreshAttachesChangeExplanation() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
     await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
 
     let explanation = store.today?.changeExplanation
     #expect(explanation != nil)
-    #expect(explanation?.changed == true)
-    #expect(explanation?.drivers.isEmpty == false)
+    #expect(explanation?.conviction != nil)
+    #expect(explanation?.summary.isEmpty == false)
   }
 
   @Test
