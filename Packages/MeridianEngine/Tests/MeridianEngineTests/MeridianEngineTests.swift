@@ -866,6 +866,25 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func factorWeightsSumToOneForAnySubset() throws {
+  let subsets: [[FactorKind]] = [
+    [.valuation, .trend],
+    [.valuation, .riskPremium, .trend, .income, .macro],
+    [.income, .macro],
+  ]
+  for subset in subsets {
+    let totalDefault = subset.reduce(0.0) { $0 + $1.defaultWeight }
+    for kind in subset {
+      let renormalized = kind.defaultWeight / totalDefault
+      #expect(renormalized > 0)
+      #expect(renormalized <= 1)
+    }
+    let renormalizedSum = subset.reduce(0.0) { $0 + $1.defaultWeight / totalDefault }
+    #expect(approx(renormalizedSum, 1.0))
+  }
+}
+
+@Test
 func scoringIsReferentiallyTransparent() throws {
   let ix = index("x")
   let snap = snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
