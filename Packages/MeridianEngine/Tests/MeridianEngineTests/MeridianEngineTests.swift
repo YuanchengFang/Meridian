@@ -866,6 +866,31 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func trendDetailContainsPercentage() throws {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 105))
+  let detail = try #require(result.factor(.trend)?.detail)
+  #expect(detail.contains("%"))
+}
+
+@Test
+func valuationDetailContainsSigma() throws {
+  let ix = index("x")
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 15))
+  let detail = try #require(result.factor(.valuation)?.detail)
+  #expect(detail.contains("σ"))
+}
+
+@Test
+func recommendChangeExplanationIsNilForSingleRun() {
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning,
+    generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("x")], snapshots: [snapshot("x", cape: 20)]
+  )
+  #expect(rec.changeExplanation == nil)
+}
+
+@Test
 func scoreResultProvenanceMatchesInput() {
   let liveResult = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20, provenance: .live))
   #expect(liveResult.provenance == .live)
