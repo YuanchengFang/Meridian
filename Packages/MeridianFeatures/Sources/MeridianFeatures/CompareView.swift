@@ -79,14 +79,17 @@ public struct CompareView: View {
 
   private func indexLabel(_ id: String) -> some View {
     let info = FeatureSupport.display(for: id)
-    return VStack(spacing: 4) {
-      Text(info.flag).font(.system(size: 28))
-      Text(info.shortName)
-        .font(.system(.subheadline, design: .serif).weight(.semibold))
-        .foregroundStyle(Color.appInk)
-        .lineLimit(1)
-        .minimumScaleFactor(0.7)
+    return NavigationLink(value: RouterDestination.indexDetail(indexID: id)) {
+      VStack(spacing: 4) {
+        Text(info.flag).font(.system(size: 28))
+        Text(info.shortName)
+          .font(.system(.subheadline, design: .serif).weight(.semibold))
+          .foregroundStyle(Color.appInk)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+      }
     }
+    .buttonStyle(.plain)
     .frame(maxWidth: .infinity)
   }
 
