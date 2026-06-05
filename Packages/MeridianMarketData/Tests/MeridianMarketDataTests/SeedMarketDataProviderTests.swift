@@ -128,6 +128,12 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("Seed schemaVersion is 1")
+  func seedSchemaVersion() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    #expect(seed.schemaVersion == 1)
+  }
+
   @Test("Close history values are all positive")
   func closeHistoryPositive() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
