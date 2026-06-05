@@ -882,10 +882,16 @@ func incomeDetailContainsYield() throws {
 
 @Test
 func macroDetailContainsDirection() throws {
-  let falling = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", tenYearYield: 0.03, tenYearYieldPrior: 0.035))
+  let falling = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.03, tenYearYieldPrior: 0.035)
+  )
   #expect(try #require(falling.factor(.macro)?.detail).contains("fell"))
 
-  let rising = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", tenYearYield: 0.035, tenYearYieldPrior: 0.03))
+  let rising = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.035, tenYearYieldPrior: 0.03)
+  )
   #expect(try #require(rising.factor(.macro)?.detail).contains("rose"))
 }
 

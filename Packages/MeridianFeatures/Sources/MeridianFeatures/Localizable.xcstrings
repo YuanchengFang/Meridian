@@ -69,6 +69,16 @@
         }
       }
     },
+    "%@ leads by %@ points, winning %lld of 5 factors" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ leads by %2$@ points, winning %3$lld of 5 factors"
+          }
+        }
+      }
+    },
     "%@ pts ahead of %@" : {
       "localizations" : {
         "en" : {
@@ -98,6 +108,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@, rank %2$lld, score %3$lld"
+          }
+        }
+      }
+    },
+    "%@, score %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, score %2$lld"
           }
         }
       }
@@ -301,6 +321,9 @@
     "Compare" : {
 
     },
+    "Compare side by side" : {
+
+    },
     "Compare with #1" : {
 
     },
@@ -502,6 +525,9 @@
         }
       }
     },
+    "Last updated:" : {
+
+    },
     "Leading drivers" : {
       "localizations" : {
         "zh-Hans" : {
@@ -629,7 +655,7 @@
         }
       }
     },
-    "No scored data yet — pull to refresh on the Today screen." : {
+    "No scored data yet" : {
 
     },
     "Not financial advice" : {
@@ -713,6 +739,9 @@
           }
         }
       }
+    },
+    "Region best" : {
+
     },
     "Retry" : {
 
