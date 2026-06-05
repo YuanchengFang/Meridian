@@ -282,7 +282,7 @@ struct MeridianModelsTests {
   func recommendationWinnerConsistency() {
     let results = [
       IndexResult(indexID: "a", attractiveness: 0.8, factors: [], rank: 1, provenance: .seed),
-      IndexResult(indexID: "b", attractiveness: 0.6, factors: [], rank: 2, provenance: .seed),
+      IndexResult(indexID: "b", attractiveness: 0.6, factors: [], rank: 2, provenance: .seed)
     ]
     let rec = Recommendation(
       id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
