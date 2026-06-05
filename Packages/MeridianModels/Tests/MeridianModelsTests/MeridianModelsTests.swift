@@ -308,10 +308,17 @@ struct MeridianModelsTests {
   }
 
   @Test("IndexSnapshot with positive cape has positive earningsYield")
-  func positiveCapePosEarnings() {
-    let snap = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], cape: 20, provenance: .seed)
-    #expect(snap.earningsYield! > 0)
-    #expect(abs(snap.earningsYield! - 0.05) < 1e-9)
+  func positiveCapePosEarnings() throws {
+    let snap = IndexSnapshot(
+      indexID: "x",
+      asOf: .init(timeIntervalSince1970: 0),
+      price: 100,
+      closeHistory: [],
+      cape: 20,
+      provenance: .seed
+    )
+    #expect(try #require(snap.earningsYield) > 0)
+    #expect(try abs(#require(snap.earningsYield) - 0.05) < 1e-9)
   }
 
   @Test("RunSession label is non-empty")
