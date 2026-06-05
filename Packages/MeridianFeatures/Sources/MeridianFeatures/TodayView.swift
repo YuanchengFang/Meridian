@@ -292,14 +292,19 @@ public struct TodayView: View {
   // MARK: - States
 
   private var loadingState: some View {
-    VStack(spacing: 14) {
-      ProgressView()
-      Text("Computing today's read…", bundle: .module)
-        .font(.callout)
-        .foregroundStyle(.secondary)
+    VStack(spacing: 16) {
+      RoundedRectangle(cornerRadius: 22, style: .continuous)
+        .fill(Color.appCard)
+        .frame(height: 200)
+        .overlay(ProgressView())
+      RoundedRectangle(cornerRadius: 22, style: .continuous)
+        .fill(Color.appCard)
+        .frame(height: 120)
+      RoundedRectangle(cornerRadius: 22, style: .continuous)
+        .fill(Color.appCard)
+        .frame(height: 80)
     }
-    .frame(maxWidth: .infinity)
-    .padding(.vertical, 60)
+    .redacted(reason: .placeholder)
   }
 
   private var emptyState: some View {
