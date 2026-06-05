@@ -128,6 +128,13 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("Seed asOfDate is a valid date string")
+  func seedAsOfDate() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    #expect(!seed.asOfDate.isEmpty)
+    #expect(seed.asOfDate.contains("-"))
+  }
+
   @Test("Seed schemaVersion is 1")
   func seedSchemaVersion() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
