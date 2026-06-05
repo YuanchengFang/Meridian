@@ -278,6 +278,20 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("RiskFlag id matches rawValue")
+  func riskFlagId() {
+    for flag in RiskFlag.allCases {
+      #expect(flag.id == flag.rawValue)
+    }
+  }
+
+  @Test("FactorKind id matches rawValue")
+  func factorKindId() {
+    for kind in FactorKind.allCases {
+      #expect(kind.id == kind.rawValue)
+    }
+  }
+
   @Test("Region has exactly 8 cases")
   func regionCount() {
     #expect(Region.allCases.count == 8)
