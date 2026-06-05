@@ -129,7 +129,9 @@ public struct IndexDetailView: View {
   private func similarIndicesSection(_ result: IndexResult) -> some View {
     let nearby = (store.today?.ranked ?? [])
       .filter { $0.indexID != result.indexID }
-      .sorted { abs($0.attractiveness - result.attractiveness) < abs($1.attractiveness - result.attractiveness) }
+      .sorted {
+        abs($0.attractiveness - result.attractiveness) < abs($1.attractiveness - result.attractiveness)
+      }
       .prefix(3)
 
     return Group {
