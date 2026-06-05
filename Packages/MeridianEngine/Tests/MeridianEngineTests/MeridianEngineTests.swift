@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func incomeFactorIsLinearBelowFull() throws {
+  let half = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.025))
+  let quarter = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.0125))
+  let hv = try #require(half.factor(.income)?.value)
+  let qv = try #require(quarter.factor(.income)?.value)
+  #expect(approx(hv, qv * 2, tol: 0.01))
+}
+
+@Test
 func trendFactorSymmetricAroundPeak() throws {
   let above = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 114))
   let below = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 90))
