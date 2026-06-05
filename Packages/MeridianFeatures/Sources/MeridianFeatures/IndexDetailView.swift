@@ -61,6 +61,20 @@ public struct IndexDetailView: View {
     .appScreenBackground()
     .navigationTitle(index?.shortName ?? indexID.uppercased())
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      if let result {
+        ShareLink(item: shareText(result)) {
+          Image(systemName: "square.and.arrow.up")
+        }
+        .buttonStyle(.circleIcon)
+      }
+    }
+  }
+
+  private func shareText(_ result: IndexResult) -> String {
+    let info = FeatureSupport.display(for: result.indexID)
+    let score = Int((result.attractiveness * 100).rounded())
+    return "\(info.name) — Buy Attractiveness \(score)/100 (Rank #\(result.rank)) via Meridian"
   }
 
   // MARK: - Sections
