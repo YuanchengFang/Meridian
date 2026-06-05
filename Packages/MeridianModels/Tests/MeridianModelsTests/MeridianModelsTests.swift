@@ -294,14 +294,27 @@ struct MeridianModelsTests {
 
   @Test("IndexSnapshot id matches indexID")
   func indexSnapshotId() {
-    let snap = IndexSnapshot(indexID: "abc", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .seed)
+    let snap = IndexSnapshot(
+      indexID: "abc",
+      asOf: .init(timeIntervalSince1970: 0),
+      price: 100,
+      closeHistory: [],
+      provenance: .seed
+    )
     #expect(snap.id == "abc")
   }
 
   @Test("Recommendation id is preserved")
   func recommendationIdPreserved() {
     let id = UUID()
-    let rec = Recommendation(id: id, date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0), ranked: [], winnerID: "")
+    let rec = Recommendation(
+      id: id,
+      date: .init(timeIntervalSince1970: 0),
+      session: .morning,
+      generatedAt: .init(timeIntervalSince1970: 0),
+      ranked: [],
+      winnerID: ""
+    )
     #expect(rec.id == id)
   }
 
