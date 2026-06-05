@@ -174,6 +174,13 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func widgetSnapshotSchemaVersionIsOne() {
+    let snapshot = WidgetSnapshot.placeholder
+    #expect(snapshot.version == 1)
+    #expect(WidgetSnapshot.schemaVersion == 1)
+  }
+
+  @Test
   func errorIsNilAfterSuccessfulRefresh() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
