@@ -866,6 +866,13 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func valuationAtMeanReturnsExactlyHalf() throws {
+  let ix = index("x")
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 20))
+  #expect(try approx(#require(result.factor(.valuation)?.value), 0.5))
+}
+
+@Test
 func threeIndexRankingAssignsCorrectRanks() {
   let snaps = [
     snapshot("a", cape: 10), snapshot("b", cape: 20), snapshot("c", cape: 30)
