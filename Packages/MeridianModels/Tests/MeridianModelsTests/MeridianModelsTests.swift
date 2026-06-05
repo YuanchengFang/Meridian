@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex catalog contains spx and hsi")
+  func catalogContainsKeyIndices() {
+    #expect(MarketIndex.named("spx") != nil)
+    #expect(MarketIndex.named("hsi") != nil)
+    #expect(MarketIndex.named("csi300") != nil)
+  }
+
   @Test("IndexSnapshot with zero price is valid")
   func zeroPrice() {
     let snap = IndexSnapshot(
