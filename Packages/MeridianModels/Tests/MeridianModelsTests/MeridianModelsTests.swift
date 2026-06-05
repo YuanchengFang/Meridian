@@ -228,6 +228,13 @@ struct MeridianModelsTests {
     #expect(MarketHours.isAnyMarketOpen(at: thursday))
   }
 
+  @Test("clamped(to:) clamps values at both bounds")
+  func clampedExtension() {
+    #expect((-0.5).clamped(to: 0 ... 1) == 0)
+    #expect((1.5).clamped(to: 0 ... 1) == 1)
+    #expect((0.5).clamped(to: 0 ... 1) == 0.5)
+  }
+
   @Test("IndexResult weakestFactor and strongFactorCount")
   func indexResultHelpers() {
     let factors = [
