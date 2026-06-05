@@ -714,6 +714,32 @@ func provenancePassedThrough() {
   #expect(RecommendationEngine.score(index: index("x"), snapshot: seedSnap).provenance == .seed)
 }
 
+@Test
+func staleDataRiskFlagForSeedProvenance() {
+  let indices = [index("alpha"), index("beta")]
+  let day = Date(timeIntervalSince1970: 0)
+  let snap1 = snapshot(
+    "alpha", price: 102, cape: 15, dividendYield: 0.03,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022, provenance: .seed
+  )
+  let snap2 = snapshot(
+    "beta", price: 100, cape: 25, dividendYield: 0.01,
+    tenYearYield: 0.02, tenYearYieldPrior: 0.022, provenance: .seed
+  )
+  let m = RecommendationEngine.recommend(
+    date: day, session: .morning, generatedAt: day, indices: indices, snapshots: [snap1, snap2]
+  )
+  let a = RecommendationEngine.recommend(
+    date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [snap1, snap2]
+  )
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: indices,
+    morningSnapshots: ["alpha": snap1, "beta": snap2],
+    afternoonSnapshots: ["alpha": snap1, "beta": snap2]
+  )
+  #expect(change.risks.contains(.staleData))
+}
+
 // MARK: - Full catalog regression guard
 
 @Test
