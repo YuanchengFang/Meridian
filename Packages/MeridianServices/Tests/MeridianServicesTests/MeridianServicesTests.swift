@@ -94,4 +94,32 @@ struct RecommendationStoreTests {
 
     #expect(store.history.count >= 2)
   }
+
+  @Test
+  func bootstrapFromSeedProducesFullRanking() async {
+    let store = RecommendationStore.preview()
+    await store.bootstrap(now: instant(hour: 9, minute: 0))
+
+    #expect(store.today != nil)
+    #expect(store.today?.ranked.count == 18)
+    #expect(store.today?.winnerID.isEmpty == false)
+  }
+
+  @Test
+  func allCatalogIndicesScoredInRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+
+    #expect(store.today?.ranked.count == 18)
+    #expect(store.latestSnapshots.count == 18)
+  }
+
+  @Test
+  func provenanceSummaryUpdatedOnRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+
+    let summary = store.provenanceSummary
+    #expect(summary.live + summary.cached + summary.seed > 0)
+  }
 }
