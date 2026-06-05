@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func macroFlatYieldsProducesHalf() throws {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", tenYearYield: 0.04, tenYearYieldPrior: 0.04)
+  )
+  #expect(try approx(#require(result.factor(.macro)?.value), 0.5))
+}
+
+@Test
 func valuation2SigmaCheapIsAbove073() throws {
   let ix = index(
     "x",
