@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func valuationFactorDetailContainsMetricLabel() throws {
+  let ix = index("x")
+  let capeResult = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 20))
+  #expect(try #require(capeResult.factor(.valuation)?.detail).contains("CAPE"))
+  let peResult = RecommendationEngine.score(index: ix, snapshot: snapshot("x", trailingPE: 18))
+  #expect(try #require(peResult.factor(.valuation)?.detail).contains("PE"))
+}
+
+@Test
 func cheaperThanAverageScoresAboveHalf() throws {
   let ix = index("x")
   let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 15))
