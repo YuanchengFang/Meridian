@@ -278,6 +278,26 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("IndexSnapshot with positive cape has positive earningsYield")
+  func positiveCapePosEarnings() {
+    let snap = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], cape: 20, provenance: .seed)
+    #expect(snap.earningsYield! > 0)
+    #expect(abs(snap.earningsYield! - 0.05) < 1e-9)
+  }
+
+  @Test("RunSession label is non-empty")
+  func sessionLabel() {
+    for session in RunSession.allCases {
+      #expect(!session.label.isEmpty)
+    }
+  }
+
+  @Test("FactorDelta swingContribution preserved")
+  func factorDeltaSwing() {
+    let delta = FactorDelta(kind: .valuation, before: 0.5, after: 0.7, swingContribution: 0.05)
+    #expect(delta.swingContribution == 0.05)
+  }
+
   @Test("MarketIndex catalog has 18 entries")
   func catalogSize() {
     #expect(MarketIndex.catalog.count == 18)
