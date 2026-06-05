@@ -243,10 +243,17 @@ public struct MarketOverviewView: View {
     }
   }
 
+  private func isRegionBest(_ result: IndexResult) -> Bool {
+    guard let region = MarketIndex.named(result.indexID)?.region else { return false }
+    let regionResults = (store.today?.ranked ?? []).filter { MarketIndex.named($0.indexID)?.region == region }
+    return regionResults.first?.indexID == result.indexID
+  }
+
   private func heatCard(_ result: IndexResult) -> some View {
     let info = FeatureSupport.display(for: result.indexID)
     let intensity = result.attractiveness
     let isWinner = result.rank == 1
+    let regionBest = !isWinner && isRegionBest(result)
     let cardColor = Color.appAccent.opacity(0.08 + intensity * 0.22)
 
     return VStack(alignment: .leading, spacing: 6) {
@@ -267,7 +274,11 @@ public struct MarketOverviewView: View {
         Text("#\(result.rank)")
           .font(.system(.caption2, design: .rounded).weight(.semibold))
           .foregroundStyle(Color.appInk.opacity(0.5))
-        if result.strongFactorCount >= 4 {
+        if regionBest {
+          Text("Region best", bundle: .module)
+            .font(.system(.caption2, design: .rounded).weight(.medium))
+            .foregroundStyle(Color.appTeal)
+        } else if result.strongFactorCount >= 4 {
           Text("●●●●")
             .font(.system(size: 5))
             .foregroundStyle(Color.appPositive.opacity(0.6))
