@@ -753,7 +753,10 @@ func fullCatalogScoringFromSeed() async throws {
   )
   #expect(rec.ranked.count == 18)
   #expect(rec.winnerID.isEmpty == false)
+  #expect(rec.winnerID == rec.ranked.first?.indexID)
   #expect(rec.winnerMargin >= 0)
+  #expect(rec.fieldAverage > 0)
+  #expect(rec.fieldSpread >= 0)
   for result in rec.ranked {
     #expect(result.attractiveness >= 0)
     #expect(result.attractiveness <= 1)
@@ -761,4 +764,6 @@ func fullCatalogScoringFromSeed() async throws {
     #expect(result.rank >= 1)
     #expect(result.rank <= 18)
   }
+  // Ranks are sequential 1...N
+  #expect(rec.ranked.map(\.rank) == Array(1 ... 18))
 }
