@@ -1,6 +1,9 @@
 import Foundation
 import MeridianModels
+import OSLog
 import UserNotifications
+
+private let logger = Logger(subsystem: "com.fyc.meridian", category: "Notifications")
 
 /// Schedules the two daily local notifications that nudge the user to check Meridian's morning (10:00) and
 /// afternoon (14:30) reads. Uses `UNCalendarNotificationTrigger`s so the system delivers them at the local
@@ -55,6 +58,7 @@ public final class NotificationScheduler {
         center.add(request)
       }
     }
+    logger.info("Scheduled 10 weekday notifications (Mon-Fri × 2 sessions)")
   }
 
   private static func identifier(for session: RunSession, weekday: Int) -> String {
