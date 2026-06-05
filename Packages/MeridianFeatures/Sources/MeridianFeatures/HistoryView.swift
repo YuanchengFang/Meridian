@@ -28,6 +28,22 @@ public struct HistoryView: View {
     }
   }
 
+  private var winnerScoreSeries: [Double] {
+    store.history.reversed().compactMap { $0.winner?.attractiveness }
+  }
+
+  private var trendOverviewCard: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Winner score trend", bundle: .module)
+        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appInk.opacity(0.7))
+      Sparkline(values: winnerScoreSeries)
+        .frame(height: 44)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .softCard(padding: 14)
+  }
+
   public var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
@@ -45,6 +61,9 @@ public struct HistoryView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 60)
         } else {
+          if winnerScoreSeries.count > 2 {
+            trendOverviewCard
+          }
           ForEach(days) { group in
             dayCard(group)
           }
