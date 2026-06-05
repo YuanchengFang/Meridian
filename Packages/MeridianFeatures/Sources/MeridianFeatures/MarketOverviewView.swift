@@ -205,6 +205,10 @@ public struct MarketOverviewView: View {
         RoundedRectangle(cornerRadius: 12, style: .continuous)
           .fill(Color.appPositive.opacity(0.08))
       )
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel(
+        "Trending up: " + trending.map { "\(FeatureSupport.display(for: $0.indexID).name) up \($0.improvement)" }.joined(separator: ", ")
+      )
     }
   }
 
