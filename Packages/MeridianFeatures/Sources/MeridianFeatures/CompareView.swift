@@ -148,6 +148,10 @@ public struct CompareView: View {
       RoundedRectangle(cornerRadius: 14, style: .continuous)
         .fill(Color.appAccent.opacity(0.08))
     )
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(
+      "\(winnerInfo.name) leads by \(FeatureSupport.marginPoints(diff)) points, winning \(leftWins ? leftFactorsWon : rightFactorsWon) of 5 factors"
+    )
   }
 
   // MARK: - Radar overlay
