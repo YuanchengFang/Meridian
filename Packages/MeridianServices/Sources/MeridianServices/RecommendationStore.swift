@@ -3,6 +3,9 @@ import MeridianEngine
 import MeridianMarketData
 import MeridianModels
 import MeridianStore
+import OSLog
+
+private let logger = Logger(subsystem: "com.fyc.meridian", category: "Store")
 
 /// The single `@Observable` orchestration layer the UI watches. It owns the twice-daily refresh pipeline:
 /// gather snapshots (live → cached → seed), score them with the pure `RecommendationEngine`, persist the
@@ -133,6 +136,12 @@ public final class RecommendationStore {
     attachChangeExplanationIfPossible(on: now)
     reloadState(now: now)
     if lastError == nil { lastSuccessfulRefresh = now }
+
+    let score = Int((recommendation.winner?.attractiveness ?? 0) * 100)
+    let count = recommendation.ranked.count
+    logger.info(
+      "Refresh complete: \(session.rawValue) session, winner=\(recommendation.winnerID), score=\(score), indices=\(count), persisted=\(persisted)"
+    )
 
     // Guarantee the UI is never empty: if persistence failed (so the store read came back without this
     // run), publish the freshly computed recommendation straight from memory.
