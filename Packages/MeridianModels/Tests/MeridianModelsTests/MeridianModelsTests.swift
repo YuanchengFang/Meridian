@@ -235,6 +235,17 @@ struct MeridianModelsTests {
     #expect((0.5).clamped(to: 0 ... 1) == 0.5)
   }
 
+  @Test("Recommendation with empty ranked has zero fieldAverage and fieldSpread")
+  func emptyRecommendationMetrics() {
+    let rec = Recommendation(
+      id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
+      generatedAt: .init(timeIntervalSince1970: 0), ranked: [], winnerID: ""
+    )
+    #expect(rec.fieldAverage == 0)
+    #expect(rec.fieldSpread == 0)
+    #expect(rec.winnerMargin == 0)
+  }
+
   @Test("IndexResult weakestFactor and strongFactorCount")
   func indexResultHelpers() {
     let factors = [
