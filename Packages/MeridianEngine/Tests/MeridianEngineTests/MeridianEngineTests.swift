@@ -866,6 +866,30 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func allFactorsHaveNonEmptyDetail() throws {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+  )
+  for factor in result.factors {
+    #expect(!factor.detail.isEmpty, "\(factor.kind) has empty detail")
+  }
+}
+
+@Test
+func recommendProducesUniqueID() {
+  let rec1 = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("x")], snapshots: [snapshot("x", cape: 20)]
+  )
+  let rec2 = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("x")], snapshots: [snapshot("x", cape: 20)]
+  )
+  #expect(rec1.id != rec2.id)
+}
+
+@Test
 func trendDetailContainsPercentage() throws {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 105))
   let detail = try #require(result.factor(.trend)?.detail)
