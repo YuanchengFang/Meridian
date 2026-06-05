@@ -211,6 +211,15 @@ public struct SettingsView: View {
       Text("Meridian \(appVersion)")
         .font(.footnote)
         .foregroundStyle(.secondary)
+      if let lastRefresh = store.lastSuccessfulRefresh {
+        HStack(spacing: 4) {
+          Text("Last updated:", bundle: .module)
+          Text(lastRefresh, style: .relative)
+          Text("ago", bundle: .module)
+        }
+        .font(.caption2)
+        .foregroundStyle(.tertiary)
+      }
       Text("\(store.history.count) reads tracked", bundle: .module)
         .font(.caption2)
         .foregroundStyle(.tertiary)
