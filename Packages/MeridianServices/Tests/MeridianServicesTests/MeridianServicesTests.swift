@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func errorIsNilAfterSuccessfulRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(store.lastError == nil)
+    #expect(store.isRefreshing == false)
+  }
+
+  @Test
   func morningPropertySetAfterMorningRefresh() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
