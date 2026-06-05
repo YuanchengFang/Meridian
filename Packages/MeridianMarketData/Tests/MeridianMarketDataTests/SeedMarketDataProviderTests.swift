@@ -111,4 +111,30 @@ struct SeedMarketDataProviderTests {
       )
     }
   }
+
+  @Test("Morning and afternoon snapshots differ in price")
+  func morningAfternoonPricesDiffer() async throws {
+    let provider = SeedMarketDataProvider()
+    let date = Date(timeIntervalSince1970: 1_748_476_800)
+    let morning = try await provider.snapshots(for: .morning, on: date)
+    let afternoon = try await provider.snapshots(for: .afternoon, on: date)
+
+    var diffCount = 0
+    for mSnap in morning {
+      if let aSnap = afternoon.first(where: { $0.indexID == mSnap.indexID }) {
+        if mSnap.price != aSnap.price { diffCount += 1 }
+      }
+    }
+    #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
+  }
+
+  @Test("Close history values are all positive")
+  func closeHistoryPositive() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    for entry in seed.indices {
+      for (i, close) in entry.closeHistory.enumerated() {
+        #expect(close > 0, "\(entry.indexID) closeHistory[\(i)] = \(close) is not positive")
+      }
+    }
+  }
 }
