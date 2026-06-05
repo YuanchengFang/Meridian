@@ -87,4 +87,35 @@ extension FeatureSupport {
     }
     return text
   }
+
+  /// A short contextual insight about the current field state.
+  static func fieldInsight(for recommendation: Recommendation) -> String? {
+    let ranked = recommendation.ranked
+    guard ranked.count >= 2 else { return nil }
+    let avg = ranked.reduce(0.0) { $0 + $1.attractiveness } / Double(ranked.count)
+    let margin = recommendation.winnerMargin
+
+    if avg > 0.65 {
+      return String(
+        localized: "The overall field looks attractive — most indices score above average.",
+        bundle: .module
+      )
+    } else if avg < 0.40 {
+      return String(
+        localized: "The overall field looks stretched — few indices offer compelling value.",
+        bundle: .module
+      )
+    } else if margin > 0.12 {
+      return String(
+        localized: "Today's pick stands out clearly — a wide lead over the runner-up.",
+        bundle: .module
+      )
+    } else if margin < 0.02 {
+      return String(
+        localized: "The field is tightly packed — several indices are nearly tied.",
+        bundle: .module
+      )
+    }
+    return nil
+  }
 }

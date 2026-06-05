@@ -29,6 +29,9 @@ public struct TodayView: View {
         if let today = store.today, let winner = today.winner {
           heroCard(today: today, winner: winner)
             .transition(.opacity.combined(with: .move(edge: .bottom)))
+          if let insight = FeatureSupport.fieldInsight(for: today) {
+            insightBanner(insight)
+          }
           factorCard(winner: winner)
           if let change = today.changeExplanation, change.changed {
             changeCard(change)
@@ -333,6 +336,24 @@ public struct TodayView: View {
     .background(
       RoundedRectangle(cornerRadius: 12, style: .continuous)
         .fill(Color.appChip.opacity(0.6))
+    )
+  }
+
+  private func insightBanner(_ text: String) -> some View {
+    HStack(spacing: 8) {
+      Image(systemName: "lightbulb.fill")
+        .font(.system(size: 12))
+        .foregroundStyle(Color.appAccent)
+      Text(text)
+        .font(.system(.footnote, design: .serif))
+        .foregroundStyle(Color.appInk.opacity(0.8))
+        .fixedSize(horizontal: false, vertical: true)
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(12)
+    .background(
+      RoundedRectangle(cornerRadius: 14, style: .continuous)
+        .fill(Color.appAccent.opacity(0.08))
     )
   }
 
