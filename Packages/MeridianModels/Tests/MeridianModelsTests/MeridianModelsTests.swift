@@ -278,6 +278,25 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex name and shortName differ for long names")
+  func longIndexNamesDiffer() {
+    let dji = MarketIndex.named("dji")
+    #expect(dji != nil)
+    #expect(dji!.name != dji!.shortName)
+  }
+
+  @Test("FactorDelta delta is after minus before")
+  func factorDeltaComputation() {
+    let delta = FactorDelta(kind: .valuation, before: 0.3, after: 0.7, swingContribution: 0.1)
+    #expect(abs(delta.delta - 0.4) < 1e-9)
+  }
+
+  @Test("FactorDelta id is the factor kind")
+  func factorDeltaId() {
+    let delta = FactorDelta(kind: .trend, before: 0, after: 0, swingContribution: 0)
+    #expect(delta.id == .trend)
+  }
+
   @Test("RiskFlag id matches rawValue")
   func riskFlagId() {
     for flag in RiskFlag.allCases {
