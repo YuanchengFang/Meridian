@@ -27,6 +27,9 @@ public struct SettingsView: View {
         dataSourceCard
         exportCard
         disclaimerCard
+        #if DEBUG
+          debugCard
+        #endif
         versionFooter
       }
       .padding(.horizontal, 20)
@@ -197,6 +200,33 @@ public struct SettingsView: View {
     .frame(maxWidth: .infinity, alignment: .center)
     .padding(.top, 4)
   }
+
+  #if DEBUG
+    private var debugCard: some View {
+      VStack(alignment: .leading, spacing: 8) {
+        Label {
+          Text("Debug", bundle: .module)
+        } icon: {
+          Image(systemName: "hammer")
+        }
+        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appCaution)
+        Button("Force Refresh (bypass debounce)") {
+          Task { await store.refresh(session: nil, now: .now) }
+        }
+        .buttonStyle(.softPill)
+        .fixedSize()
+        Text("History: \(store.history.count) runs")
+          .font(.caption)
+          .foregroundStyle(.secondary)
+        Text("Provenance: \(store.provenanceSummary.live)L / \(store.provenanceSummary.cached)C / \(store.provenanceSummary.seed)S")
+          .font(.caption)
+          .foregroundStyle(.secondary)
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .softCard(padding: 18)
+    }
+  #endif
 
   private var appVersion: String {
     let info = Bundle.main.infoDictionary
