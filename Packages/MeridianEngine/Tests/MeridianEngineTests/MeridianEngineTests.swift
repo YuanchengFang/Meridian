@@ -866,6 +866,16 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func trendFactorSymmetricAroundPeak() throws {
+  let above = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 114))
+  let below = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 90))
+  let aboveV = try #require(above.factor(.trend)?.value)
+  let belowV = try #require(below.factor(.trend)?.value)
+  #expect(aboveV < 1.0)
+  #expect(belowV < 1.0)
+}
+
+@Test
 func factorWeightsSumToOneForAnySubset() throws {
   let subsets: [[FactorKind]] = [
     [.valuation, .trend],
