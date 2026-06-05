@@ -139,6 +139,14 @@ struct MeridianModelsTests {
     }
   }
 
+  @Test("All Region cases have non-empty displayName and flag")
+  func regionMetadata() {
+    for region in Region.allCases {
+      #expect(!region.displayName.isEmpty)
+      #expect(!region.flag.isEmpty)
+    }
+  }
+
   @Test("MarketHours detects weekday business hours as open")
   func marketHoursWeekday() throws {
     var cal = Calendar(identifier: .gregorian)
