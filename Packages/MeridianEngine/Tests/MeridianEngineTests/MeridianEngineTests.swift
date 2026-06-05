@@ -866,6 +866,13 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreWithOnlyCapeProducesOneValuationFactor() {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], cape: 20))
+  #expect(result.factor(.valuation) != nil)
+  #expect(result.factors.count == 1)
+}
+
+@Test
 func allFactorsHaveNonEmptyDetail() {
   let result = RecommendationEngine.score(
     index: index("x"),
