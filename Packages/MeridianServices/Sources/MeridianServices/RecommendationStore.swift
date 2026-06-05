@@ -29,6 +29,8 @@ public final class RecommendationStore {
   public private(set) var lastError: String?
   /// The last successful refresh time, for the UI to show data freshness.
   public private(set) var lastSuccessfulRefresh: Date?
+  /// How many of the current run's indices used live vs cached vs seed data.
+  public private(set) var provenanceSummary: (live: Int, cached: Int, seed: Int) = (0, 0, 0)
 
   private let store: MeridianStore
   private let provider: MarketDataProviding
@@ -242,7 +244,13 @@ public final class RecommendationStore {
     // Surface the snapshots behind whichever run is current, for the detail screens.
     let currentSession: RunSession = afternoonRun != nil ? .afternoon : .morning
     let snapshots = store.cachedSnapshots(for: currentSession, on: now)
-    if !snapshots.isEmpty { latestSnapshots = Self.keyed(snapshots) }
+    if !snapshots.isEmpty {
+      latestSnapshots = Self.keyed(snapshots)
+      let live = snapshots.filter { $0.provenance == .live }.count
+      let cached = snapshots.filter { $0.provenance == .cached }.count
+      let seed = snapshots.filter { $0.provenance == .seed }.count
+      provenanceSummary = (live: live, cached: cached, seed: seed)
+    }
   }
 
   /// Build and write the App Group widget payload from the latest run, if any.
