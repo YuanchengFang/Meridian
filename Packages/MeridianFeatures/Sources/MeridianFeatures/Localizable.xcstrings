@@ -4,6 +4,15 @@
     "" : {
 
     },
+    "—" : {
+
+    },
+    "·" : {
+
+    },
+    "#%lld" : {
+
+    },
     "%@ · %@" : {
       "localizations" : {
         "en" : {
@@ -40,8 +49,101 @@
         }
       }
     },
+    "%@ → %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "%@ leads by %@ points" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ leads by %2$@ points"
+          }
+        }
+      }
+    },
+    "%@ pts ahead of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ pts ahead of %2$@"
+          }
+        }
+      }
+    },
+    "%@ vs avg" : {
+
+    },
+    "%@, %@, score %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, score %3$@"
+          }
+        }
+      }
+    },
+    "%@, rank %lld, score %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, rank %2$lld, score %3$lld"
+          }
+        }
+      }
+    },
+    "%@, weight %lld percent" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, weight %2$lld percent"
+          }
+        }
+      }
+    },
+    "%@: %@ vs %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ vs %3$@"
+          }
+        }
+      }
+    },
+    "%@%lld since morning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$lld since morning"
+          }
+        }
+      }
+    },
     "%lld" : {
 
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
     },
     "%lld → %lld" : {
       "localizations" : {
@@ -59,7 +161,48 @@
         }
       }
     },
+    "%lld indices · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld indices · %2$@"
+          }
+        }
+      }
+    },
+    "%lld reads tracked" : {
+
+    },
+    "%lld/%lld strong" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld strong"
+          }
+        }
+      }
+    },
+    "%lld/100" : {
+
+    },
     "%lld%%" : {
+
+    },
+    "%lld× pick" : {
+
+    },
+    "↑%lld" : {
+
+    },
+    "↓%lld" : {
+
+    },
+    "+%@ vs avg" : {
+
+    },
+    "●●●●" : {
 
     },
     "A balanced read across the five factors." : {
@@ -72,6 +215,15 @@
         }
       }
     },
+    "A bright morning for value hunters." : {
+
+    },
+    "A coin-toss kind of day — the pack is tightly bunched." : {
+
+    },
+    "A measured morning. Pockets of value, if you know where to look." : {
+
+    },
     "A nudge at 10:00 and 14:30 when each read is ready." : {
       "localizations" : {
         "zh-Hans" : {
@@ -81,6 +233,15 @@
           }
         }
       }
+    },
+    "Afternoon check-in. The picture has updated." : {
+
+    },
+    "ago" : {
+
+    },
+    "All indices ranked by attractiveness" : {
+
     },
     "Attractiveness over recent runs" : {
       "localizations" : {
@@ -92,6 +253,12 @@
         }
       }
     },
+    "Avg" : {
+
+    },
+    "Best" : {
+
+    },
     "Bundled data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -101,6 +268,12 @@
           }
         }
       }
+    },
+    "By region" : {
+
+    },
+    "By score" : {
+
     },
     "Cached data" : {
       "localizations" : {
@@ -125,7 +298,27 @@
     "Chart: %@" : {
 
     },
+    "Compare" : {
+
+    },
+    "Compare with #1" : {
+
+    },
+    "Compare with winner" : {
+
+    },
+    "Comparing %@ versus %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Comparing %1$@ versus %2$@"
+          }
+        }
+      }
+    },
     "Computing today's read…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -165,6 +358,9 @@
         }
       }
     },
+    "Data as of:" : {
+
+    },
     "Data source" : {
       "localizations" : {
         "zh-Hans" : {
@@ -195,12 +391,37 @@
         }
       }
     },
+    "Export %lld runs" : {
+
+    },
+    "Export history" : {
+
+    },
     "Factor breakdown" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "因素拆解"
+          }
+        }
+      }
+    },
+    "Factor profile" : {
+
+    },
+    "Factor-by-factor" : {
+
+    },
+    "Field average: %lld/100" : {
+
+    },
+    "Field summary: best %lld, average %lld, worst %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Field summary: best %1$lld, average %2$lld, worst %3$lld"
           }
         }
       }
@@ -221,6 +442,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完整排名"
+          }
+        }
+      }
+    },
+    "Fundamentals reference: May 2026" : {
+
+    },
+    "Good morning. Here is where the numbers lead." : {
+
+    },
+    "Held back by %@ (%lld/100)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Held back by %1$@ (%2$lld/100)"
           }
         }
       }
@@ -275,6 +512,9 @@
         }
       }
     },
+    "Learn how this works" : {
+
+    },
     "Live data" : {
       "localizations" : {
         "zh-Hans" : {
@@ -298,6 +538,12 @@
         }
       }
     },
+    "Made with care in Shanghai" : {
+
+    },
+    "Market Overview" : {
+
+    },
     "Meridian %@" : {
       "localizations" : {
         "en" : {
@@ -313,6 +559,9 @@
           }
         }
       }
+    },
+    "Meridian does not collect, store, or transmit any personal data. All scoring happens on-device. Market data is fetched anonymously from public APIs." : {
+
     },
     "Meridian is an educational tool. Its scores are reproducible signals derived from public fundamentals, not recommendations to buy or sell. Do your own research and consider professional advice before investing." : {
       "localizations" : {
@@ -344,6 +593,12 @@
         }
       }
     },
+    "Most picked" : {
+
+    },
+    "Next read at %@" : {
+
+    },
     "No history yet — your past reads will collect here." : {
       "localizations" : {
         "zh-Hans" : {
@@ -374,6 +629,9 @@
         }
       }
     },
+    "No scored data yet — pull to refresh on the Today screen." : {
+
+    },
     "Not financial advice" : {
       "localizations" : {
         "zh-Hans" : {
@@ -393,6 +651,12 @@
           }
         }
       }
+    },
+    "Opens index detail" : {
+
+    },
+    "Overview" : {
+
     },
     "Price" : {
       "localizations" : {
@@ -414,6 +678,9 @@
         }
       }
     },
+    "Privacy" : {
+
+    },
     "Pull to refresh to compute today's recommendation." : {
       "localizations" : {
         "zh-Hans" : {
@@ -423,6 +690,9 @@
           }
         }
       }
+    },
+    "Quiet conviction. The numbers tilt gently in one direction." : {
+
     },
     "Rank #%lld" : {
       "localizations" : {
@@ -443,6 +713,9 @@
           }
         }
       }
+    },
+    "Retry" : {
+
     },
     "Risk checks" : {
       "localizations" : {
@@ -474,6 +747,9 @@
         }
       }
     },
+    "See all →" : {
+
+    },
     "Settings" : {
       "localizations" : {
         "zh-Hans" : {
@@ -483,6 +759,15 @@
           }
         }
       }
+    },
+    "Shape comparison" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share your recommendation history as CSV for analysis in spreadsheets." : {
+
     },
     "Show less" : {
       "localizations" : {
@@ -494,6 +779,9 @@
         }
       }
     },
+    "Similar scores" : {
+
+    },
     "strengthened" : {
       "localizations" : {
         "zh-Hans" : {
@@ -504,6 +792,15 @@
         }
       }
     },
+    "The field is generous today — one index stands tall." : {
+
+    },
+    "The field is priced for optimism. Tread carefully." : {
+
+    },
+    "The field is tightly packed — several indices are nearly tied." : {
+
+    },
     "The five factors" : {
       "localizations" : {
         "zh-Hans" : {
@@ -513,6 +810,12 @@
           }
         }
       }
+    },
+    "The overall field looks attractive — most indices score above average." : {
+
+    },
+    "The overall field looks stretched — few indices offer compelling value." : {
+
     },
     "Today" : {
       "localizations" : {
@@ -534,6 +837,9 @@
         }
       }
     },
+    "Today's pick stands out clearly — a wide lead over the runner-up." : {
+
+    },
     "Trailing P/E" : {
       "localizations" : {
         "zh-Hans" : {
@@ -543,6 +849,9 @@
           }
         }
       }
+    },
+    "Trending up" : {
+
     },
     "Twice a day Meridian scores every index on five factors, each normalised to a 0–100 scale where higher means more attractive to buy now. A weighted blend produces the Buy Attractiveness Score, and the highest score is the pick. Every number is reproducible from the formulas below — there is no AI in the scoring path." : {
       "localizations" : {
@@ -554,6 +863,9 @@
         }
       }
     },
+    "View detail" : {
+
+    },
     "View full ranking" : {
       "localizations" : {
         "zh-Hans" : {
@@ -563,6 +875,9 @@
           }
         }
       }
+    },
+    "vs" : {
+
     },
     "weakened" : {
       "localizations" : {
@@ -603,6 +918,15 @@
           }
         }
       }
+    },
+    "Winner score trend" : {
+
+    },
+    "Wins %lld of 5 factors" : {
+
+    },
+    "Worst" : {
+
     },
     "Your twice-daily read on where value sits" : {
       "localizations" : {

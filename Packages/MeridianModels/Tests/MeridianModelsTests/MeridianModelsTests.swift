@@ -235,6 +235,13 @@ struct MeridianModelsTests {
     #expect(0.5.clamped(to: 0 ... 1) == 0.5)
   }
 
+  @Test("Conviction label includes the word 'conviction'")
+  func convictionLabels() {
+    for c in Conviction.allCases {
+      #expect(c.label.lowercased().contains("conviction"))
+    }
+  }
+
   @Test("Recommendation with empty ranked has zero fieldAverage and fieldSpread")
   func emptyRecommendationMetrics() {
     let rec = Recommendation(

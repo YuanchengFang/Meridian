@@ -4,6 +4,16 @@
     "%@" : {
 
     },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
     "Meridian's most attractive index to buy now, with its score and headline." : {
       "localizations" : {
         "zh-Hans" : {

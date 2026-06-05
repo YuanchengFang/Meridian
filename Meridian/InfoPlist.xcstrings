@@ -25,6 +25,9 @@
         }
       }
     },
+    "Market Overview" : {
+
+    },
     "NSUserNotificationsUsageDescription" : {
       "comment" : "Shown in the system notification permission prompt.",
       "extractionState" : "stale",
@@ -42,6 +45,9 @@
           }
         }
       }
+    },
+    "Refresh" : {
+
     }
   },
   "version" : "1.0"
