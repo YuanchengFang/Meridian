@@ -71,6 +71,10 @@ public struct CompareView: View {
     }
     .frame(maxWidth: .infinity)
     .padding(.top, 8)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(
+      "Comparing \(FeatureSupport.display(for: leftID).name) versus \(FeatureSupport.display(for: rightID).name)"
+    )
   }
 
   private func indexLabel(_ id: String) -> some View {
