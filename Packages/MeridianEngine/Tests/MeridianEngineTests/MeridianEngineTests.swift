@@ -866,6 +866,16 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreWithAllFactorsMissingHasZeroAttractiveness() {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", history: [])
+  )
+  #expect(result.factors.isEmpty)
+  #expect(result.attractiveness == 0)
+}
+
+@Test
 func incomeTenPercentClampedToOne() throws {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.10))
   #expect(try #require(result.factor(.income)?.value) == 1.0)
