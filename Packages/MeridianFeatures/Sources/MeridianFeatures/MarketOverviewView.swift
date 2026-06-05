@@ -129,7 +129,7 @@ public struct MarketOverviewView: View {
 
   private let columns = [
     GridItem(.flexible(), spacing: 12),
-    GridItem(.flexible(), spacing: 12),
+    GridItem(.flexible(), spacing: 12)
   ]
 
   private var heatGrid: some View {
@@ -177,7 +177,9 @@ public struct MarketOverviewView: View {
         .strokeBorder(Color.appInk.opacity(0.06), lineWidth: 1)
     )
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(info.name), rank \(result.rank), score \(Int((result.attractiveness * 100).rounded()))")
+    .accessibilityLabel(
+      "\(info.name), rank \(result.rank), score \(Int((result.attractiveness * 100).rounded()))"
+    )
   }
 }
 

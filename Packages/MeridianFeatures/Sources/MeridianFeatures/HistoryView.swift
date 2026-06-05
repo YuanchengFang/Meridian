@@ -142,7 +142,9 @@ public struct HistoryView: View {
     }
     .buttonStyle(.plain)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("\(run.session.timeLabel), \(info.name), score \(run.winner.map { "\(Int(($0.attractiveness * 100).rounded()))" } ?? "")")
+    .accessibilityLabel(
+      "\(run.session.timeLabel), \(info.name), score \(run.winner.map { "\(Int(($0.attractiveness * 100).rounded()))" } ?? "")"
+    )
     .accessibilityHint(Text("Opens index detail", bundle: .module))
   }
 }

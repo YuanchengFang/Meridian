@@ -13,7 +13,7 @@ public enum MarketHours {
     let hour = calendar.component(.hour, from: date)
     // Very rough: at least one market is open 9:00–23:00 local on weekdays
     // (covers Asia morning through US evening in most timezones)
-    return (9...22).contains(hour)
+    return (9 ... 22).contains(hour)
   }
 
   /// A simple label for the market status: "Markets open" or "Markets closed".
