@@ -28,6 +28,7 @@ public struct CompareView: View {
       VStack(alignment: .leading, spacing: 18) {
         header
         if let left = leftResult, let right = rightResult {
+          verdictBanner(left: left, right: right)
           scoreComparison(left: left, right: right)
           radarOverlay(left: left, right: right)
           factorComparison(left: left, right: right)
@@ -89,6 +90,44 @@ public struct CompareView: View {
         .foregroundStyle(.secondary)
     }
     .frame(maxWidth: .infinity)
+  }
+
+  // MARK: - Verdict
+
+  private func verdictBanner(left: IndexResult, right: IndexResult) -> some View {
+    let leftWins = left.attractiveness > right.attractiveness
+    let winnerInfo = FeatureSupport.display(for: leftWins ? leftID : rightID)
+    let diff = abs(left.attractiveness - right.attractiveness)
+    let leftFactorsWon = FactorKind.allCases.filter {
+      (left.factor($0)?.value ?? 0) > (right.factor($0)?.value ?? 0)
+    }.count
+    let rightFactorsWon = 5 - leftFactorsWon
+
+    return HStack(spacing: 10) {
+      Image(systemName: "trophy.fill")
+        .font(.system(size: 14))
+        .foregroundStyle(Color.appAccent)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(
+          "\(winnerInfo.name) leads by \(FeatureSupport.marginPoints(diff)) points",
+          bundle: .module
+        )
+        .font(.system(.subheadline, design: .serif).weight(.medium))
+        .foregroundStyle(Color.appInk)
+        Text(
+          "Wins \(leftWins ? leftFactorsWon : rightFactorsWon) of 5 factors",
+          bundle: .module
+        )
+        .font(.system(.caption, design: .rounded))
+        .foregroundStyle(.secondary)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .padding(14)
+    .background(
+      RoundedRectangle(cornerRadius: 14, style: .continuous)
+        .fill(Color.appAccent.opacity(0.08))
+    )
   }
 
   // MARK: - Radar overlay
