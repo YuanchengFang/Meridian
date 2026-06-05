@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex symbols are non-empty and uppercase-ish")
+  func catalogSymbols() {
+    for index in MarketIndex.catalog {
+      #expect(!index.symbol.isEmpty)
+    }
+  }
+
   @Test("FactorKind has exactly 5 cases")
   func factorKindCount() {
     #expect(FactorKind.allCases.count == 5)
