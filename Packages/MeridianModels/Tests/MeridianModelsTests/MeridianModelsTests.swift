@@ -202,6 +202,19 @@ struct MeridianModelsTests {
     #expect(RunSession.allCases.contains(.afternoon))
   }
 
+  @Test("MarketHours returns closed at 3am on a weekday")
+  func marketHoursNight() throws {
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = .current
+    var comps = DateComponents()
+    comps.year = 2026
+    comps.month = 6
+    comps.day = 5
+    comps.hour = 3
+    let night = try #require(cal.date(from: comps))
+    #expect(!MarketHours.isAnyMarketOpen(at: night))
+  }
+
   @Test("MarketHours detects weekday business hours as open")
   func marketHoursWeekday() throws {
     var cal = Calendar(identifier: .gregorian)
