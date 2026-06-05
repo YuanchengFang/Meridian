@@ -866,6 +866,14 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func cheaperThanAverageScoresAboveHalf() throws {
+  let ix = index("x")
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 15))
+  let value = try #require(result.factor(.valuation)?.value)
+  #expect(value > 0.5)
+}
+
+@Test
 func trendPenalizesStretchedExtension() throws {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 130))
   let value = try #require(result.factor(.trend)?.value)
