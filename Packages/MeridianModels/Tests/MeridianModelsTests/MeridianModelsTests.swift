@@ -278,6 +278,14 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("IndexSnapshot provenance is preserved")
+  func snapshotProvenance() {
+    let live = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .live)
+    #expect(live.provenance == .live)
+    let seed = IndexSnapshot(indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100, closeHistory: [], provenance: .seed)
+    #expect(seed.provenance == .seed)
+  }
+
   @Test("MarketIndex catalog all have valid valuationReference")
   func catalogValuationReferences() {
     for index in MarketIndex.catalog {
