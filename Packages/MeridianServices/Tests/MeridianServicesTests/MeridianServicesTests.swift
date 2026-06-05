@@ -174,6 +174,13 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func refreshProducesNonEmptyLatestSnapshots() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(!store.latestSnapshots.isEmpty)
+  }
+
+  @Test
   func widgetBridgeWriteAndReadConsistency() {
     let snapshot = WidgetSnapshot(
       winnerName: "Test Index", winnerShortName: "TEST", regionFlag: "🏳️",
