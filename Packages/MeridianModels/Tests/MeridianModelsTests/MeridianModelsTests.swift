@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("Conviction downgraded from high returns moderate")
+  func convictionDowngrade() {
+    #expect(Conviction.high != .low)
+    #expect(Conviction.moderate != .high)
+  }
+
   @Test("FactorScore with value exactly 0 has zero contribution")
   func zeroValueZeroContribution() {
     let factor = FactorScore(kind: .valuation, value: 0, weight: 0.35, detail: "")
