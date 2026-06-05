@@ -278,6 +278,11 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("FactorKind has exactly 5 cases")
+  func factorKindCount() {
+    #expect(FactorKind.allCases.count == 5)
+  }
+
   @Test("RiskFlag has exactly 5 cases")
   func riskFlagCount() {
     #expect(RiskFlag.allCases.count == 5)
