@@ -141,14 +141,7 @@ public final class RecommendationStore {
     } catch is CancellationError {
       return []
     } catch {
-      let detail: String
-      let nsError = error as NSError
-      if nsError.domain == NSURLErrorDomain {
-        detail = "NSURLError \(nsError.code): \(nsError.localizedDescription)"
-      } else {
-        detail = "\(error)"
-      }
-      lastError = "Live data unavailable (\(detail))"
+      lastError = Self.friendlyError(error)
       let cached = store.cachedSnapshots(for: session, on: date)
       if !cached.isEmpty { return await fillGaps(cached, session: session, on: date) }
       return await (try? SeedMarketDataProvider().snapshots(for: session, on: date)) ?? []
@@ -241,5 +234,23 @@ public final class RecommendationStore {
   /// Index snapshots keyed by `indexID`, as the change engine expects.
   private static func keyed(_ snapshots: [IndexSnapshot]) -> [String: IndexSnapshot] {
     Dictionary(snapshots.map { ($0.indexID, $0) }, uniquingKeysWith: { first, _ in first })
+  }
+
+  /// Human-friendly error description for the UI banner.
+  private static func friendlyError(_ error: Error) -> String {
+    let nsError = error as NSError
+    guard nsError.domain == NSURLErrorDomain else {
+      return "Live data unavailable — using cached data."
+    }
+    switch nsError.code {
+    case NSURLErrorNotConnectedToInternet, NSURLErrorNetworkConnectionLost:
+      return "No internet connection — showing cached data."
+    case NSURLErrorTimedOut:
+      return "Request timed out — showing cached data."
+    case NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost:
+      return "Market data server unreachable — showing cached data."
+    default:
+      return "Live data unavailable — showing cached data."
+    }
   }
 }
