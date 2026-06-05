@@ -630,6 +630,32 @@ func incomeOmittedForZeroDividend() {
 }
 
 @Test
+func allFactorsContributionsPositive() throws {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+  )
+  for factor in result.factors {
+    #expect(factor.contribution >= 0, "\(factor.kind) has negative contribution")
+    #expect(factor.contribution <= factor.weight, "\(factor.kind) contribution exceeds weight")
+  }
+}
+
+@Test
+func winnerMarginEqualsFirstMinusSecond() {
+  let snaps = [
+    snapshot("a", cape: 15, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    snapshot("b", cape: 25, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+  ]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("a"), index("b")], snapshots: snaps
+  )
+  let margin = rec.ranked[0].attractiveness - rec.ranked[1].attractiveness
+  #expect(approx(rec.winnerMargin, margin))
+}
+
+@Test
 func valuationOmittedWithNilCapeAndNilPE() {
   let result = RecommendationEngine.score(
     index: index("x"),
