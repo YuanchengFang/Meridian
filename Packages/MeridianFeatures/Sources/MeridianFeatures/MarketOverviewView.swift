@@ -97,7 +97,7 @@ public struct MarketOverviewView: View {
       HStack(spacing: 8) {
         filterChip(label: "All (\(allRanked.count))", region: nil)
         ForEach(Region.allCases, id: \.self) { region in
-          let count = allRanked.filter { MarketIndex.named($0.indexID)?.region == region }.count
+          let count = allRanked.count(where: { MarketIndex.named($0.indexID)?.region == region })
           if count > 0 {
             filterChip(label: "\(region.flag) \(count)", region: region)
           }

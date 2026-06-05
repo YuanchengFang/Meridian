@@ -49,6 +49,6 @@ public struct IndexResult: Codable, Sendable, Hashable, Identifiable {
 
   /// How many of the available factors score above 0.5 (the neutral midpoint).
   public var strongFactorCount: Int {
-    factors.filter { $0.value > 0.5 }.count
+    factors.count(where: { $0.value > 0.5 })
   }
 }
