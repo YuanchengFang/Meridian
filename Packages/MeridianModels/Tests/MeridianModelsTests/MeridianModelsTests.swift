@@ -164,6 +164,22 @@ struct MeridianModelsTests {
     }
   }
 
+  @Test("DataProvenance.isFresh only true for live")
+  func provenanceIsFresh() {
+    #expect(DataProvenance.live.isFresh == true)
+    #expect(DataProvenance.cached.isFresh == false)
+    #expect(DataProvenance.seed.isFresh == false)
+  }
+
+  @Test("ValuationReference fields are all positive for valid indices")
+  func valuationReferencePositive() {
+    for index in MarketIndex.catalog where index.id != "goldetf" {
+      let ref = index.valuationReference
+      #expect(ref.capeMean > 0)
+      #expect(ref.peMean > 0)
+    }
+  }
+
   @Test("MarketHours detects weekday business hours as open")
   func marketHoursWeekday() throws {
     var cal = Calendar(identifier: .gregorian)
