@@ -145,12 +145,13 @@ public struct TodayView: View {
         .foregroundStyle(Color.appInk.opacity(0.85))
         .fixedSize(horizontal: false, vertical: true)
 
-      if today.winnerMargin > 0 {
+      if today.winnerMargin > 0, let runnerUp = today.ranked.dropFirst().first {
+        let runnerInfo = FeatureSupport.display(for: runnerUp.indexID)
         HStack(spacing: 6) {
           Image(systemName: "arrow.up.right")
             .font(.system(size: 11, weight: .bold))
           Text(
-            "\(FeatureSupport.marginPoints(today.winnerMargin)) pts ahead",
+            "\(FeatureSupport.marginPoints(today.winnerMargin)) pts ahead of \(runnerInfo.shortName)",
             bundle: .module
           )
         }
