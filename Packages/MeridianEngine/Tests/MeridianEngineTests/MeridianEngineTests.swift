@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func recommendSessionIsPreservedInOutput() {
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .afternoon, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("x")], snapshots: [snapshot("x", cape: 20)]
+  )
+  #expect(rec.session == .afternoon)
+}
+
+@Test
 func scoreWithCapeAndBondProducesTwoFactors() {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], cape: 20, tenYearYield: 0.03))
   #expect(result.factor(.valuation) != nil)
