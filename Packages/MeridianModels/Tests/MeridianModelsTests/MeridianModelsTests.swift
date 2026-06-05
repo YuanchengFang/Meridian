@@ -278,6 +278,18 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("FactorScore with value exactly 0 has zero contribution")
+  func zeroValueZeroContribution() {
+    let factor = FactorScore(kind: .valuation, value: 0, weight: 0.35, detail: "")
+    #expect(factor.contribution == 0)
+  }
+
+  @Test("FactorScore with value exactly 1 has contribution equal to weight")
+  func maxValueWeightContribution() {
+    let factor = FactorScore(kind: .trend, value: 1, weight: 0.20, detail: "")
+    #expect(abs(factor.contribution - 0.20) < 1e-9)
+  }
+
   @Test("WidgetSnapshot placeholder has moderate conviction")
   func placeholderConviction() {
     #expect(WidgetSnapshot.placeholder.conviction == .moderate)
