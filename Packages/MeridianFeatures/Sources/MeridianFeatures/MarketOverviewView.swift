@@ -52,11 +52,23 @@ public struct MarketOverviewView: View {
         )
 
         if (store.today?.ranked ?? []).isEmpty {
-          Text("No scored data yet — pull to refresh on the Today screen.", bundle: .module)
-            .font(.callout)
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 60)
+          VStack(spacing: 12) {
+            Image(systemName: "square.grid.2x2")
+              .font(.system(size: 28, weight: .light))
+              .foregroundStyle(Color.appTeal)
+            Text("No scored data yet", bundle: .module)
+              .font(.appHeadline)
+              .foregroundStyle(Color.appInk)
+            Button {
+              Task { await store.refresh(session: nil, now: .now) }
+            } label: {
+              Text("Refresh now", bundle: .module)
+            }
+            .buttonStyle(.softPill)
+            .fixedSize()
+          }
+          .frame(maxWidth: .infinity)
+          .padding(.vertical, 50)
         } else {
           regionFilter
           fieldSummary
