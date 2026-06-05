@@ -40,6 +40,22 @@ jobs:
       - name: Build
         run: ./scripts/build.sh
 
+  test-baseline:
+    name: Test count guard (≥86)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.app || true
+      - name: Count tests
+        run: |
+          count=$(grep -r "@Test" Packages/*/Tests/ --include="*.swift" | wc -l | tr -d ' ')
+          echo "Test count: $count"
+          if [ "$count" -lt 86 ]; then
+            echo "::error::Test count dropped below baseline (86). Current: $count"
+            exit 1
+          fi
+
   lint:
     name: SwiftFormat lint
     runs-on: macos-15
