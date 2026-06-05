@@ -45,7 +45,7 @@ public struct CompareView: View {
   private var header: some View {
     HStack(spacing: 0) {
       indexLabel(leftID)
-      Text("vs")
+      Text("vs", bundle: .module)
         .font(.system(.footnote, design: .rounded).weight(.semibold))
         .foregroundStyle(.secondary)
         .padding(.horizontal, 12)
