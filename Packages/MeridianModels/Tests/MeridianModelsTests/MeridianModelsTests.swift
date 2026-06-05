@@ -278,6 +278,11 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex catalog has 18 entries")
+  func catalogSize() {
+    #expect(MarketIndex.catalog.count == 18)
+  }
+
   @Test("Recommendation session property is preserved")
   func recommendationSession() {
     let rec = Recommendation(
