@@ -62,6 +62,7 @@ public struct MarketOverviewView: View {
           fieldSummary
           trendingSection
           heatGrid
+            .animation(.easeInOut(duration: 0.3), value: sortMode)
         }
       }
       .padding(.horizontal, 20)
