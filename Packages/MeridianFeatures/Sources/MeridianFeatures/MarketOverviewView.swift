@@ -265,7 +265,10 @@ public struct MarketOverviewView: View {
     )
     .overlay(
       RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .strokeBorder(isWinner ? Color.appAccent.opacity(0.4) : Color.appInk.opacity(0.06), lineWidth: isWinner ? 2 : 1)
+        .strokeBorder(
+          isWinner ? Color.appAccent.opacity(0.4) : Color.appInk.opacity(0.06),
+          lineWidth: isWinner ? 2 : 1
+        )
     )
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(
