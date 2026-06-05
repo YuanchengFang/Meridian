@@ -98,9 +98,9 @@ public struct CompareView: View {
     let leftWins = left.attractiveness > right.attractiveness
     let winnerInfo = FeatureSupport.display(for: leftWins ? leftID : rightID)
     let diff = abs(left.attractiveness - right.attractiveness)
-    let leftFactorsWon = FactorKind.allCases.filter {
+    let leftFactorsWon = FactorKind.allCases.count(where: {
       (left.factor($0)?.value ?? 0) > (right.factor($0)?.value ?? 0)
-    }.count
+    })
     let rightFactorsWon = 5 - leftFactorsWon
 
     return HStack(spacing: 10) {
