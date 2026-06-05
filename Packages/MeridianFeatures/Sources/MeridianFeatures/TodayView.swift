@@ -171,7 +171,16 @@ public struct TodayView: View {
 
   private func factorCard(winner: IndexResult) -> some View {
     VStack(alignment: .leading, spacing: 16) {
-      sectionTitle(Text("Why", bundle: .module), systemImage: "list.bullet.rectangle")
+      HStack {
+        sectionTitle(Text("Why", bundle: .module), systemImage: "list.bullet.rectangle")
+        Spacer()
+        Text(
+          "\(winner.strongFactorCount)/\(winner.factors.count) strong",
+          bundle: .module
+        )
+        .font(.system(.caption, design: .rounded).weight(.medium))
+        .foregroundStyle(Color.appInk.opacity(0.4))
+      }
       ForEach(winner.factors) { factor in
         FactorBar(factor)
       }
