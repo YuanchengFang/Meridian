@@ -866,6 +866,14 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func valuation1SigmaExpensiveIsBelowHalf() throws {
+  let ix = index("x", reference: .init(capeMean: 20, capeStandardDeviation: 5, peMean: 18, peStandardDeviation: 4))
+  let result = RecommendationEngine.score(index: ix, snapshot: snapshot("x", cape: 25))
+  let value = try #require(result.factor(.valuation)?.value)
+  #expect(value < 0.5)
+}
+
+@Test
 func incomeFactorIsLinearBelowFull() throws {
   let half = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.025))
   let quarter = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", dividendYield: 0.0125))
