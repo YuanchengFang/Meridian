@@ -278,6 +278,25 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("WidgetSnapshot appGroupSuite starts with group.")
+  func widgetSuitePrefix() {
+    #expect(WidgetSnapshot.appGroupSuite.hasPrefix("group."))
+  }
+
+  @Test("MarketIndex named returns correct index")
+  func namedReturnsCorrect() {
+    let spx = MarketIndex.named("spx")
+    #expect(spx?.symbol == "SPX")
+    #expect(spx?.region == .unitedStates)
+  }
+
+  @Test("RunSession morning is before afternoon")
+  func sessionOrdering() {
+    let morningMins = RunSession.morning.scheduledHour * 60 + RunSession.morning.scheduledMinute
+    let afternoonMins = RunSession.afternoon.scheduledHour * 60 + RunSession.afternoon.scheduledMinute
+    #expect(morningMins < afternoonMins)
+  }
+
   @Test("ChangeExplanation summary is a String")
   func changeExplanationSummaryType() {
     let change = ChangeExplanation(
