@@ -128,6 +128,16 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("SeedMarketDataProvider always returns seed provenance")
+  func seedProvenance() async throws {
+    let provider = SeedMarketDataProvider()
+    let date = Date(timeIntervalSince1970: 1_748_476_800)
+    let snapshots = try await provider.snapshots(for: .morning, on: date)
+    for snap in snapshots {
+      #expect(snap.provenance == .seed)
+    }
+  }
+
   @Test("Seed has valid asOfDate format yyyy-MM-dd")
   func seedAsOfDateFormat() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
