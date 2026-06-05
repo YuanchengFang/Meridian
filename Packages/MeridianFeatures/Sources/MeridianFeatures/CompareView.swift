@@ -189,6 +189,8 @@ public struct CompareView: View {
   private func factorRow(kind: FactorKind, left: IndexResult, right: IndexResult) -> some View {
     let lv = left.factor(kind)?.value
     let rv = right.factor(kind)?.value
+    let ls = lv.map { "\(Int(($0 * 100).rounded()))" } ?? "n/a"
+    let rs = rv.map { "\(Int(($0 * 100).rounded()))" } ?? "n/a"
     return HStack(spacing: 8) {
       factorValue(lv, leadsWith: (lv ?? 0) >= (rv ?? 0))
       VStack(spacing: 2) {
@@ -202,6 +204,8 @@ public struct CompareView: View {
       .frame(width: 60)
       factorValue(rv, leadsWith: (rv ?? 0) > (lv ?? 0))
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(kind.title): \(ls) vs \(rs)")
   }
 
   private func factorValue(_ value: Double?, leadsWith: Bool) -> some View {
