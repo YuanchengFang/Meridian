@@ -62,6 +62,7 @@ public final class RecommendationStore {
   /// (`launch()`) follows this with a `refresh` to bring the current session up to date — keeping exactly
   /// one refresh per launch.
   public func bootstrap(now: Date) async {
+    store.pruneOldData()
     reloadState(now: now)
   }
 

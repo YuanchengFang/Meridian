@@ -126,6 +126,25 @@ public final class MeridianStore {
     )
   }
 
+  // MARK: - Maintenance
+
+  /// Delete recommendations and snapshots older than `retentionDays` (default 60). Call periodically
+  /// (e.g. once per foreground launch) to prevent unbounded storage growth.
+  public func pruneOldData(olderThan retentionDays: Int = 60) {
+    let calendar = Calendar.current
+    guard let cutoff = calendar.date(byAdding: .day, value: -retentionDays, to: .now) else { return }
+    let cutoffDay = Self.startOfDay(cutoff)
+    try? context.delete(
+      model: StoredRecommendation.self,
+      where: #Predicate { $0.day < cutoffDay }
+    )
+    try? context.delete(
+      model: StoredSnapshots.self,
+      where: #Predicate { $0.day < cutoffDay }
+    )
+    try? context.save()
+  }
+
   /// Start-of-day in the device's local zone — the canonical `day` key for `(day, session)` lookups.
   static func startOfDay(_ date: Date) -> Date {
     Calendar.current.startOfDay(for: date)
