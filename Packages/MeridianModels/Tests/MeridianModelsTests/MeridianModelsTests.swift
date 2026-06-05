@@ -180,6 +180,21 @@ struct MeridianModelsTests {
     }
   }
 
+  @Test("MovingAverage200 returns nil for exactly 199 entries")
+  func movingAverageBoundary() {
+    let snap199 = IndexSnapshot(
+      indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100,
+      closeHistory: Array(repeating: 100.0, count: 199), provenance: .seed
+    )
+    #expect(snap199.movingAverage200 == nil)
+
+    let snap200 = IndexSnapshot(
+      indexID: "x", asOf: .init(timeIntervalSince1970: 0), price: 100,
+      closeHistory: Array(repeating: 100.0, count: 200), provenance: .seed
+    )
+    #expect(snap200.movingAverage200 == 100.0)
+  }
+
   @Test("RunSession allCases has exactly two sessions")
   func runSessionCompleteness() {
     #expect(RunSession.allCases.count == 2)
