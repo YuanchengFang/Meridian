@@ -62,11 +62,20 @@ public struct IndexDetailView: View {
     .navigationTitle(index?.shortName ?? indexID.uppercased())
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
-      if let result {
-        ShareLink(item: shareText(result)) {
-          Image(systemName: "square.and.arrow.up")
+      ToolbarItemGroup(placement: .topBarTrailing) {
+        if let result {
+          if let winnerID = store.today?.winnerID, winnerID != indexID {
+            NavigationLink(value: RouterDestination.compare(leftID: winnerID, rightID: indexID)) {
+              Image(systemName: "arrow.left.arrow.right")
+            }
+            .buttonStyle(.circleIcon)
+            .accessibilityLabel(Text("Compare with winner", bundle: .module))
+          }
+          ShareLink(item: shareText(result)) {
+            Image(systemName: "square.and.arrow.up")
+          }
+          .buttonStyle(.circleIcon)
         }
-        .buttonStyle(.circleIcon)
       }
     }
   }

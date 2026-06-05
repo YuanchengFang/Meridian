@@ -1,0 +1,142 @@
+import MeridianDesignSystem
+import MeridianModels
+import MeridianServices
+import SwiftUI
+
+/// A side-by-side comparison of two indices across all five factors. Accessed from the Market Overview
+/// by selecting two indices. Shows which factors favor each index and by how much.
+public struct CompareView: View {
+  @Environment(RecommendationStore.self) private var store
+  let leftID: String
+  let rightID: String
+
+  public init(leftID: String, rightID: String) {
+    self.leftID = leftID
+    self.rightID = rightID
+  }
+
+  private var leftResult: IndexResult? {
+    store.today?.ranked.first { $0.indexID == leftID }
+  }
+
+  private var rightResult: IndexResult? {
+    store.today?.ranked.first { $0.indexID == rightID }
+  }
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        header
+        if let left = leftResult, let right = rightResult {
+          scoreComparison(left: left, right: right)
+          factorComparison(left: left, right: right)
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle(Text("Compare", bundle: .module))
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  // MARK: - Header
+
+  private var header: some View {
+    HStack(spacing: 0) {
+      indexLabel(leftID)
+      Text("vs")
+        .font(.system(.footnote, design: .rounded).weight(.semibold))
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 12)
+      indexLabel(rightID)
+    }
+    .frame(maxWidth: .infinity)
+    .padding(.top, 8)
+  }
+
+  private func indexLabel(_ id: String) -> some View {
+    let info = FeatureSupport.display(for: id)
+    return VStack(spacing: 4) {
+      Text(info.flag).font(.system(size: 28))
+      Text(info.shortName)
+        .font(.system(.subheadline, design: .serif).weight(.semibold))
+        .foregroundStyle(Color.appInk)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+    .frame(maxWidth: .infinity)
+  }
+
+  // MARK: - Score comparison
+
+  private func scoreComparison(left: IndexResult, right: IndexResult) -> some View {
+    HStack(spacing: 16) {
+      scoreColumn(result: left, isLeading: left.attractiveness >= right.attractiveness)
+      scoreColumn(result: right, isLeading: right.attractiveness > left.attractiveness)
+    }
+    .softCard(padding: 14)
+  }
+
+  private func scoreColumn(result: IndexResult, isLeading: Bool) -> some View {
+    VStack(spacing: 4) {
+      Text("\(Int((result.attractiveness * 100).rounded()))")
+        .font(.appNumber(28, weight: .bold))
+        .foregroundStyle(isLeading ? Color.appAccent : Color.appInk.opacity(0.5))
+      Text("Rank #\(result.rank)", bundle: .module)
+        .font(.system(.caption, design: .rounded).weight(.medium))
+        .foregroundStyle(.secondary)
+    }
+    .frame(maxWidth: .infinity)
+  }
+
+  // MARK: - Factor-by-factor
+
+  private func factorComparison(left: IndexResult, right: IndexResult) -> some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("Factor-by-factor", bundle: .module)
+        .font(.appHeadline)
+        .foregroundStyle(Color.appInk)
+      ForEach(FactorKind.allCases) { kind in
+        factorRow(kind: kind, left: left, right: right)
+        if kind != FactorKind.allCases.last {
+          Divider().overlay(Color.appInk.opacity(0.06))
+        }
+      }
+    }
+    .softCard(padding: 18)
+  }
+
+  private func factorRow(kind: FactorKind, left: IndexResult, right: IndexResult) -> some View {
+    let lv = left.factor(kind)?.value
+    let rv = right.factor(kind)?.value
+    return HStack(spacing: 8) {
+      factorValue(lv, leadsWith: (lv ?? 0) >= (rv ?? 0))
+      VStack(spacing: 2) {
+        Image(systemName: kind.systemImage)
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(Color.appTeal)
+        Text(kind.title)
+          .font(.system(.caption2, design: .rounded).weight(.medium))
+          .foregroundStyle(.secondary)
+      }
+      .frame(width: 60)
+      factorValue(rv, leadsWith: (rv ?? 0) > (lv ?? 0))
+    }
+  }
+
+  private func factorValue(_ value: Double?, leadsWith: Bool) -> some View {
+    Group {
+      if let value {
+        Text("\(Int((value * 100).rounded()))")
+          .font(.appNumber(16, weight: .semibold))
+          .foregroundStyle(leadsWith ? Color.appAccent : Color.appInk.opacity(0.5))
+      } else {
+        Text("—")
+          .font(.appNumber(16, weight: .semibold))
+          .foregroundStyle(Color.appInk.opacity(0.2))
+      }
+    }
+    .frame(maxWidth: .infinity)
+  }
+}

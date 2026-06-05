@@ -17,6 +17,8 @@ public struct RootView: View {
           switch destination {
           case let .indexDetail(indexID):
             IndexDetailView(indexID: indexID)
+          case let .compare(leftID, rightID):
+            CompareView(leftID: leftID, rightID: rightID)
           case .marketOverview:
             MarketOverviewView()
           case .methodology:
