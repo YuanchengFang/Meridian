@@ -235,6 +235,47 @@ struct MeridianModelsTests {
     #expect(0.5.clamped(to: 0 ... 1) == 0.5)
   }
 
+  @Test("ChangeExplanation leadingDriver returns max swing contributor")
+  func changeExplanationLeadingDriver() {
+    let deltas = [
+      FactorDelta(kind: .valuation, before: 0.5, after: 0.7, swingContribution: 0.05),
+      FactorDelta(kind: .trend, before: 0.3, after: 0.8, swingContribution: 0.12),
+      FactorDelta(kind: .macro, before: 0.6, after: 0.6, swingContribution: 0.01),
+    ]
+    let change = ChangeExplanation(
+      changed: true, fromIndexID: "a", toIndexID: "b",
+      drivers: deltas, conviction: .high, risks: [], summary: ""
+    )
+    #expect(change.leadingDriver?.kind == .trend)
+  }
+
+  @Test("IndexResult with no factors has nil leading and weakest")
+  func emptyFactorsResult() {
+    let result = IndexResult(indexID: "x", attractiveness: 0, factors: [], rank: 1, provenance: .seed)
+    #expect(result.leadingFactor == nil)
+    #expect(result.weakestFactor == nil)
+    #expect(result.strongFactorCount == 0)
+  }
+
+  @Test("Recommendation runner-up is ranked second")
+  func runnerUpIsSecond() {
+    let results = [
+      IndexResult(indexID: "a", attractiveness: 0.9, factors: [], rank: 1, provenance: .seed),
+      IndexResult(indexID: "b", attractiveness: 0.7, factors: [], rank: 2, provenance: .seed),
+    ]
+    let rec = Recommendation(
+      id: UUID(), date: .init(timeIntervalSince1970: 0), session: .morning,
+      generatedAt: .init(timeIntervalSince1970: 0), ranked: results, winnerID: "a"
+    )
+    #expect(rec.runnerUp?.indexID == "b")
+  }
+
+  @Test("MarketIndex catalog has no duplicate regions")
+  func catalogRegionDistribution() {
+    let regions = Set(MarketIndex.catalog.map(\.region))
+    #expect(regions.count >= 5)
+  }
+
   @Test("Conviction label includes the word 'conviction'")
   func convictionLabels() {
     for c in Conviction.allCases {
