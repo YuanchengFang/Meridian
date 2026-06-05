@@ -112,7 +112,12 @@ public struct FactorRadar: View {
 
   private var accessibilityDescription: String {
     let parts = sorted.map { "\($0.kind.title) \(Int(($0.value * 100).rounded()))" }
-    return "Factor radar: " + parts.joined(separator: ", ")
+    var desc = "Factor radar: " + parts.joined(separator: ", ")
+    if !sortedComparison.isEmpty {
+      let compParts = sortedComparison.map { "\($0.kind.title) \(Int(($0.value * 100).rounded()))" }
+      desc += ". Comparison: " + compParts.joined(separator: ", ")
+    }
+    return desc
   }
 }
 
