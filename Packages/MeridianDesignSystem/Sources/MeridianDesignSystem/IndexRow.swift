@@ -54,5 +54,6 @@ public struct IndexRow: View, Equatable {
     .padding(.vertical, 6)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel("\(name), rank \(rank), score \(Int((attractiveness * 100).rounded()))")
+    .accessibilityHint(Text("Opens index detail", bundle: .module))
   }
 }
