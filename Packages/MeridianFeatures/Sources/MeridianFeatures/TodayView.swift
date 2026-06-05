@@ -324,11 +324,15 @@ public struct TodayView: View {
   }
 
   private func dataFooter(today: Recommendation) -> some View {
-    HStack(spacing: 4) {
-      Image(systemName: "clock")
-        .font(.system(size: 11))
-      Text(today.generatedAt, style: .relative)
-      Text("ago", bundle: .module)
+    HStack(spacing: 8) {
+      HStack(spacing: 4) {
+        Image(systemName: "clock")
+          .font(.system(size: 11))
+        Text(today.generatedAt, style: .relative)
+        Text("ago", bundle: .module)
+      }
+      Text("·")
+      Text(MarketHours.statusLabel())
     }
     .font(.footnote)
     .foregroundStyle(.tertiary)
