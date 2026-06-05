@@ -866,6 +866,20 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoringIsReferentiallyTransparent() throws {
+  let ix = index("x")
+  let snap = snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+  let r1 = RecommendationEngine.score(index: ix, snapshot: snap)
+  let r2 = RecommendationEngine.score(index: ix, snapshot: snap)
+  #expect(r1.attractiveness == r2.attractiveness)
+  #expect(r1.factors.count == r2.factors.count)
+  for (f1, f2) in zip(r1.factors, r2.factors) {
+    #expect(f1.value == f2.value)
+    #expect(f1.weight == f2.weight)
+  }
+}
+
+@Test
 func engineConstantsAreConsistent() {
   #expect(EngineConstants.convictionHighMargin > EngineConstants.convictionModerateMargin)
   #expect(EngineConstants.erpHigh > EngineConstants.erpLow)
