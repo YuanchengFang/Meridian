@@ -6,6 +6,7 @@ public struct AttractivenessGauge: View {
   let score: Double
   let diameter: CGFloat
   let lineWidth: CGFloat
+  @State private var animatedScore: Double = 0
 
   public init(score: Double, diameter: CGFloat = 96, lineWidth: CGFloat = 10) {
     self.score = max(0, min(1, score))
@@ -22,7 +23,7 @@ public struct AttractivenessGauge: View {
       Circle()
         .stroke(Color.appInk.opacity(0.08), lineWidth: lineWidth)
       Circle()
-        .trim(from: 0, to: score)
+        .trim(from: 0, to: animatedScore)
         .stroke(
           Color.appAccent,
           style: StrokeStyle(lineWidth: lineWidth, lineCap: .round)
@@ -33,6 +34,7 @@ public struct AttractivenessGauge: View {
           .font(.appNumber(diameter * 0.30, weight: .bold))
           .foregroundStyle(Color.appInk)
           .minimumScaleFactor(0.6)
+          .contentTransition(.numericText())
         Text("/ 100", bundle: .module)
           .font(.appNumber(diameter * 0.12, weight: .medium))
           .foregroundStyle(.secondary)
@@ -42,5 +44,15 @@ public struct AttractivenessGauge: View {
     .accessibilityElement()
     .accessibilityLabel(Text("Buy attractiveness", bundle: .module))
     .accessibilityValue(Text("\(scoreText) out of 100", bundle: .module))
+    .onAppear {
+      withAnimation(.easeOut(duration: 0.8)) {
+        animatedScore = score
+      }
+    }
+    .onChange(of: score) { _, newValue in
+      withAnimation(.easeInOut(duration: 0.4)) {
+        animatedScore = newValue
+      }
+    }
   }
 }

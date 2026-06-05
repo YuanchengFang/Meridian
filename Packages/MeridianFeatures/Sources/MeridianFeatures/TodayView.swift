@@ -42,6 +42,7 @@ public struct TodayView: View {
       .padding(.horizontal, 20)
       .padding(.bottom, 32)
     }
+    .animation(.easeInOut(duration: 0.3), value: store.today?.id)
     .appScreenBackground()
     .navigationTitle("")
     .navigationBarTitleDisplayMode(.inline)

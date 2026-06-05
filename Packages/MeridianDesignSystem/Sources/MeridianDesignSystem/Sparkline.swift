@@ -5,6 +5,7 @@ import SwiftUI
 public struct Sparkline: View {
   let values: [Double]
   let lineWidth: CGFloat
+  @State private var drawProgress: CGFloat = 0
 
   public init(values: [Double], lineWidth: CGFloat = 2) {
     self.values = values
@@ -16,10 +17,16 @@ public struct Sparkline: View {
       let path = linePath(in: geo.size)
       ZStack {
         path
+          .trim(from: 0, to: drawProgress)
           .stroke(Color.appTeal, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
       }
     }
     .accessibilityHidden(true)
+    .onAppear {
+      withAnimation(.easeOut(duration: 0.6)) {
+        drawProgress = 1
+      }
+    }
   }
 
   private func linePath(in size: CGSize) -> Path {
