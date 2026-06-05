@@ -236,6 +236,7 @@ public struct MarketOverviewView: View {
   private func heatCard(_ result: IndexResult) -> some View {
     let info = FeatureSupport.display(for: result.indexID)
     let intensity = result.attractiveness
+    let isWinner = result.rank == 1
     let cardColor = Color.appAccent.opacity(0.08 + intensity * 0.22)
 
     return VStack(alignment: .leading, spacing: 6) {
@@ -264,7 +265,7 @@ public struct MarketOverviewView: View {
     )
     .overlay(
       RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .strokeBorder(Color.appInk.opacity(0.06), lineWidth: 1)
+        .strokeBorder(isWinner ? Color.appAccent.opacity(0.4) : Color.appInk.opacity(0.06), lineWidth: isWinner ? 2 : 1)
     )
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(
