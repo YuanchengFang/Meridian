@@ -866,6 +866,12 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreResultHasCorrectIndexID() {
+  let result = RecommendationEngine.score(index: index("myindex"), snapshot: snapshot("myindex", cape: 20))
+  #expect(result.indexID == "myindex")
+}
+
+@Test
 func explainChangeFromAndToIDsAreSet() {
   let snap = snapshot("a", price: 102, cape: 15, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
   let snap2 = snapshot("b", price: 100, cape: 30, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
