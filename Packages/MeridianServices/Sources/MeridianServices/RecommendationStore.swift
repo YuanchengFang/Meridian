@@ -31,6 +31,8 @@ public final class RecommendationStore {
   public private(set) var lastSuccessfulRefresh: Date?
   /// How many of the current run's indices used live vs cached vs seed data.
   public private(set) var provenanceSummary: (live: Int, cached: Int, seed: Int) = (0, 0, 0)
+  /// Duration of the last refresh cycle in seconds, for performance monitoring.
+  public private(set) var lastRefreshDuration: TimeInterval?
 
   private let store: MeridianStore
   private let provider: MarketDataProviding
@@ -138,11 +140,13 @@ public final class RecommendationStore {
     attachChangeExplanationIfPossible(on: now)
     reloadState(now: now)
     if lastError == nil { lastSuccessfulRefresh = now }
+    lastRefreshDuration = Date.now.timeIntervalSince(wallClock)
 
     let score = Int((recommendation.winner?.attractiveness ?? 0) * 100)
     let count = recommendation.ranked.count
+    let duration = String(format: "%.1fs", lastRefreshDuration ?? 0)
     logger.info(
-      "Refresh complete: \(session.rawValue) session, winner=\(recommendation.winnerID), score=\(score), indices=\(count), persisted=\(persisted)"
+      "Refresh complete: \(session.rawValue) session, winner=\(recommendation.winnerID), score=\(score), indices=\(count), persisted=\(persisted), duration=\(duration)"
     )
 
     // Guarantee the UI is never empty: if persistence failed (so the store read came back without this
