@@ -1,0 +1,156 @@
+import MeridianDesignSystem
+import MeridianModels
+import MeridianServices
+import SwiftUI
+
+/// A visual heat-map of all tracked indices, sorted by attractiveness. Each index is a tappable card
+/// whose accent intensity reflects its score — hot (high attractiveness) to cool (low). Gives users
+/// an instant sense of where value sits across the entire field at a glance.
+public struct MarketOverviewView: View {
+  @Environment(RecommendationStore.self) private var store
+
+  public init() {}
+
+  private var ranked: [IndexResult] {
+    store.today?.ranked ?? []
+  }
+
+  public var body: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: 18) {
+        SerifPageHeader(
+          LocalizedStringKey(String(localized: "Market Overview", bundle: .module)),
+          subtitle: LocalizedStringKey(
+            String(localized: "All indices ranked by attractiveness", bundle: .module)
+          )
+        )
+
+        if ranked.isEmpty {
+          Text("No scored data yet — pull to refresh on the Today screen.", bundle: .module)
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 60)
+        } else {
+          fieldSummary
+          heatGrid
+        }
+      }
+      .padding(.horizontal, 20)
+      .padding(.bottom, 32)
+    }
+    .appScreenBackground()
+    .navigationTitle(Text("Overview", bundle: .module))
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  // MARK: - Field summary
+
+  private var fieldSummary: some View {
+    let scores = ranked.map(\.attractiveness)
+    let avg = scores.reduce(0, +) / Double(max(scores.count, 1))
+    let best = scores.max() ?? 0
+    let worst = scores.min() ?? 0
+
+    return HStack(spacing: 12) {
+      summaryPill(
+        label: Text("Best", bundle: .module),
+        value: "\(Int((best * 100).rounded()))",
+        color: .appPositive
+      )
+      summaryPill(
+        label: Text("Avg", bundle: .module),
+        value: "\(Int((avg * 100).rounded()))",
+        color: .appTeal
+      )
+      summaryPill(
+        label: Text("Worst", bundle: .module),
+        value: "\(Int((worst * 100).rounded()))",
+        color: .appCaution
+      )
+    }
+    .frame(maxWidth: .infinity)
+  }
+
+  private func summaryPill(label: Text, value: String, color: Color) -> some View {
+    VStack(spacing: 4) {
+      Text(value)
+        .font(.appNumber(22, weight: .bold))
+        .foregroundStyle(color)
+      label
+        .font(.system(.caption, design: .rounded).weight(.medium))
+        .foregroundStyle(.secondary)
+    }
+    .frame(maxWidth: .infinity)
+    .padding(.vertical, 12)
+    .background(
+      RoundedRectangle(cornerRadius: 14, style: .continuous)
+        .fill(color.opacity(0.08))
+    )
+  }
+
+  // MARK: - Heat grid
+
+  private let columns = [
+    GridItem(.flexible(), spacing: 12),
+    GridItem(.flexible(), spacing: 12),
+  ]
+
+  private var heatGrid: some View {
+    LazyVGrid(columns: columns, spacing: 12) {
+      ForEach(ranked) { result in
+        NavigationLink(value: RouterDestination.indexDetail(indexID: result.indexID)) {
+          heatCard(result)
+        }
+        .buttonStyle(.plain)
+      }
+    }
+  }
+
+  private func heatCard(_ result: IndexResult) -> some View {
+    let info = FeatureSupport.display(for: result.indexID)
+    let intensity = result.attractiveness
+    let cardColor = Color.appAccent.opacity(0.08 + intensity * 0.22)
+
+    return VStack(alignment: .leading, spacing: 6) {
+      HStack(spacing: 6) {
+        Text(info.flag)
+          .font(.system(size: 18))
+        Spacer()
+        Text("\(Int((result.attractiveness * 100).rounded()))")
+          .font(.appNumber(18, weight: .bold))
+          .foregroundStyle(Color.appInk)
+      }
+      Text(info.shortName)
+        .font(.system(.footnote, design: .serif).weight(.medium))
+        .foregroundStyle(Color.appInk.opacity(0.8))
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+      Text("#\(result.rank)")
+        .font(.system(.caption2, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appInk.opacity(0.5))
+    }
+    .padding(12)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(
+      RoundedRectangle(cornerRadius: 16, style: .continuous)
+        .fill(cardColor)
+    )
+    .overlay(
+      RoundedRectangle(cornerRadius: 16, style: .continuous)
+        .strokeBorder(Color.appInk.opacity(0.06), lineWidth: 1)
+    )
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(info.name), rank \(result.rank), score \(Int((result.attractiveness * 100).rounded()))")
+  }
+}
+
+#if DEBUG
+  #Preview {
+    PreviewHost {
+      NavigationStack {
+        MarketOverviewView()
+      }
+    }
+  }
+#endif

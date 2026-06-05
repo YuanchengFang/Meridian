@@ -4,6 +4,7 @@ import Foundation
 /// `NavigationStack` path; `Sendable` because it is a plain value passed across the UI.
 public enum RouterDestination: Hashable, Sendable {
   case indexDetail(indexID: String)
+  case marketOverview
   case methodology
   case history
   case settings

@@ -76,6 +76,11 @@ public struct TodayView: View {
         .buttonStyle(.circleIcon)
         .accessibilityLabel(Text("Share", bundle: .module))
       }
+      NavigationLink(value: RouterDestination.marketOverview) {
+        Image(systemName: "square.grid.2x2")
+      }
+      .buttonStyle(.circleIcon)
+      .accessibilityLabel(Text("Market Overview", bundle: .module))
       NavigationLink(value: RouterDestination.history) {
         Image(systemName: "clock.arrow.circlepath")
       }

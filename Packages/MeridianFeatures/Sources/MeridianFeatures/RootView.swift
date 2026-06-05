@@ -17,6 +17,8 @@ public struct RootView: View {
           switch destination {
           case let .indexDetail(indexID):
             IndexDetailView(indexID: indexID)
+          case .marketOverview:
+            MarketOverviewView()
           case .methodology:
             MethodologyView()
           case .history:
