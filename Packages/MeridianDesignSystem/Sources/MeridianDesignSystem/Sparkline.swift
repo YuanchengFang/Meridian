@@ -3,6 +3,7 @@ import SwiftUI
 /// A minimal line chart for a series of values (e.g. recent closes), drawn in the teal accent. No axes,
 /// no labels — purely a texture that hints at the recent path.
 public struct Sparkline: View {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   let values: [Double]
   let lineWidth: CGFloat
   @State private var drawProgress: CGFloat = 0
@@ -23,6 +24,10 @@ public struct Sparkline: View {
     }
     .accessibilityHidden(true)
     .onAppear {
+      if reduceMotion {
+        drawProgress = 1
+        return
+      }
       withAnimation(.easeOut(duration: 0.6)) {
         drawProgress = 1
       }

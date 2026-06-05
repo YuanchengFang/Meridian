@@ -3,6 +3,7 @@ import SwiftUI
 /// A circular gauge for a `0...1` Buy Attractiveness Score. Amber ring on a faint track, with the score
 /// rendered as a percentage in rounded numerals at the center.
 public struct AttractivenessGauge: View {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   let score: Double
   let diameter: CGFloat
   let lineWidth: CGFloat
@@ -45,13 +46,21 @@ public struct AttractivenessGauge: View {
     .accessibilityLabel(Text("Buy attractiveness", bundle: .module))
     .accessibilityValue(Text("\(scoreText) out of 100", bundle: .module))
     .onAppear {
-      withAnimation(.easeOut(duration: 0.8)) {
+      if reduceMotion {
         animatedScore = score
+      } else {
+        withAnimation(.easeOut(duration: 0.8)) {
+          animatedScore = score
+        }
       }
     }
     .onChange(of: score) { _, newValue in
-      withAnimation(.easeInOut(duration: 0.4)) {
+      if reduceMotion {
         animatedScore = newValue
+      } else {
+        withAnimation(.easeInOut(duration: 0.4)) {
+          animatedScore = newValue
+        }
       }
     }
   }
