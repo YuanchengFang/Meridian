@@ -32,6 +32,14 @@ public struct HistoryView: View {
     store.history.reversed().compactMap { $0.winner?.attractiveness }
   }
 
+  private var trendAccessibilityLabel: String {
+    guard let last = winnerScoreSeries.last,
+          let lo = winnerScoreSeries.min(),
+          let hi = winnerScoreSeries.max()
+    else { return "No trend data" }
+    return "Winner score trend: latest \(Int((last * 100).rounded())), low \(Int((lo * 100).rounded())), high \(Int((hi * 100).rounded())), over \(winnerScoreSeries.count) readings"
+  }
+
   private var trendOverviewCard: some View {
     VStack(alignment: .leading, spacing: 8) {
       Text("Winner score trend", bundle: .module)
@@ -42,6 +50,8 @@ public struct HistoryView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 14)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(trendAccessibilityLabel)
   }
 
   public var body: some View {
@@ -131,6 +141,9 @@ public struct HistoryView: View {
       }
     }
     .buttonStyle(.plain)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(run.session.timeLabel), \(info.name), score \(run.winner.map { "\(Int(($0.attractiveness * 100).rounded()))" } ?? "")")
+    .accessibilityHint(Text("Opens index detail", bundle: .module))
   }
 }
 

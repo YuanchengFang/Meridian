@@ -50,6 +50,9 @@ public struct TodayView: View {
     .toolbar { toolbarButtons }
     .refreshable {
       await store.refresh(session: nil, now: .now)
+      if store.lastError == nil {
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+      }
     }
   }
 
@@ -307,6 +310,8 @@ public struct TodayView: View {
         .font(.appHeadline)
         .foregroundStyle(Color.appInk)
     }
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(.isHeader)
   }
 
   private func dataFooter(today: Recommendation) -> some View {

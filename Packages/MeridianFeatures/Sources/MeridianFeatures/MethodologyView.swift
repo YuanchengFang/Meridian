@@ -91,6 +91,9 @@ public struct MethodologyView: View {
           .fixedSize(horizontal: false, vertical: true)
       }
     }
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("\(kind.title), weight \(Int((kind.defaultWeight * 100).rounded())) percent")
+    .accessibilityValue(kind.blurb)
   }
 
   private var convictionCard: some View {
