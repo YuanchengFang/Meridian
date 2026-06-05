@@ -65,6 +65,13 @@ public struct TodayView: View {
   @ToolbarContentBuilder
   private var toolbarButtons: some ToolbarContent {
     ToolbarItemGroup(placement: .topBarTrailing) {
+      if let today = store.today {
+        ShareLink(item: FeatureSupport.dailySummary(for: today)) {
+          Image(systemName: "square.and.arrow.up")
+        }
+        .buttonStyle(.circleIcon)
+        .accessibilityLabel(Text("Share", bundle: .module))
+      }
       NavigationLink(value: RouterDestination.history) {
         Image(systemName: "clock.arrow.circlepath")
       }

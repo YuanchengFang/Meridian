@@ -69,3 +69,22 @@ extension Date {
     formatted(.dateTime.year().month(.wide).day())
   }
 }
+
+extension FeatureSupport {
+  static func dailySummary(for recommendation: Recommendation) -> String {
+    guard let winner = recommendation.winner else { return "" }
+    let info = display(for: winner.indexID)
+    let score = Int((winner.attractiveness * 100).rounded())
+    let date = recommendation.date.editorialDay
+    let session = recommendation.session.label
+    var text = "Meridian · \(date) \(session)\n"
+    text += "\(info.flag) \(info.name) — \(score)/100\n"
+    if let factor = winner.leadingFactor {
+      text += factor.detail
+    }
+    if let change = recommendation.changeExplanation, change.changed {
+      text += "\nPick changed from \(display(for: change.fromIndexID).name)"
+    }
+    return text
+  }
+}
