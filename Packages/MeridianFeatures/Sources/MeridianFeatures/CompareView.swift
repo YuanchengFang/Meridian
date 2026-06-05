@@ -40,6 +40,22 @@ public struct CompareView: View {
     .appScreenBackground()
     .navigationTitle(Text("Compare", bundle: .module))
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar {
+      if let left = leftResult, let right = rightResult {
+        ShareLink(item: compareShareText(left: left, right: right)) {
+          Image(systemName: "square.and.arrow.up")
+        }
+        .buttonStyle(.circleIcon)
+      }
+    }
+  }
+
+  private func compareShareText(left: IndexResult, right: IndexResult) -> String {
+    let lInfo = FeatureSupport.display(for: leftID)
+    let rInfo = FeatureSupport.display(for: rightID)
+    let lScore = Int((left.attractiveness * 100).rounded())
+    let rScore = Int((right.attractiveness * 100).rounded())
+    return "\(lInfo.name) (\(lScore)) vs \(rInfo.name) (\(rScore)) — via Meridian"
   }
 
   // MARK: - Header
