@@ -61,6 +61,11 @@ enum FeatureSupport {
   static func price(_ value: Double) -> String {
     value.formatted(.number.precision(.fractionLength(0)).grouping(.automatic))
   }
+
+  /// Attractiveness score as an integer (0...100) — e.g. `0.72` → `72`.
+  static func scoreInt(_ attractiveness: Double) -> Int {
+    Int((attractiveness * 100).rounded())
+  }
 }
 
 extension Date {
