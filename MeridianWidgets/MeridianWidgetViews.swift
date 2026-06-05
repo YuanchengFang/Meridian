@@ -120,7 +120,10 @@ private struct MediumWidget: View {
           .font(.system(.footnote, design: .serif))
           .foregroundStyle(Color.appInk.opacity(0.75))
           .lineLimit(2)
-        StalenessLabel(asOf: snapshot.asOf)
+        HStack(spacing: 6) {
+          ConvictionBadge(snapshot.conviction)
+          StalenessLabel(asOf: snapshot.asOf)
+        }
       }
       Spacer(minLength: 0)
     }
