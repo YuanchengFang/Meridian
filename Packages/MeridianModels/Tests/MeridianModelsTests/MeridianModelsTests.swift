@@ -130,6 +130,15 @@ struct MeridianModelsTests {
     #expect(!MarketHours.isAnyMarketOpen(at: saturday))
   }
 
+  @Test("All FactorKind cases have non-empty title and blurb")
+  func factorKindMetadata() {
+    for kind in FactorKind.allCases {
+      #expect(!kind.title.isEmpty, "\(kind) has empty title")
+      #expect(!kind.blurb.isEmpty, "\(kind) has empty blurb")
+      #expect(!kind.systemImage.isEmpty, "\(kind) has empty systemImage")
+    }
+  }
+
   @Test("MarketHours detects weekday business hours as open")
   func marketHoursWeekday() throws {
     var cal = Calendar(identifier: .gregorian)
