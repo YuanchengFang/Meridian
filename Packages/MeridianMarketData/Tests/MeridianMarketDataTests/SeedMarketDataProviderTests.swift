@@ -128,6 +128,15 @@ struct SeedMarketDataProviderTests {
     #expect(diffCount > 0, "At least some indices should have different morning/afternoon prices")
   }
 
+  @Test("FundamentalsReference has entries for all seed indices")
+  func fundamentalsForAllSeed() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    for entry in seed.indices {
+      let ref = FundamentalsReference.lookup(entry.indexID)
+      #expect(ref.tenYearYield > 0, "\(entry.indexID) should have non-zero 10y yield")
+    }
+  }
+
   @Test("All seed entries have non-empty indexID")
   func seedEntryIDs() throws {
     let seed = try SeedMarketDataProvider.loadSeed()
