@@ -866,6 +866,23 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func rankOrderIsStrictlyIncreasing() {
+  let snaps = [
+    snapshot("a", cape: 10, dividendYield: 0.04, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    snapshot("b", cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    snapshot("c", cape: 30, dividendYield: 0.01, tenYearYield: 0.04, tenYearYieldPrior: 0.041),
+  ]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("a"), index("b"), index("c")], snapshots: snaps
+  )
+  for i in 1 ..< rec.ranked.count {
+    #expect(rec.ranked[i - 1].attractiveness >= rec.ranked[i].attractiveness)
+    #expect(rec.ranked[i - 1].rank < rec.ranked[i].rank)
+  }
+}
+
+@Test
 func scoreWithAllFactorsMissingHasZeroAttractiveness() {
   let result = RecommendationEngine.score(
     index: index("x"),
