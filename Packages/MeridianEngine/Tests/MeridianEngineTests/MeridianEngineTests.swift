@@ -630,10 +630,17 @@ func incomeOmittedForZeroDividend() {
 }
 
 @Test
-func allFactorsContributionsPositive() throws {
+func allFactorsContributionsPositive() {
   let result = RecommendationEngine.score(
     index: index("x"),
-    snapshot: snapshot("x", price: 102, cape: 18, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.032)
+    snapshot: snapshot(
+      "x",
+      price: 102,
+      cape: 18,
+      dividendYield: 0.03,
+      tenYearYield: 0.03,
+      tenYearYieldPrior: 0.032
+    )
   )
   for factor in result.factors {
     #expect(factor.contribution >= 0, "\(factor.kind) has negative contribution")
@@ -645,7 +652,7 @@ func allFactorsContributionsPositive() throws {
 func winnerMarginEqualsFirstMinusSecond() {
   let snaps = [
     snapshot("a", cape: 15, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
-    snapshot("b", cape: 25, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    snapshot("b", cape: 25, dividendYield: 0.01, tenYearYield: 0.02, tenYearYieldPrior: 0.022)
   ]
   let rec = RecommendationEngine.recommend(
     date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
@@ -687,7 +694,7 @@ func attractivenessAlwaysInUnitRange() {
   let extremeSnaps = [
     snapshot("x", price: 1000, cape: 5, dividendYield: 0.08, tenYearYield: 0.01, tenYearYieldPrior: 0.05),
     snapshot("x", price: 50, cape: 50, dividendYield: 0.001, tenYearYield: 0.08, tenYearYieldPrior: 0.02),
-    snapshot("x", price: 102, cape: 20, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.03),
+    snapshot("x", price: 102, cape: 20, dividendYield: 0.03, tenYearYield: 0.03, tenYearYieldPrior: 0.03)
   ]
   for snap in extremeSnaps {
     let result = RecommendationEngine.score(index: index("x"), snapshot: snap)
