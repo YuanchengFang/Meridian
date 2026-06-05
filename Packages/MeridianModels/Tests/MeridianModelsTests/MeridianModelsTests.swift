@@ -278,6 +278,13 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex shortName is non-empty for all catalog entries")
+  func catalogShortNames() {
+    for index in MarketIndex.catalog {
+      #expect(!index.shortName.isEmpty, "\(index.id) has empty shortName")
+    }
+  }
+
   @Test("MarketIndex symbols are non-empty and uppercase-ish")
   func catalogSymbols() {
     for index in MarketIndex.catalog {
