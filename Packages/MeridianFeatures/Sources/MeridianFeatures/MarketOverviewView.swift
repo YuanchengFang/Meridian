@@ -8,11 +8,14 @@ import SwiftUI
 /// an instant sense of where value sits across the entire field at a glance.
 public struct MarketOverviewView: View {
   @Environment(RecommendationStore.self) private var store
+  @State private var selectedRegion: Region?
 
   public init() {}
 
   private var ranked: [IndexResult] {
-    store.today?.ranked ?? []
+    let all = store.today?.ranked ?? []
+    guard let region = selectedRegion else { return all }
+    return all.filter { MarketIndex.named($0.indexID)?.region == region }
   }
 
   public var body: some View {
@@ -25,13 +28,14 @@ public struct MarketOverviewView: View {
           )
         )
 
-        if ranked.isEmpty {
+        if (store.today?.ranked ?? []).isEmpty {
           Text("No scored data yet — pull to refresh on the Today screen.", bundle: .module)
             .font(.callout)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 60)
         } else {
+          regionFilter
           fieldSummary
           heatGrid
         }
@@ -42,6 +46,38 @@ public struct MarketOverviewView: View {
     .appScreenBackground()
     .navigationTitle(Text("Overview", bundle: .module))
     .navigationBarTitleDisplayMode(.inline)
+  }
+
+  // MARK: - Region filter
+
+  private var regionFilter: some View {
+    ScrollView(.horizontal, showsIndicators: false) {
+      HStack(spacing: 8) {
+        filterChip(label: "All", region: nil)
+        ForEach(Region.allCases, id: \.self) { region in
+          filterChip(label: region.flag, region: region)
+        }
+      }
+    }
+  }
+
+  private func filterChip(label: String, region: Region?) -> some View {
+    let isSelected = selectedRegion == region
+    return Button {
+      withAnimation(.easeInOut(duration: 0.2)) {
+        selectedRegion = region
+      }
+    } label: {
+      Text(label)
+        .font(.system(.footnote, design: .rounded).weight(.semibold))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .background(
+          Capsule(style: .continuous)
+            .fill(isSelected ? Color.appAccent : Color.appChip)
+        )
+        .foregroundStyle(isSelected ? .white : Color.appInk)
+    }
   }
 
   // MARK: - Field summary
