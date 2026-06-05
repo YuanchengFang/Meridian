@@ -39,6 +39,7 @@ struct MeridianApp: App {
         // Set store LAST so the view tree only switches to RootView after data is ready.
         // Setting it earlier would cancel this .task via a view-identity change.
         store = s
+        SpotlightIndexer.indexCatalog()
 
         // Defer notification prompt slightly so the user sees the app first
         let notifications = NotificationScheduler()
