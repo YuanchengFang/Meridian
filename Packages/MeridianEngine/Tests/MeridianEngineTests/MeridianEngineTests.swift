@@ -866,6 +866,19 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func recommendDateAndSessionArePassedThrough() {
+  let date = Date(timeIntervalSince1970: 86400)
+  let generatedAt = Date(timeIntervalSince1970: 86401)
+  let rec = RecommendationEngine.recommend(
+    date: date, session: .afternoon, generatedAt: generatedAt,
+    indices: [index("x")], snapshots: [snapshot("x", cape: 20)]
+  )
+  #expect(rec.date == date)
+  #expect(rec.session == .afternoon)
+  #expect(rec.generatedAt == generatedAt)
+}
+
+@Test
 func recommendWinnerHasRankOne() {
   let snaps = [
     snapshot("a", cape: 10, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
