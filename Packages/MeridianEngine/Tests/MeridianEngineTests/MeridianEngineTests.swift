@@ -1,4 +1,5 @@
 import Foundation
+import MeridianMarketData
 import MeridianModels
 import Testing
 @testable import MeridianEngine
@@ -711,4 +712,27 @@ func provenancePassedThrough() {
   #expect(RecommendationEngine.score(index: index("x"), snapshot: liveSnap).provenance == .live)
   #expect(RecommendationEngine.score(index: index("x"), snapshot: cachedSnap).provenance == .cached)
   #expect(RecommendationEngine.score(index: index("x"), snapshot: seedSnap).provenance == .seed)
+}
+
+// MARK: - Full catalog regression guard
+
+@Test
+func fullCatalogScoringFromSeed() async throws {
+  let provider = SeedMarketDataProvider()
+  let date = Date(timeIntervalSince1970: 1_748_476_800)
+  let snapshots = try await provider.snapshots(for: .morning, on: date)
+  let rec = RecommendationEngine.recommend(
+    date: date, session: .morning, generatedAt: date,
+    indices: MarketIndex.catalog, snapshots: snapshots
+  )
+  #expect(rec.ranked.count == 18)
+  #expect(rec.winnerID.isEmpty == false)
+  #expect(rec.winnerMargin >= 0)
+  for result in rec.ranked {
+    #expect(result.attractiveness >= 0)
+    #expect(result.attractiveness <= 1)
+    #expect(!result.factors.isEmpty)
+    #expect(result.rank >= 1)
+    #expect(result.rank <= 18)
+  }
 }

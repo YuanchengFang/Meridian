@@ -11,7 +11,8 @@ let package = Package(
     .library(name: "MeridianEngine", targets: ["MeridianEngine"])
   ],
   dependencies: [
-    .package(path: "../MeridianModels")
+    .package(path: "../MeridianModels"),
+    .package(path: "../MeridianMarketData"),
   ],
   targets: [
     .target(
@@ -22,7 +23,11 @@ let package = Package(
     ),
     .testTarget(
       name: "MeridianEngineTests",
-      dependencies: ["MeridianEngine", .product(name: "MeridianModels", package: "MeridianModels")],
+      dependencies: [
+        "MeridianEngine",
+        .product(name: "MeridianModels", package: "MeridianModels"),
+        .product(name: "MeridianMarketData", package: "MeridianMarketData"),
+      ],
       swiftSettings: [.swiftLanguageMode(.v6)]
     )
   ]
