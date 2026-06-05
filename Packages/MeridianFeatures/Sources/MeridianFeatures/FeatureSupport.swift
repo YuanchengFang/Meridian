@@ -85,7 +85,10 @@ extension FeatureSupport {
         : String(localized: "The field is generous today — one index stands tall.", bundle: .module)
     } else if avg > 0.55 {
       return isMorning
-        ? String(localized: "A measured morning. Pockets of value, if you know where to look.", bundle: .module)
+        ? String(
+          localized: "A measured morning. Pockets of value, if you know where to look.",
+          bundle: .module
+        )
         : String(localized: "Quiet conviction. The numbers tilt gently in one direction.", bundle: .module)
     } else if avg < 0.40 {
       return String(localized: "The field is priced for optimism. Tread carefully.", bundle: .module)
