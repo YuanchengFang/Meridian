@@ -278,6 +278,12 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("MarketIndex id property matches init parameter")
+  func marketIndexIdInit() {
+    let idx = MarketIndex(id: "test123", symbol: "T", name: "Test", shortName: "T", region: .china, currency: "CNY", valuationReference: .init(capeMean: 1, capeStandardDeviation: 1, peMean: 1, peStandardDeviation: 1))
+    #expect(idx.id == "test123")
+  }
+
   @Test("ChangeExplanation changed is true when IDs differ")
   func changedTrueWhenDifferent() {
     let change = ChangeExplanation(changed: true, fromIndexID: "a", toIndexID: "b", drivers: [], conviction: .high, risks: [], summary: "")
