@@ -9,6 +9,7 @@ import SwiftUI
 public struct TodayView: View {
   @Environment(RecommendationStore.self) private var store
   @Environment(Router.self) private var router
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var showFullRanking = false
 
   public init() {}
@@ -43,7 +44,7 @@ public struct TodayView: View {
       .padding(.horizontal, 20)
       .padding(.bottom, 32)
     }
-    .animation(.easeInOut(duration: 0.3), value: store.today?.id)
+    .animation(reduceMotion ? nil : .easeInOut(duration: 0.3), value: store.today?.id)
     .appScreenBackground()
     .navigationTitle("")
     .navigationBarTitleDisplayMode(.inline)
