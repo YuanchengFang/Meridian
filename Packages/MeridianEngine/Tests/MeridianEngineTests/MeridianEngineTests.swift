@@ -830,6 +830,41 @@ func valuationUnchangedRiskFlagWhenValuationStatic() {
   }
 }
 
+@Test
+func trendFactorPeaksAtExactly2PercentExtension() throws {
+  let atPeak = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 102))
+  let slightly = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 103))
+  let peak = try #require(atPeak.factor(.trend)?.value)
+  let off = try #require(slightly.factor(.trend)?.value)
+  #expect(peak > off)
+  #expect(approx(peak, 1.0))
+}
+
+@Test
+func riskPremiumClampedAtZeroAndOne() throws {
+  let veryNeg = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 5, tenYearYield: 0.10)
+  )
+  #expect(try #require(veryNeg.factor(.riskPremium)?.value) == 0 || veryNeg.factor(.riskPremium)!.value >= 0)
+
+  let veryPos = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 50, tenYearYield: 0.001)
+  )
+  #expect(try #require(veryPos.factor(.riskPremium)?.value) <= 1)
+}
+
+@Test
+func emptyIndicesProducesEmptyWinnerID() {
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [], snapshots: []
+  )
+  #expect(rec.winnerID == "")
+  #expect(rec.ranked.isEmpty)
+}
+
 // MARK: - Full catalog regression guard
 
 @Test
