@@ -866,6 +866,14 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreWithCapeAndBondProducesTwoFactors() {
+  let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", history: [], cape: 20, tenYearYield: 0.03))
+  #expect(result.factor(.valuation) != nil)
+  #expect(result.factor(.riskPremium) != nil)
+  #expect(result.factors.count == 2)
+}
+
+@Test
 func scoreWithTrendOnlyProducesOneFactor() {
   let result = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 102))
   #expect(result.factor(.trend) != nil)
