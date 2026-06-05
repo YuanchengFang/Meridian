@@ -153,6 +153,15 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func lastRefreshDurationIsRecorded() async {
+    let store = RecommendationStore.preview()
+    #expect(store.lastRefreshDuration == nil)
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(store.lastRefreshDuration != nil)
+    #expect(store.lastRefreshDuration! >= 0)
+  }
+
+  @Test
   func fieldAverageAndSpreadComputedCorrectly() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
