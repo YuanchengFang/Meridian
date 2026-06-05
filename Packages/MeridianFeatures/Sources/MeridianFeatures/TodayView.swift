@@ -255,10 +255,19 @@ public struct TodayView: View {
     HStack(alignment: .top, spacing: 10) {
       Image(systemName: "wifi.slash")
         .foregroundStyle(Color.appCaution)
-      Text(message)
-        .font(.footnote)
-        .foregroundStyle(Color.appInk.opacity(0.8))
-        .fixedSize(horizontal: false, vertical: true)
+      VStack(alignment: .leading, spacing: 4) {
+        Text(message)
+          .font(.footnote)
+          .foregroundStyle(Color.appInk.opacity(0.8))
+          .fixedSize(horizontal: false, vertical: true)
+        Button {
+          Task { await store.refresh(session: nil, now: .now) }
+        } label: {
+          Text("Retry", bundle: .module)
+            .font(.system(.footnote, design: .rounded).weight(.semibold))
+        }
+        .foregroundStyle(Color.appTeal)
+      }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .padding(12)

@@ -24,6 +24,8 @@ public final class RecommendationStore {
   public private(set) var isRefreshing: Bool
   /// A human-readable description of the last failure, or `nil` when the last run succeeded.
   public private(set) var lastError: String?
+  /// The last successful refresh time, for the UI to show data freshness.
+  public private(set) var lastSuccessfulRefresh: Date?
 
   private let store: MeridianStore
   private let provider: MarketDataProviding
@@ -113,6 +115,7 @@ public final class RecommendationStore {
 
     attachChangeExplanationIfPossible(on: now)
     reloadState(now: now)
+    if lastError == nil { lastSuccessfulRefresh = now }
 
     // Guarantee the UI is never empty: if persistence failed (so the store read came back without this
     // run), publish the freshly computed recommendation straight from memory.
