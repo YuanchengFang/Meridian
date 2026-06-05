@@ -122,4 +122,13 @@ struct RecommendationStoreTests {
     let summary = store.provenanceSummary
     #expect(summary.live + summary.cached + summary.seed > 0)
   }
+
+  @Test
+  func lastSuccessfulRefreshSetOnSuccess() async {
+    let store = RecommendationStore.preview()
+    let now = instant(hour: 10, minute: 0)
+    await store.refresh(session: .morning, now: now)
+
+    #expect(store.lastSuccessfulRefresh == now)
+  }
 }
