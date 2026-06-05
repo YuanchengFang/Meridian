@@ -99,12 +99,25 @@ public struct IndexDetailView: View {
     .padding(.top, 4)
   }
 
+  private var previousRank: Int? {
+    guard store.history.count > 1 else { return nil }
+    return store.history.dropFirst().first?.ranked.first { $0.indexID == indexID }?.rank
+  }
+
   private func summaryCard(_ result: IndexResult) -> some View {
     HStack(alignment: .center, spacing: 16) {
       VStack(alignment: .leading, spacing: 8) {
-        Text("Rank #\(result.rank)", bundle: .module)
-          .font(.appHeadline)
-          .foregroundStyle(Color.appInk)
+        HStack(spacing: 6) {
+          Text("Rank #\(result.rank)", bundle: .module)
+            .font(.appHeadline)
+            .foregroundStyle(Color.appInk)
+          if let prev = previousRank, prev != result.rank {
+            let delta = prev - result.rank
+            Text(delta > 0 ? "↑\(delta)" : "↓\(abs(delta))")
+              .font(.system(.caption, design: .rounded).weight(.bold))
+              .foregroundStyle(delta > 0 ? Color.appPositive : Color.appCaution)
+          }
+        }
         ProvenanceChip(provenance: result.provenance)
       }
       Spacer(minLength: 8)
