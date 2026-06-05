@@ -31,8 +31,11 @@ public struct TodayView: View {
         }
 
         if let today = store.today, let winner = today.winner {
-          heroCard(today: today, winner: winner)
-            .transition(.opacity.combined(with: .move(edge: .bottom)))
+          NavigationLink(value: RouterDestination.indexDetail(indexID: winner.indexID)) {
+            heroCard(today: today, winner: winner)
+          }
+          .buttonStyle(.plain)
+          .transition(.opacity.combined(with: .move(edge: .bottom)))
           if let insight = FeatureSupport.fieldInsight(for: today) {
             insightBanner(insight)
           }
