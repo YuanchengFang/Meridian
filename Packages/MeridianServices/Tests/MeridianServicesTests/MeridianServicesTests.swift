@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func previewStoreHasZeroDebounce() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    await store.refresh(session: .afternoon, now: instant(hour: 14, minute: 30))
+    #expect(store.history.count >= 2)
+  }
+
+  @Test
   func refreshPopulatesProvenanceSummary() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
