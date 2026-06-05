@@ -278,6 +278,25 @@ struct MeridianModelsTests {
     #expect(regions.count >= 5)
   }
 
+  @Test("ChangeExplanation summary is a String")
+  func changeExplanationSummaryType() {
+    let change = ChangeExplanation(
+      changed: false, fromIndexID: "a", toIndexID: "a",
+      drivers: [], conviction: .moderate, risks: [], summary: "test summary"
+    )
+    #expect(change.summary == "test summary")
+  }
+
+  @Test("IndexResult factor lookup returns nil for missing kind")
+  func factorLookupMissing() {
+    let result = IndexResult(indexID: "x", attractiveness: 0.5, factors: [
+      FactorScore(kind: .valuation, value: 0.7, weight: 0.35, detail: ""),
+    ], rank: 1, provenance: .seed)
+    #expect(result.factor(.valuation) != nil)
+    #expect(result.factor(.trend) == nil)
+    #expect(result.factor(.macro) == nil)
+  }
+
   @Test("Conviction downgraded from high returns moderate")
   func convictionDowngrade() {
     #expect(Conviction.high != .low)
