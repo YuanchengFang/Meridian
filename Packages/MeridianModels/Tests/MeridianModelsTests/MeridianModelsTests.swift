@@ -156,8 +156,10 @@ struct MeridianModelsTests {
     }
   }
 
-  @Test("All Region cases have non-empty displayName and flag")
+  @Test("All Region cases have non-empty displayName and unique flag")
   func regionMetadata() {
+    let flags = Region.allCases.map(\.flag)
+    #expect(Set(flags).count == flags.count, "Flags must be unique")
     for region in Region.allCases {
       #expect(!region.displayName.isEmpty)
       #expect(!region.flag.isEmpty)
