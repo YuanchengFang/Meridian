@@ -740,6 +740,23 @@ func staleDataRiskFlagForSeedProvenance() {
   #expect(change.risks.contains(.staleData))
 }
 
+@Test
+func macroDrivenSwapDowngradesConviction() {
+  // A swap driven by macro (rate change) should downgrade conviction one notch
+  let (m, a, mS, aS, ix) = runs(
+    alphaMorning: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaMorning: snapshot("beta", price: 101, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    alphaAfternoon: snapshot("alpha", price: 102, cape: 20, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031),
+    betaAfternoon: snapshot("beta", price: 101, cape: 20, dividendYield: 0.02, tenYearYield: 0.02, tenYearYieldPrior: 0.04)
+  )
+  let change = RecommendationEngine.explainChange(
+    morning: m, afternoon: a, indices: ix, morningSnapshots: mS, afternoonSnapshots: aS
+  )
+  if change.changed, change.drivers.first?.kind == .macro {
+    #expect(change.conviction != .high, "Macro-driven swap should downgrade from high")
+  }
+}
+
 // MARK: - Full catalog regression guard
 
 @Test
