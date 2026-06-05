@@ -123,7 +123,7 @@ public struct FactorRadar: View {
       FactorScore(kind: .riskPremium, value: 0.85, weight: 0.25, detail: ""),
       FactorScore(kind: .trend, value: 0.95, weight: 0.20, detail: ""),
       FactorScore(kind: .income, value: 0.45, weight: 0.10, detail: ""),
-      FactorScore(kind: .macro, value: 0.60, weight: 0.10, detail: ""),
+      FactorScore(kind: .macro, value: 0.60, weight: 0.10, detail: "")
     ])
     .padding(40)
     .background(Color.appBackground)
