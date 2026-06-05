@@ -876,12 +876,38 @@ func engineConstantsAreConsistent() {
 
 @Test
 func unchangedExplanationSummaryContainsStillFavours() {
-  let snap = snapshot("alpha", price: 102, cape: 19, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
-  let snap2 = snapshot("beta", price: 101, cape: 21, dividendYield: 0.02, tenYearYield: 0.03, tenYearYieldPrior: 0.031)
+  let snap = snapshot(
+    "alpha",
+    price: 102,
+    cape: 19,
+    dividendYield: 0.02,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.031
+  )
+  let snap2 = snapshot(
+    "beta",
+    price: 101,
+    cape: 21,
+    dividendYield: 0.02,
+    tenYearYield: 0.03,
+    tenYearYieldPrior: 0.031
+  )
   let indices = [index("alpha"), index("beta")]
   let day = Date(timeIntervalSince1970: 0)
-  let m = RecommendationEngine.recommend(date: day, session: .morning, generatedAt: day, indices: indices, snapshots: [snap, snap2])
-  let a = RecommendationEngine.recommend(date: day, session: .afternoon, generatedAt: day, indices: indices, snapshots: [snap, snap2])
+  let m = RecommendationEngine.recommend(
+    date: day,
+    session: .morning,
+    generatedAt: day,
+    indices: indices,
+    snapshots: [snap, snap2]
+  )
+  let a = RecommendationEngine.recommend(
+    date: day,
+    session: .afternoon,
+    generatedAt: day,
+    indices: indices,
+    snapshots: [snap, snap2]
+  )
   let change = RecommendationEngine.explainChange(
     morning: m, afternoon: a, indices: indices,
     morningSnapshots: ["alpha": snap, "beta": snap2],
