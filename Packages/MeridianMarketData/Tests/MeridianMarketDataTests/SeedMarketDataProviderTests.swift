@@ -59,4 +59,35 @@ struct SeedMarketDataProviderTests {
     #expect(comps.hour == RunSession.afternoon.scheduledHour)
     #expect(comps.minute == RunSession.afternoon.scheduledMinute)
   }
+
+  @Test("Every seed index has at least 200 close history entries for trend factor")
+  func seedHistoryLength() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    for entry in seed.indices {
+      #expect(
+        entry.closeHistory.count >= 200,
+        "\(entry.indexID) has only \(entry.closeHistory.count) history entries (need >= 200)"
+      )
+    }
+  }
+
+  @Test("Seed index IDs match the catalog exactly — no extras, no missing")
+  func seedCatalogAlignment() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    let seededIDs = Set(seed.indices.map(\.indexID))
+    let catalogIDs = Set(MarketIndex.catalog.map(\.id))
+    let missing = catalogIDs.subtracting(seededIDs)
+    let extra = seededIDs.subtracting(catalogIDs)
+    #expect(missing.isEmpty, "Catalog indices missing from seed: \(missing)")
+    #expect(extra.isEmpty, "Seed indices not in catalog: \(extra)")
+  }
+
+  @Test("Seed prices are positive and reasonable")
+  func seedPricesValid() throws {
+    let seed = try SeedMarketDataProvider.loadSeed()
+    for entry in seed.indices {
+      #expect(entry.morning.price > 0, "\(entry.indexID) morning price must be positive")
+      #expect(entry.afternoon.price > 0, "\(entry.indexID) afternoon price must be positive")
+    }
+  }
 }
