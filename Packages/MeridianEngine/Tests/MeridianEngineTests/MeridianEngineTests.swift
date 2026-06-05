@@ -866,6 +866,14 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func scoreResultProvenanceMatchesInput() {
+  let liveResult = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20, provenance: .live))
+  #expect(liveResult.provenance == .live)
+  let seedResult = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", cape: 20, provenance: .seed))
+  #expect(seedResult.provenance == .seed)
+}
+
+@Test
 func scoreResultHasCorrectIndexID() {
   let result = RecommendationEngine.score(index: index("myindex"), snapshot: snapshot("myindex", cape: 20))
   #expect(result.indexID == "myindex")
