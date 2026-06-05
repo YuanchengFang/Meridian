@@ -81,6 +81,10 @@ targets:
           - fetch
         BGTaskSchedulerPermittedIdentifiers:
           - com.fyc.meridian.refresh
+        CFBundleURLTypes:
+          - CFBundleURLName: com.fyc.meridian
+            CFBundleURLSchemes:
+              - meridian
         ITSAppUsesNonExemptEncryption: false
         NSUserNotificationsUsageDescription: Meridian sends you a gentle nudge twice a day when a fresh read on the markets is ready.
 
