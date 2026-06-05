@@ -29,6 +29,7 @@ public struct CompareView: View {
         header
         if let left = leftResult, let right = rightResult {
           scoreComparison(left: left, right: right)
+          radarOverlay(left: left, right: right)
           factorComparison(left: left, right: right)
         }
       }
@@ -88,6 +89,29 @@ public struct CompareView: View {
         .foregroundStyle(.secondary)
     }
     .frame(maxWidth: .infinity)
+  }
+
+  // MARK: - Radar overlay
+
+  private func radarOverlay(left: IndexResult, right: IndexResult) -> some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text("Shape comparison", bundle: .module)
+        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+        .foregroundStyle(Color.appInk.opacity(0.7))
+      HStack(spacing: 12) {
+        Circle().fill(Color.appTeal).frame(width: 8, height: 8)
+        Text(FeatureSupport.display(for: leftID).shortName)
+          .font(.caption)
+          .foregroundStyle(.secondary)
+        Circle().fill(Color.appCaution.opacity(0.5)).frame(width: 8, height: 8)
+        Text(FeatureSupport.display(for: rightID).shortName)
+          .font(.caption)
+          .foregroundStyle(.secondary)
+      }
+      FactorRadar(factors: left.factors, comparison: right.factors, diameter: 200)
+        .frame(maxWidth: .infinity)
+    }
+    .softCard(padding: 18)
   }
 
   // MARK: - Factor-by-factor

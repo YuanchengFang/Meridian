@@ -5,15 +5,22 @@ import SwiftUI
 /// attractiveness; spiky shapes reveal which factors pull weight.
 public struct FactorRadar: View {
   let factors: [FactorScore]
+  let comparison: [FactorScore]?
   let diameter: CGFloat
 
-  public init(factors: [FactorScore], diameter: CGFloat = 180) {
+  public init(factors: [FactorScore], comparison: [FactorScore]? = nil, diameter: CGFloat = 180) {
     self.factors = factors
+    self.comparison = comparison
     self.diameter = diameter
   }
 
   private var sorted: [FactorScore] {
     FactorKind.allCases.compactMap { kind in factors.first { $0.kind == kind } }
+  }
+
+  private var sortedComparison: [FactorScore] {
+    guard let comparison else { return [] }
+    return FactorKind.allCases.compactMap { kind in comparison.first { $0.kind == kind } }
   }
 
   public var body: some View {
@@ -45,6 +52,24 @@ public struct FactorRadar: View {
         context.stroke(axis, with: .color(Color.appInk.opacity(0.06)), lineWidth: 0.5)
       }
 
+      // Comparison shape (dashed, amber)
+      let compItems = sortedComparison
+      if !compItems.isEmpty {
+        var compShape = Path()
+        for (i, factor) in compItems.enumerated() {
+          let angle = Double(i) * step - .pi / 2
+          let pt = CGPoint(
+            x: center.x + cos(angle) * radius * factor.value,
+            y: center.y + sin(angle) * radius * factor.value
+          )
+          if i == 0 { compShape.move(to: pt) } else { compShape.addLine(to: pt) }
+        }
+        compShape.closeSubpath()
+        context.fill(compShape, with: .color(Color.appCaution.opacity(0.08)))
+        context.stroke(compShape, with: .color(Color.appCaution.opacity(0.5)), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+      }
+
+      // Primary shape (solid, teal)
       var shape = Path()
       for (i, factor) in items.enumerated() {
         let angle = Double(i) * step - .pi / 2
