@@ -72,7 +72,10 @@ extension Date {
 
 extension FeatureSupport {
   /// Identifies indices whose rank has improved over recent runs.
-  static func trendingUp(in history: [Recommendation], limit: Int = 3) -> [(indexID: String, improvement: Int)] {
+  static func trendingUp(in history: [Recommendation], limit: Int = 3) -> [(
+    indexID: String,
+    improvement: Int
+  )] {
     guard history.count >= 2 else { return [] }
     let latest = history[0]
     let previous = history[min(history.count - 1, 3)]
