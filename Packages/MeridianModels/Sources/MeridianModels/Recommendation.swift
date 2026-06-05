@@ -88,4 +88,18 @@ public struct Recommendation: Codable, Sendable, Hashable, Identifiable {
     guard let w = winner, let r = runnerUp else { return 0 }
     return w.attractiveness - r.attractiveness
   }
+
+  /// The spread between the highest and lowest attractiveness in the field.
+  public var fieldSpread: Double {
+    guard let best = ranked.first?.attractiveness,
+          let worst = ranked.last?.attractiveness
+    else { return 0 }
+    return best - worst
+  }
+
+  /// The average attractiveness across all scored indices.
+  public var fieldAverage: Double {
+    guard !ranked.isEmpty else { return 0 }
+    return ranked.reduce(0.0) { $0 + $1.attractiveness } / Double(ranked.count)
+  }
 }
