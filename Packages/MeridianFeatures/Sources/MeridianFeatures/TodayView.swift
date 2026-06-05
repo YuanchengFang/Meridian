@@ -251,6 +251,13 @@ public struct TodayView: View {
           )
         }
         .buttonStyle(.plain)
+        .contextMenu {
+          if result.indexID != today.winnerID {
+            NavigationLink(value: RouterDestination.compare(leftID: today.winnerID, rightID: result.indexID)) {
+              Label("Compare with #1", systemImage: "arrow.left.arrow.right")
+            }
+          }
+        }
         if result.id != visible.last?.id {
           Divider().overlay(Color.appInk.opacity(0.06))
         }
