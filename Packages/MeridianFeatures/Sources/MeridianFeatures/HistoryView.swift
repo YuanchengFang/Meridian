@@ -78,6 +78,12 @@ public struct HistoryView: View {
     }
     .frame(maxWidth: .infinity, alignment: .leading)
     .softCard(padding: 14)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(
+      "Most picked: " + Array(top3).map { id, count in
+        "\(FeatureSupport.display(for: id).name) \(count) times"
+      }.joined(separator: ", ")
+    )
   }
 
   public var body: some View {
