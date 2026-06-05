@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func storePreviewFactoryReturnsNonNil() {
+    let store = RecommendationStore.preview()
+    #expect(store.today == nil)
+    #expect(store.history.isEmpty)
+    #expect(store.isRefreshing == true)
+  }
+
+  @Test
   func widgetBridgeReadReturnsNilWhenEmpty() {
     let defaults = UserDefaults(suiteName: WidgetSnapshot.appGroupSuite)
     defaults?.removeObject(forKey: WidgetSnapshot.defaultsKey)
