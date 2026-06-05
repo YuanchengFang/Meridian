@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func morningPropertySetAfterMorningRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(store.morning != nil)
+    #expect(store.morning?.session == .morning)
+  }
+
+  @Test
   func latestSnapshotsPopulatedOnRefresh() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
