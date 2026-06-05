@@ -126,7 +126,18 @@ public struct TodayView: View {
               .lineLimit(2)
               .minimumScaleFactor(0.8)
           }
-          ConvictionBadge(FeatureSupport.conviction(for: today))
+          HStack(spacing: 8) {
+            ConvictionBadge(FeatureSupport.conviction(for: today))
+            let streak = FeatureSupport.winnerStreak(history: store.history, currentWinnerID: today.winnerID)
+            if streak > 1 {
+              Text("\(streak)× pick", bundle: .module)
+                .font(.system(.caption2, design: .rounded).weight(.semibold))
+                .foregroundStyle(Color.appInk.opacity(0.5))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Capsule().fill(Color.appInk.opacity(0.06)))
+            }
+          }
         }
         Spacer(minLength: 4)
         AttractivenessGauge(score: winner.attractiveness, diameter: 84)

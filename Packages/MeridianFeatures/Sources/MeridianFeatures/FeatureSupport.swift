@@ -71,6 +71,19 @@ extension Date {
 }
 
 extension FeatureSupport {
+  /// How many consecutive runs the current winner has been #1.
+  static func winnerStreak(history: [Recommendation], currentWinnerID: String) -> Int {
+    var streak = 0
+    for run in history {
+      if run.winnerID == currentWinnerID {
+        streak += 1
+      } else {
+        break
+      }
+    }
+    return streak
+  }
+
   /// Identifies indices whose rank has improved over recent runs.
   static func trendingUp(in history: [Recommendation], limit: Int = 3) -> [(
     indexID: String,
