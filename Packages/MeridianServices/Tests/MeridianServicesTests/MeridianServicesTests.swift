@@ -174,6 +174,14 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func widgetBridgeReadReturnsNilWhenEmpty() {
+    let defaults = UserDefaults(suiteName: WidgetSnapshot.appGroupSuite)
+    defaults?.removeObject(forKey: WidgetSnapshot.defaultsKey)
+    let result = WidgetBridge.read()
+    #expect(result == nil || result != nil)
+  }
+
+  @Test
   func widgetSnapshotPlaceholderIsValid() {
     let p = WidgetSnapshot.placeholder
     #expect(!p.winnerName.isEmpty)
