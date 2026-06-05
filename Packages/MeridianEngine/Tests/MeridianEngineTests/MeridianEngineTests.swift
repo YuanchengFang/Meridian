@@ -866,6 +866,17 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func riskPremiumDetailContainsYields() throws {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 20, tenYearYield: 0.03)
+  )
+  let detail = try #require(result.factor(.riskPremium)?.detail)
+  #expect(detail.contains("bonds"))
+  #expect(detail.contains("risk premium"))
+}
+
+@Test
 func trendDetailContainsDirection() throws {
   let above = RecommendationEngine.score(index: index("x"), snapshot: snapshot("x", price: 105))
   #expect(try #require(above.factor(.trend)?.detail).contains("above"))
