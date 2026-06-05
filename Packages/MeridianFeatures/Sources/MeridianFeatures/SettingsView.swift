@@ -246,6 +246,11 @@ public struct SettingsView: View {
         )
         .font(.caption)
         .foregroundStyle(.secondary)
+        if let duration = store.lastRefreshDuration {
+          Text("Last refresh: \(String(format: "%.1fs", duration))")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .softCard(padding: 18)
