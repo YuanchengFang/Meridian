@@ -866,6 +866,15 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func riskPremiumAtFullReturnsOne() throws {
+  let result = RecommendationEngine.score(
+    index: index("x"),
+    snapshot: snapshot("x", cape: 10, tenYearYield: 0.0)
+  )
+  #expect(try #require(result.factor(.riskPremium)?.value) == 1.0)
+}
+
+@Test
 func macroFlatYieldsProducesHalf() throws {
   let result = RecommendationEngine.score(
     index: index("x"),
