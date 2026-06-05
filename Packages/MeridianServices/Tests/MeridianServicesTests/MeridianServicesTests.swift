@@ -174,6 +174,13 @@ struct RecommendationStoreTests {
   }
 
   @Test
+  func todayWinnerIDIsNonEmptyAfterRefresh() async {
+    let store = RecommendationStore.preview()
+    await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
+    #expect(store.today?.winnerID.isEmpty == false)
+  }
+
+  @Test
   func previewStoreHasZeroDebounce() async {
     let store = RecommendationStore.preview()
     await store.refresh(session: .morning, now: instant(hour: 10, minute: 0))
