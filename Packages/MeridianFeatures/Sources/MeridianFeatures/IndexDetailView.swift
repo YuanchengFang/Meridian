@@ -229,9 +229,15 @@ public struct IndexDetailView: View {
 
   private func factorCard(_ result: IndexResult) -> some View {
     VStack(alignment: .leading, spacing: 16) {
-      Text("Factor breakdown", bundle: .module)
-        .font(.appHeadline)
-        .foregroundStyle(Color.appInk)
+      HStack {
+        Text("Factor breakdown", bundle: .module)
+          .font(.appHeadline)
+          .foregroundStyle(Color.appInk)
+        Spacer()
+        Text("\(Int((result.attractiveness * 100).rounded()))/100")
+          .font(.appNumber(15, weight: .semibold))
+          .foregroundStyle(Color.appAccent)
+      }
       ForEach(result.factors) { factor in
         FactorBar(factor)
       }
