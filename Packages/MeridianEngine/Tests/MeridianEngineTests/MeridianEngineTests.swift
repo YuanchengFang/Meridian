@@ -866,6 +866,19 @@ func emptyIndicesProducesEmptyWinnerID() {
 }
 
 @Test
+func recommendWinnerHasRankOne() {
+  let snaps = [
+    snapshot("a", cape: 10, dividendYield: 0.03, tenYearYield: 0.02, tenYearYieldPrior: 0.022),
+    snapshot("b", cape: 25, dividendYield: 0.01, tenYearYield: 0.04, tenYearYieldPrior: 0.041),
+  ]
+  let rec = RecommendationEngine.recommend(
+    date: .init(timeIntervalSince1970: 0), session: .morning, generatedAt: .init(timeIntervalSince1970: 0),
+    indices: [index("a"), index("b")], snapshots: snaps
+  )
+  #expect(rec.winner?.rank == 1)
+}
+
+@Test
 func valuation2SigmaExpensiveScoresBelow027() throws {
   let ix = index(
     "x",
